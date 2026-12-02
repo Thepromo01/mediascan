@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Plex ይፈታሕ?",
   "Plex disconnected": "Plex ተፈቲሑ",
   "Plex connected": "Plex ተራኺቡ",
+  "Media server": "ሰርቨር ሜድያ",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "ከም Plex ይሰርሕ፡ ሓደ ሰብ ክርኢ ከሎ ምትካእ ኣይግበርን፡ ድሕሪ ነፍሲ ወከፍ ለውጢ ድማ ቤተ-መጻሕፍቲ ይሕደስ።",
+  "API key (unchanged)": "መፍትሕ API (ዘይተቐየረ)",
+  "Jellyfin API key": "መፍትሕ API ናይ Jellyfin",
+  "Jellyfin connected": "Jellyfin ተራኺቡ",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin ወይ Emby? ጸኒሕካ ኣብ ቅጥዕታት › ሰርቨር ሜድያ ኣራኽቦም።",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "መፍትሕ API ኣብ ዳሽቦርድ Jellyfin ኣብ ትሕቲ ዝማዕበለ › መፍትሓት API ይፍጠር።",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "መፍትሕ API ኣብ ዳሽቦርድ Emby ኣብ ትሕቲ ዝማዕበለ › መፍትሓት API ይፍጠር።",
+  "Emby API key": "መፍትሕ API ናይ Emby",
+  "Enter an Emby API key": "መፍትሕ API ናይ Emby ኣእቱ",
+  "Emby connected": "Emby ተራኺቡ",
+  "Emby disconnected": "Emby ተፈቲሑ",
+  "Disconnect Emby?": "Emby ይፈታሕ?",
+  "waiting for Emby": "Emby ይጽበ",
+  "Waiting for Emby: someone is watching this film": "Emby ይጽበ ኣሎ፡ ሓደ ሰብ እዚ ፊልም ይርኢ ኣሎ",
+  "Jellyfin disconnected": "Jellyfin ተፈቲሑ",
+  "Disconnect Jellyfin?": "Jellyfin ይፈታሕ?",
+  "Enter a Jellyfin API key": "መፍትሕ API ናይ Jellyfin ኣእቱ",
+  "waiting for Jellyfin": "Jellyfin ይጽበ",
+  "Waiting for Jellyfin: someone is watching this film": "Jellyfin ይጽበ ኣሎ፡ ሓደ ሰብ እዚ ፊልም ይርኢ ኣሎ",
+  "Invalid address, e.g. http://192.168.1.10:8096": "ዘይቅቡል ኣድራሻ፡ ንኣብነት http://192.168.1.10:8096",
   "Incorrect password": "ጌጋ መሕለፊ ቃል",
   "Incorrect code": "ጌጋ ኮድ",
   "Incorrect code from your authenticator app": "ካብ ኣፕ authenticator ጌጋ ኮድ",
@@ -620,7 +641,70 @@
   "Leave": "ውጻእ",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "ሓደ ምንጽጻር ካብቲ መበቆላዊን ካብቲ ሓድሽ ስሪትን 4 ፍሬማት ይወስድ (ብድምር ከባቢ 1–2 MB)። እቲ መበቆላዊ ገና ኣብ ቀይዲ ኣብ ዘሎሉ እዋን ክስራሕ ይኽእል፡ ክሳብ እትድምስሶ ድማ ይጸንሕ፡ እቲ መበቆላዊ ድሕሪ ምጥፋኡ እውን።",
   "Retry on CPU": "ኣብ CPU እንደገና ፈትን",
-  "Scan": "ምፍታሽ"
+  "Scan": "ምፍታሽ",
+  "excluded": "ተገሊሉ",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "ሕጊ ማህደር እዚ ፋይል ካብ ኢንኮዲንግ ይገልሎ፤ ንኡስ ጽሑፋት ግን ይስርሑ",
+  "Excluded by rule": "ብሕጊ ተገሊሉ",
+  "Damaged": "ተበላሽዩ",
+  "damaged": "ተበላሽዩ",
+  "Integrity": "ምሉእነት",
+  "OK": "ሕራይ",
+  "not checked yet": "ገና ኣይተፈተሸን",
+  "Check file": "ፋይል ፈትሽ",
+  "Checking the file, this takes a moment": "ፋይል ይፍተሽ ኣሎ፡ ቁሩብ ግዜ ይወስድ",
+  "File is fine": "ፋይል ጽቡቕ እዩ",
+  "What is new": "እንታይ ሓድሽ",
+  "1 file looks damaged and was taken out of the queue.": "1 ፋይል ዝተበላሸወ ይመስል እዩ፡ ካብ መስርዕ ተወጺኡ።",
+  "All workers are outside their active hours.": "ኩሎም Workers ካብ ንጡፍ ሰዓታቶም ወጻኢ እዮም።",
+  "The workers wait until their PC is no longer in use.": "Workers PC-ኦም ክሳብ ዘይስራሕሉ ይጽበዩ።",
+  "outside active hours": "ካብ ንጡፍ ሰዓታት ወጻኢ",
+  "outside active hours now": "ሕጂ ካብ ንጡፍ ሰዓታት ወጻኢ",
+  "waiting: PC in use": "ይጽበ: PC ኣብ ጥቕሚ",
+  "Active hours": "ንጡፍ ሰዓታት",
+  "Only take new jobs between these times (server time). Leave empty for always.": "ሓደስቲ ስራሕቲ ኣብ መንጎ እዞም ግዜታት ጥራይ ውሰድ (ግዜ ሰርቨር)። ንኹሉ ግዜ ባዶ ግደፍ።",
+  "Updates": "ምሕዳሳት",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "ኣብ መዓልቲ ሓደ ግዜ ኣብ GitHub ይፍተሽ፤ ሓድሽ ስሪት ምስ ዝወጽእ ሓፈሻዊ ትርኢት መልእኽቲ ይርኢ።",
+  "Folder rules": "ሕግታት ማህደር",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "ንገለ ማህደራት ዝተፈልየ ጽሬት ወይ bitrate፡ ወይ ማህደር ከምዘለዎ ግደፍ። ዝበለጸ ፍሉይ ማህደር ይስዕር፤ ኩሉ ካልእ ኣብ ላዕሊ ዘሎ ቅጥዕታት ይጥቀም።",
+  "Add rule": "ሕጊ ወስኽ",
+  "Min. bitrate 1080p": "ዝተሓተ bitrate 1080p",
+  "Leave alone": "ከምዘለዎ ግደፍ",
+  "Same as above": "ከምዚ ኣብ ላዕሊ",
+  "Mbps": "Mbps",
+  "Audio tracks": "ትራካት ድምጺ",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "ብልሙድ ነፍሲ ወከፍ ትራክ ድምጺ ከምዘለዎ ይቀዳሕ። ኮምፓክት ዘይጠፍእ ትራካት (TrueHD, DTS-HD MA, FLAC, PCM) ናብ EAC3 640 kbps ይቕይር፡ እዚ ብዙሕ ዝነኣሰን ኣብ ኩሉ ዝጻወትን እዩ፤ ዝጠፍእ ትራካት ኣይተንከፉን።",
+  "Copy 1:1 (default)": "1:1 ቅዳሕ (ልሙድ)",
+  "Compact lossless tracks": "ዘይጠፍእ ትራካት ኮምፓክት ግበር",
+  "Keep only these languages": "እዞም ቋንቋታት ጥራይ ዓቅብ",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "ሰለስተ ፊደላት ኮዳት፡ ብኮማ ዝተፈላለዩ (eng, dut, ger)። ትራካት ካልእ ቋንቋታት ኣብ ሓድሽ ፋይል ኣይእተዉን፤ ትራካት ብዘይ መለለዪ ቋንቋ ኩሉ ግዜ ይዕቀቡ። ባዶ = ኩሉ ዓቅብ።",
+  "Integrity check": "ምፍታሽ ምሉእነት",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "ኣብ ድሕረ-ባይታ ካብ መጀመርታ፡ ማእከልን መወዳእታን ነፍሲ ወከፍ ፋይል ገለ ካልኢታት ይዲኮድ (ሓደስቲ ቅድም)። ዝተበላሸዉ ፋይላት ካብ መስርዕ ይወጹን ኣብ ቤተ-መጻሕፍቲ ይምልከቱን።",
+  "Notifications": "መፍለጥታት",
+  "Where to send": "ናበይ ይለኣኽ",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Webhook ናይ Discord ወይ Slack፡ URL ቦት Telegram ምስ ?chat_id=፡ ኣርእስቲ ntfy፡ URL Gotify ምስ ?token=፡ ወይ ዝኾነ JSON ዝቕበል URL። ንብዙሓት ኣብ ነፍሲ ወከፍ መስመር ሓደ።",
+  "Detect from the URL": "ካብ URL ፍለጥ",
+  "JSON webhook": "Webhook JSON",
+  "Send test": "ፈተነ ስደድ",
+  "Failed jobs, damaged files and other errors from the activity log.": "ዝፈሸሉ ስራሕቲ፡ ዝተበላሸዉ ፋይላትን ካልኦት ጌጋታት ካብ መዝገብ ንጥፈታት።",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "ልዕሊ 10 ደቒቕ ኦፍላይን ዝኸውን worker፡ ከምኡውን ምስ ተመልሰ።",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "NAS ዳርጋ ምስ መልአ ኢንኮዲንግ ምስ ደው በለ፡ ከምኡውን ምስ ቀጸለ።",
+  "Daily report": "መዓልታዊ ጸብጻብ",
+  "What was done in the last 24 hours, what is left and how much space is free.": "ኣብ ዝሓለፈ 24 ሰዓታት እንታይ ተገይሩ፡ እንታይ ተሪፉን ክንደይ ቦታ ናጻ ኣሎን።",
+  "Enter a notification URL first": "ቅድም URL መፍለጥታ ኣእቱ",
+  "Test message sent": "መልእኽቲ ፈተነ ተላኢኹ",
+  "Database backups": "ድሕሪት-ቅዳሓት ዳታቤዝ",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "ነፍሲ ወከፍ ለይቲ ቅዳሕ ዳታቤዝ ኣብ ማህደር ዳታ (backup/)፤ እዚ ቁጽሪ ይዕቀብ፡ 0 = ጠፊኡ።",
+  "No backup yet.": "ገና ድሕሪት-ቅዳሕ የለን።",
+  "copies": "ቅዳሓት",
+  "Download backup": "ድሕሪት-ቅዳሕ ኣውርድ",
+  "(update with docker compose pull && docker compose up -d)": "(ብ docker compose pull && docker compose up -d ኣሐድስ)",
+  "Redo": "እንደገና ግበር",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "እዚ ንኡስ ጽሑፍ ኣልግሶ እሞ እንደገና ድለዮ ወይ ፍጠሮ (ንጌጋ ግዜ ወይ ድኹም ትርጉም)",
+  "Queued with priority": "ኣብ መስርዕ ብቀዳምነት",
+  "Library & subtitles": "ቤተ-መጻሕፍቲ & ንኡስ ጽሑፋት",
+  "Connections": "ርክባት",
+  "Storage": "ዕቃበ",
+  "Account": "ሕሳብ"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex ብቕኑዕ ኣይምላሽን ኣሎ: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin ተተሓሒዙ (ዕትም $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin ብቕኑዕ ኣይምላሽን ኣሎ: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby ተተሓሒዙ (ዕትም $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby ብቕኑዕ ኣይምላሽን ኣሎ: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "ጌጋ: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "ምቕያር ስም ፎልደር ኳራንቲን ኣይተዓወተን (share ሚድያ ተሰርዑ'ዩ?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 ይርከብ ($2 ትጥቀም ኣለኻ)።"
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 ፋይላት ዝተበላሸዉ ይመስሉ፡ ካብ መስርዕ ተወጺኦም።"
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "ተፈቲሹ $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "ተበላሽዩ: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "ኣይተበጽሐን: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "ስሪት $1 ትጥቀም ኣለኻ።"
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "ስሪት $1 ይርከብ"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "ናይ መወዳእታ ድሕሪት-ቅዳሕ $1።"
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 ተፈቲሹ · $2 ተበላሽዩ · $3 ተሪፉ"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "ንጡፍ $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "ብሕጊ ማህደር ናይ '$1' ተገሊሉ"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "እቲ MediaScan ዝፈጠሮ ንኡስ ጽሑፍ $1 ኣልግስካ እንደገና ክድለ ወይ ክፍጠር?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "እንደገና $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "ይጽበ: Plex ኣይብጻሕን"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "ይጽበ: ሕጂ ኣብ Jellyfin ይርአ ኣሎ"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "ይጽበ: Jellyfin ኣይብጻሕን"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "ይጽበ: ሕጂ ኣብ Emby ይርአ ኣሎ"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "ይጽበ: Emby ኣይብጻሕን"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "CPU ኢንኮዲንግ ጠፊኡ"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "ዝተበላሸወ ፋይል: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - ካብ መስርዕ ተወጺኡ"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "ዝተበላሸወ ፋይል - ዝርዝር ፋይል ርአ"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "ብሕጊ ማህደር ተገሊሉ"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "መፍለጥታ ኣይተበጽሐን"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "ድሕሪት-ቅዳሕ ዳታቤዝ ኣይተዓወተን"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "ምፍታሽ ምሉእነት ኣይተዓወተን"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " ሕግታት ማህደር"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "ይርከብ (ትጥቀም ኣለኻ "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "ንኡስ ጽሑፍ እንደገና ፍጠር "
   ]
  ]
 }

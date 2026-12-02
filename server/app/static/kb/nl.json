@@ -123,6 +123,10 @@
     {
      "q": "Wat gebeurt er als een worker uitvalt?",
      "a": "Een job die bezig was, gaat na 10 minuten terug in de wachtrij en een andere worker (of dezelfde, later) pakt hem op. Er wordt niets vervangen voordat een nieuw bestand helemaal is gecontroleerd."
+    },
+    {
+     "q": "Werkt MediaScan met Jellyfin of Emby?",
+     "a": "Ja. Onder Instellingen › Mediaserver koppel je Plex, Jellyfin, Emby of meerdere tegelijk. MediaScan vraagt een mediaserver maar twee dingen: kijkt er nu iemand naar deze film (dan wacht het vervangen), en ververs de bibliotheek na een wijziging. Jellyfin en Emby hebben een API-sleutel nodig (beheerdashboard › Geavanceerd › API-sleutels)."
     }
    ]
   }

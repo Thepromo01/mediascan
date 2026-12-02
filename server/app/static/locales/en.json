@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Disconnect Plex?",
   "Plex disconnected": "Plex disconnected",
   "Plex connected": "Plex connected",
+  "Media server": "Media server",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.",
+  "API key (unchanged)": "API key (unchanged)",
+  "Jellyfin API key": "Jellyfin API key",
+  "Jellyfin connected": "Jellyfin connected",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin or Emby? Connect them later under Settings › Media server.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "The API key is made in the Jellyfin dashboard under Advanced › API Keys.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "The API key is made in the Emby dashboard under Advanced › API Keys.",
+  "Emby API key": "Emby API key",
+  "Enter an Emby API key": "Enter an Emby API key",
+  "Emby connected": "Emby connected",
+  "Emby disconnected": "Emby disconnected",
+  "Disconnect Emby?": "Disconnect Emby?",
+  "waiting for Emby": "waiting for Emby",
+  "Waiting for Emby: someone is watching this film": "Waiting for Emby: someone is watching this film",
+  "Jellyfin disconnected": "Jellyfin disconnected",
+  "Disconnect Jellyfin?": "Disconnect Jellyfin?",
+  "Enter a Jellyfin API key": "Enter a Jellyfin API key",
+  "waiting for Jellyfin": "waiting for Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "Waiting for Jellyfin: someone is watching this film",
+  "Invalid address, e.g. http://192.168.1.10:8096": "Invalid address, e.g. http://192.168.1.10:8096",
   "Incorrect password": "Incorrect password",
   "Incorrect code": "Incorrect code",
   "Incorrect code from your authenticator app": "Incorrect code from your authenticator app",
@@ -620,7 +641,70 @@
   "Leave": "Leave",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.",
   "Retry on CPU": "Retry on CPU",
-  "Scan": "Scan"
+  "Scan": "Scan",
+  "excluded": "excluded",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "A folder rule excludes this file from encoding; subtitles are still handled",
+  "Excluded by rule": "Excluded by rule",
+  "Damaged": "Damaged",
+  "damaged": "damaged",
+  "Integrity": "Integrity",
+  "OK": "OK",
+  "not checked yet": "not checked yet",
+  "Check file": "Check file",
+  "Checking the file, this takes a moment": "Checking the file, this takes a moment",
+  "File is fine": "File is fine",
+  "What is new": "What is new",
+  "1 file looks damaged and was taken out of the queue.": "1 file looks damaged and was taken out of the queue.",
+  "All workers are outside their active hours.": "All workers are outside their active hours.",
+  "The workers wait until their PC is no longer in use.": "The workers wait until their PC is no longer in use.",
+  "outside active hours": "outside active hours",
+  "outside active hours now": "outside active hours now",
+  "waiting: PC in use": "waiting: PC in use",
+  "Active hours": "Active hours",
+  "Only take new jobs between these times (server time). Leave empty for always.": "Only take new jobs between these times (server time). Leave empty for always.",
+  "Updates": "Updates",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "Checked once a day on GitHub; the Overview shows a note when a newer version is out.",
+  "Folder rules": "Folder rules",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.",
+  "Add rule": "Add rule",
+  "Min. bitrate 1080p": "Min. bitrate 1080p",
+  "Leave alone": "Leave alone",
+  "Same as above": "Same as above",
+  "Mbps": "Mbps",
+  "Audio tracks": "Audio tracks",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.",
+  "Copy 1:1 (default)": "Copy 1:1 (default)",
+  "Compact lossless tracks": "Compact lossless tracks",
+  "Keep only these languages": "Keep only these languages",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.",
+  "Integrity check": "Integrity check",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.",
+  "Notifications": "Notifications",
+  "Where to send": "Where to send",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.",
+  "Detect from the URL": "Detect from the URL",
+  "JSON webhook": "JSON webhook",
+  "Send test": "Send test",
+  "Failed jobs, damaged files and other errors from the activity log.": "Failed jobs, damaged files and other errors from the activity log.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "A worker that goes offline for more than 10 minutes, and when it is back.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "When encoding pauses because the NAS is almost full, and when it resumes.",
+  "Daily report": "Daily report",
+  "What was done in the last 24 hours, what is left and how much space is free.": "What was done in the last 24 hours, what is left and how much space is free.",
+  "Enter a notification URL first": "Enter a notification URL first",
+  "Test message sent": "Test message sent",
+  "Database backups": "Database backups",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.",
+  "No backup yet.": "No backup yet.",
+  "copies": "copies",
+  "Download backup": "Download backup",
+  "(update with docker compose pull && docker compose up -d)": "(update with docker compose pull && docker compose up -d)",
+  "Redo": "Redo",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)",
+  "Queued with priority": "Queued with priority",
+  "Library & subtitles": "Library & subtitles",
+  "Connections": "Connections",
+  "Storage": "Storage",
+  "Account": "Account"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex is not responding properly: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin connected (version $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin is not responding properly: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby connected (version $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby is not responding properly: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "error: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "Renaming the quarantine folder failed (is the media share mounted?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 is available (you run $2)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 files look damaged and were taken out of the queue."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "checked $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "Damaged: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "Not delivered: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "You run version $1."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "Version $1 is available"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "Last backup $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 checked · $2 damaged · $3 to go"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "active $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "Excluded by the folder rule for '$1'"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "Remove the $1 subtitle MediaScan made and search for or make it again?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "redo $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "waiting: Plex unreachable"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "waiting: being watched in Jellyfin"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "waiting: Jellyfin unreachable"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "waiting: being watched in Emby"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "waiting: Emby unreachable"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "CPU encoding off"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "Damaged file: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - taken out of the queue"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "damaged file - see the file details"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "excluded by a folder rule"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "Notification not delivered"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "Database backup failed"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "Integrity check failed"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " folder rule(s)"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "is available (you run "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "Redo subtitle "
   ]
  ]
 }

@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Koble fra Plex?",
   "Plex disconnected": "Plex frakoblet",
   "Plex connected": "Plex tilkoblet",
+  "Media server": "Medieserver",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Fungerer på samme måte som Plex: ingen erstatning mens noen ser på, og en oppdatering av biblioteket etter hver endring.",
+  "API key (unchanged)": "API-nøkkel (uendret)",
+  "Jellyfin API key": "Jellyfin-API-nøkkel",
+  "Jellyfin connected": "Jellyfin tilkoblet",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin eller Emby? Koble til senere under Innstillinger › Medieserver.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "API-nøkkelen opprettes i Jellyfin-dashbordet under Avansert › API-nøkler.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "API-nøkkelen opprettes i Emby-dashbordet under Avansert › API-nøkler.",
+  "Emby API key": "Emby-API-nøkkel",
+  "Enter an Emby API key": "Skriv inn en Emby-API-nøkkel",
+  "Emby connected": "Emby tilkoblet",
+  "Emby disconnected": "Emby frakoblet",
+  "Disconnect Emby?": "Koble fra Emby?",
+  "waiting for Emby": "venter på Emby",
+  "Waiting for Emby: someone is watching this film": "Venter på Emby: noen ser på denne filmen",
+  "Jellyfin disconnected": "Jellyfin frakoblet",
+  "Disconnect Jellyfin?": "Koble fra Jellyfin?",
+  "Enter a Jellyfin API key": "Skriv inn en Jellyfin-API-nøkkel",
+  "waiting for Jellyfin": "venter på Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "Venter på Jellyfin: noen ser på denne filmen",
+  "Invalid address, e.g. http://192.168.1.10:8096": "Ugyldig adresse, f.eks. http://192.168.1.10:8096",
   "Incorrect password": "Feil passord",
   "Incorrect code": "Feil kode",
   "Incorrect code from your authenticator app": "Feil kode fra autentiseringsappen",
@@ -620,7 +641,70 @@
   "Leave": "Forlat",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "En sammenligning tar 4 bilder fra originalen og den nye versjonen (totalt ca. 1–2 MB). Den kan lages så lenge originalen fortsatt er i karantene, og blir værende til du sletter den, også etter at originalen er borte.",
   "Retry on CPU": "Prøv igjen på CPU",
-  "Scan": "Skanning"
+  "Scan": "Skanning",
+  "excluded": "utelatt",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "En mapperegel utelater denne filen fra koding; undertekster behandles likevel",
+  "Excluded by rule": "Utelatt av regel",
+  "Damaged": "Skadet",
+  "damaged": "skadet",
+  "Integrity": "Integritet",
+  "OK": "OK",
+  "not checked yet": "ikke kontrollert ennå",
+  "Check file": "Kontroller fil",
+  "Checking the file, this takes a moment": "Kontrollerer filen, dette tar et øyeblikk",
+  "File is fine": "Filen er i orden",
+  "What is new": "Hva er nytt",
+  "1 file looks damaged and was taken out of the queue.": "1 fil ser skadet ut og er tatt ut av køen.",
+  "All workers are outside their active hours.": "Alle workers er utenfor sine aktive timer.",
+  "The workers wait until their PC is no longer in use.": "Workerne venter til PC-en deres ikke lenger er i bruk.",
+  "outside active hours": "utenfor aktive timer",
+  "outside active hours now": "utenfor aktive timer nå",
+  "waiting: PC in use": "venter: PC i bruk",
+  "Active hours": "Aktive timer",
+  "Only take new jobs between these times (server time). Leave empty for always.": "Ta bare nye jobber mellom disse tidspunktene (servertid). La stå tomt for alltid.",
+  "Updates": "Oppdateringer",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "Sjekkes én gang om dagen på GitHub; Oversikten viser et varsel når en nyere versjon er ute.",
+  "Folder rules": "Mapperegler",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "Annen kvalitet eller bitrate for noen mapper, eller la en mappe være. Den mest spesifikke mappen vinner; alt annet bruker innstillingene over.",
+  "Add rule": "Legg til regel",
+  "Min. bitrate 1080p": "Min. bitrate 1080p",
+  "Leave alone": "La være",
+  "Same as above": "Som ovenfor",
+  "Mbps": "Mbps",
+  "Audio tracks": "Lydspor",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "Som standard kopieres hvert lydspor nøyaktig som det er. Kompakt konverterer tapsfrie spor (TrueHD, DTS-HD MA, FLAC, PCM) til EAC3 640 kbps, som er langt mindre og spilles overalt; spor med tap røres ikke.",
+  "Copy 1:1 (default)": "Kopier 1:1 (standard)",
+  "Compact lossless tracks": "Komprimer tapsfrie spor",
+  "Keep only these languages": "Behold bare disse språkene",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "Trebokstavskoder, kommaseparert (eng, dut, ger). Spor på andre språk utelates fra den nye filen; spor uten språkmerke beholdes alltid. Tomt = behold alle.",
+  "Integrity check": "Integritetskontroll",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "Dekoder noen sekunder i starten, midten og slutten av hver fil i bakgrunnen (nyeste først). Skadede filer tas ut av køen og merkes i Biblioteket.",
+  "Notifications": "Varsler",
+  "Where to send": "Hvor det sendes",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "En Discord- eller Slack-webhook, en Telegram-bot-URL med ?chat_id=, et ntfy-emne, en Gotify-URL med ?token=, eller en hvilken som helst URL som tar JSON. Én per linje for flere.",
+  "Detect from the URL": "Gjenkjenn fra URL-en",
+  "JSON webhook": "JSON-webhook",
+  "Send test": "Send test",
+  "Failed jobs, damaged files and other errors from the activity log.": "Mislykkede jobber, skadede filer og andre feil fra aktivitetsloggen.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "En worker som er frakoblet i mer enn 10 minutter, og når den er tilbake.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "Når kodingen pauses fordi NAS-en er nesten full, og når den fortsetter.",
+  "Daily report": "Daglig rapport",
+  "What was done in the last 24 hours, what is left and how much space is free.": "Hva som ble gjort de siste 24 timene, hva som gjenstår og hvor mye plass som er ledig.",
+  "Enter a notification URL first": "Skriv inn en varsel-URL først",
+  "Test message sent": "Testmelding sendt",
+  "Database backups": "Database-sikkerhetskopier",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "En kopi av databasen hver natt i datamappen (backup/); så mange beholdes, 0 = av.",
+  "No backup yet.": "Ingen sikkerhetskopi ennå.",
+  "copies": "kopier",
+  "Download backup": "Last ned sikkerhetskopi",
+  "(update with docker compose pull && docker compose up -d)": "(oppdater med docker compose pull && docker compose up -d)",
+  "Redo": "Gjør om",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "Fjern denne underteksten og søk etter eller lag den på nytt (ved feil timing eller en dårlig oversettelse)",
+  "Queued with priority": "I kø med prioritet",
+  "Library & subtitles": "Bibliotek og undertekster",
+  "Connections": "Tilkoblinger",
+  "Storage": "Lagring",
+  "Account": "Konto"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex svarer ikke riktig: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin tilkoblet (versjon $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin svarer ikke riktig: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby tilkoblet (versjon $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby svarer ikke riktig: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "feil: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "Omdøping av karantenemappen mislyktes (er mediedelingen montert?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 er tilgjengelig (du kjører $2)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 filer ser skadet ut og er tatt ut av køen."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "kontrollert $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "Skadet: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "Ikke levert: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "Du kjører versjon $1."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "Versjon $1 er tilgjengelig"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "Siste sikkerhetskopi $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 kontrollert · $2 skadet · $3 igjen"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "aktiv $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "Utelatt av mapperegelen for '$1'"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "Fjerne $1-underteksten MediaScan laget og søke etter eller lage den på nytt?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "gjør om $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "venter: Plex utilgjengelig"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "venter: blir sett i Jellyfin"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "venter: Jellyfin utilgjengelig"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "venter: blir sett i Emby"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "venter: Emby utilgjengelig"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "CPU-koding av"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "Skadet fil: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - tatt ut av køen"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "skadet fil - se fildetaljene"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "utelatt av en mapperegel"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "Varsel ikke levert"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "Sikkerhetskopi av databasen mislyktes"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "Integritetskontroll mislyktes"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " mapperegel/-regler"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "er tilgjengelig (du kjører "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "Gjør om undertekst "
   ]
  ]
 }

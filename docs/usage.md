@@ -4,7 +4,7 @@
 
 After you log in for the first time, a short wizard walks you through six steps: language and
 theme, your library (folders to skip, animation folders), subtitle languages, quality, Plex, and
-adding a worker. You can change all of it later in **Settings**.
+adding a worker. Jellyfin and Emby can be connected afterwards under **Settings › Media server**. You can change all of it later in **Settings**.
 
 Encoding and subtitles start **off**. That way you can look around first, try a few titles, and
 then switch both on with the switches at the bottom of the sidebar.
@@ -21,7 +21,7 @@ then switch both on with the switches at the bottom of the sidebar.
 | **Library** | Every video with its codec, resolution, bitrate and plan; *New* shows recent additions |
 | **Compare** | Frames of the original and the new version side by side, with a Flip mode; tabs for made comparisons, films that can still be compared, and all replaced films |
 | **Quarantine** | Replaced originals: restore them, or encode them again |
-| **Workers** | Connected workers and their switches, and **Add worker** |
+| **Workers** | Connected workers and their switches, active hours per worker, and **Add worker** |
 | **Activity** | The event log |
 | **Info** | Your hardware with ratings (Low to Ultra), the tools in use with versions, and a plain-language knowledge base |
 | **Settings** | Everything below |
@@ -56,7 +56,7 @@ Each title goes through these steps:
    more attempt at a higher quality. A title that still fails, or doesn't save enough, keeps its
    original and lands in *No gain*.
 5. **Replace.** The server checks the new file again (duration, audio and subtitle tracks). It waits
-   if the film is being watched in Plex, then swaps the file and moves the original to quarantine.
+   if the film is being watched in Plex, Jellyfin or Emby, then swaps the file and moves the original to quarantine.
 
 ### Settings › Quality
 
@@ -68,9 +68,19 @@ Each title goes through these steps:
 | **Minimum saving** | 10% | Smaller savings aren't worth replacing a file. |
 | **CPU fallback for grainy films** | off | Some films (heavy film grain) cannot be shrunk by a GPU encoder without losing the quality target: it would need more bits than the source has. With this on, such a film is encoded once more on a worker's CPU with x265 and grain tuning, which keeps grain far more efficiently. A 2-hour 1080p film takes about 2 hours on 8 cores (*Medium*) or 2-3 times longer with *Slow*. Switch on **CPU encode** for a worker on the Workers page first. |
 | **CPU preset** | Medium | *Medium*: about 2 hours for a 2-hour 1080p film on 8 cores. *Slow*: 2-3 times longer for roughly 5-10% smaller files. |
+| **Folder rules** | none | A different quality level or minimum bitrate for some folders, or *leave alone* to never encode a folder (subtitles are still handled). The folder is a path inside your media folder, such as `Movies/Kids` or `TV`; the most specific one wins. Files that a rule leaves alone show the plan *excluded*. |
 | **Extra floor (share of the source)** *(Advanced)* | 0% | An optional extra floor as a percentage of the original bitrate. |
 
-When you change the minimum bitrate or the animation folders, the queue is re-planned straight away.
+When you change the minimum bitrate, the animation folders or the folder rules, the queue is re-planned straight away.
+
+### Settings › Audio
+
+By default every audio track is copied exactly as it is. Two optional changes, both off unless you switch them on:
+
+- **Compact lossless tracks** converts TrueHD, DTS-HD MA, FLAC and PCM tracks to EAC3 at 640 kbps (256 kbps for
+  stereo). That is often 2-5 GB per remux and plays on every device; lossy tracks (AC3, EAC3, AAC, DTS) are never touched.
+- **Keep only these languages** leaves audio tracks in other languages out of the new file. Use three-letter codes
+  such as `eng, dut, ger`; tracks without a language tag are always kept, and if nothing would match, all tracks are kept.
 
 A single film can also be sent to the CPU encoder by hand: open it and choose **Retry on CPU (x265)**, or select
 several films on the *No gain* tab. The CPU encode runs next to the GPU work (the GPU keeps going through the
@@ -109,6 +119,10 @@ each missing language, the worker:
 2. if nothing is found, makes the subtitle itself: **Whisper** transcribes the audio (on the GPU),
    and **Ollama** translates it into the other languages with a local language model.
 
+A subtitle that turns out wrong (timing off, poor translation) can be made again: open the film, and press
+**Redo** next to that language in the Subtitles section. MediaScan removes its own file and searches for or makes
+the subtitle again with priority; subtitles it did not make (embedded tracks, your own files) are left alone.
+
 The subtitles are saved next to the video as `Movie (2020).nl.srt`, so Plex picks them up
 automatically. Subtitles embedded in the video count as present.
 
@@ -145,12 +159,48 @@ Two settings control this:
 - **Comparison size limit** (`cmp_max_mb`, default 500 MB): when the stored frames grow past this, the
   oldest comparisons are deleted first (the activity log notes how many). Set it to 0 for no limit.
 
-## Plex
+## Notifications
 
-Under **Settings › Plex**, enter your Plex address (for example `http://192.168.1.10:32400`) and a
-token. MediaScan then waits to replace a film while someone is watching it, and refreshes the
-library after each change.
-[Finding your Plex token](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/).
+Under **Settings › Notifications**, enter where messages should go and choose what you want to hear about:
+errors (failed jobs, damaged files), workers that go offline or come back, the safety brake, and an optional
+daily report. *Send test* delivers a message right away. Supported:
+
+| Service | What to enter |
+|---|---|
+| Discord | The channel's webhook URL (*Edit channel › Integrations › Webhooks*). |
+| Slack | An incoming-webhook URL (`https://hooks.slack.com/services/…`). |
+| Telegram | `https://api.telegram.org/bot<token>/sendMessage?chat_id=<your chat id>` (make a bot with BotFather, then send it a message and read your chat id from `getUpdates`). |
+| ntfy | The topic URL, for example `https://ntfy.sh/mediascan-xyz`, or your own server. |
+| Gotify | `https://your-gotify/message?token=<application token>`. |
+| Anything else | Any URL that accepts a JSON POST (`{"app","title","message","level","ts"}`), such as Home Assistant or n8n. |
+
+Several URLs can be entered, one per line. The type is detected from the URL; pick it by hand if that fails.
+
+## Backups and integrity
+
+**Settings › Storage & safety › Database backups** keeps a nightly copy of the database in `backup/` inside the data
+folder (seven by default; 0 switches it off). *Download backup* gives you a fresh copy at any time. To restore, stop the
+container, put the copy in place of `mediascan.db` (remove `mediascan.db-wal` and `-shm` next to it) and start again.
+
+**Settings › Library › Integrity check** decodes a few seconds at the start, the middle and the end of every file in the
+background, newest first and one file at a time, so a truncated or damaged file is found before a worker spends an hour
+on it. Damaged files are taken out of the queue, listed under *Plan: Damaged* in the Library and announced as an error
+(so the notification goes out when *Errors* is on). Any file can be checked on demand from its details with *Check file*.
+
+## Updates
+
+Once a day the server looks at the newest release on GitHub. When a newer version is out, the Overview shows a note
+with a link to what is new; updating is still your `docker compose pull && docker compose up -d`. The check can be
+switched off under **Settings › General**.
+
+## Plex, Jellyfin and Emby
+
+Under **Settings › Media server**, enter your Plex address (for example `http://192.168.1.10:32400`)
+and a token, and/or your Jellyfin or Emby address (for example `http://192.168.1.10:8096`) and an
+API key. MediaScan then waits to replace a film while someone is watching it on any of them, and
+refreshes the libraries after each change. Several servers can be connected at the same time.
+[Finding your Plex token](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/) ·
+Jellyfin and Emby: the admin dashboard makes an API key for MediaScan under *Advanced › API Keys*.
 
 ## Language and theme
 

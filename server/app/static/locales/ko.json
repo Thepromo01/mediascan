@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Plex 연결을 해제할까요?",
   "Plex disconnected": "Plex 연결 해제됨",
   "Plex connected": "Plex 연결됨",
+  "Media server": "미디어 서버",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Plex와 같은 방식으로 작동합니다: 누군가 시청 중일 때는 교체하지 않고, 변경할 때마다 라이브러리를 새로 고칩니다.",
+  "API key (unchanged)": "API 키(변경 안 됨)",
+  "Jellyfin API key": "Jellyfin API 키",
+  "Jellyfin connected": "Jellyfin 연결됨",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin이나 Emby를 사용하나요? 나중에 설정 › 미디어 서버에서 연결하세요.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "API 키는 Jellyfin 대시보드의 고급 › API 키에서 만듭니다.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "API 키는 Emby 대시보드의 고급 › API 키에서 만듭니다.",
+  "Emby API key": "Emby API 키",
+  "Enter an Emby API key": "Emby API 키를 입력하세요",
+  "Emby connected": "Emby 연결됨",
+  "Emby disconnected": "Emby 연결 해제됨",
+  "Disconnect Emby?": "Emby 연결을 해제할까요?",
+  "waiting for Emby": "Emby 대기 중",
+  "Waiting for Emby: someone is watching this film": "Emby 대기 중: 누군가 이 영화를 시청하고 있습니다",
+  "Jellyfin disconnected": "Jellyfin 연결 해제됨",
+  "Disconnect Jellyfin?": "Jellyfin 연결을 해제할까요?",
+  "Enter a Jellyfin API key": "Jellyfin API 키를 입력하세요",
+  "waiting for Jellyfin": "Jellyfin 대기 중",
+  "Waiting for Jellyfin: someone is watching this film": "Jellyfin 대기 중: 누군가 이 영화를 시청하고 있습니다",
+  "Invalid address, e.g. http://192.168.1.10:8096": "잘못된 주소입니다. 예: http://192.168.1.10:8096",
   "Incorrect password": "비밀번호가 올바르지 않습니다",
   "Incorrect code": "코드가 올바르지 않습니다",
   "Incorrect code from your authenticator app": "인증 앱의 코드가 올바르지 않습니다",
@@ -620,7 +641,70 @@
   "Leave": "나가기",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "비교는 원본과 새 버전에서 4개의 프레임을 가져옵니다(총 약 1–2 MB). 원본이 아직 격리 보관 중일 때 만들 수 있으며, 원본이 사라진 뒤에도 삭제할 때까지 남아 있습니다.",
   "Retry on CPU": "CPU에서 재시도",
-  "Scan": "스캔"
+  "Scan": "스캔",
+  "excluded": "제외됨",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "폴더 규칙에 따라 이 파일은 인코딩에서 제외됩니다. 자막은 계속 처리됩니다",
+  "Excluded by rule": "규칙으로 제외됨",
+  "Damaged": "손상됨",
+  "damaged": "손상됨",
+  "Integrity": "무결성",
+  "OK": "확인",
+  "not checked yet": "아직 확인 안 됨",
+  "Check file": "파일 확인",
+  "Checking the file, this takes a moment": "파일을 확인하는 중입니다. 잠시 걸립니다",
+  "File is fine": "파일에 문제가 없습니다",
+  "What is new": "새로운 기능",
+  "1 file looks damaged and was taken out of the queue.": "파일 1개가 손상된 것으로 보여 대기열에서 제외되었습니다.",
+  "All workers are outside their active hours.": "모든 worker가 활동 시간 외입니다.",
+  "The workers wait until their PC is no longer in use.": "worker는 PC가 더 이상 사용되지 않을 때까지 기다립니다.",
+  "outside active hours": "활동 시간 외",
+  "outside active hours now": "현재 활동 시간 외",
+  "waiting: PC in use": "대기: PC 사용 중",
+  "Active hours": "활동 시간",
+  "Only take new jobs between these times (server time). Leave empty for always.": "이 시간 사이에만 새 작업을 받습니다(서버 시간). 항상 받으려면 비워 두세요.",
+  "Updates": "업데이트",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "하루에 한 번 GitHub에서 확인합니다. 새 버전이 나오면 개요에 알림이 표시됩니다.",
+  "Folder rules": "폴더 규칙",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "일부 폴더에 다른 품질이나 비트레이트를 적용하거나 폴더를 그대로 둡니다. 가장 구체적인 폴더가 우선하며, 나머지는 위의 설정을 사용합니다.",
+  "Add rule": "규칙 추가",
+  "Min. bitrate 1080p": "최소 비트레이트 1080p",
+  "Leave alone": "그대로 두기",
+  "Same as above": "위와 동일",
+  "Mbps": "Mbps",
+  "Audio tracks": "오디오 트랙",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "기본적으로 모든 오디오 트랙은 그대로 복사됩니다. 압축은 무손실 트랙(TrueHD, DTS-HD MA, FLAC, PCM)을 훨씬 작고 어디서나 재생되는 EAC3 640 kbps로 변환합니다. 손실 트랙은 그대로 유지됩니다.",
+  "Copy 1:1 (default)": "1:1 복사(기본값)",
+  "Compact lossless tracks": "무손실 트랙 압축",
+  "Keep only these languages": "이 언어만 유지",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "쉼표로 구분한 세 글자 코드(eng, dut, ger). 다른 언어의 트랙은 새 파일에 포함되지 않으며, 언어 태그가 없는 트랙은 항상 유지됩니다. 비워 두면 모두 유지.",
+  "Integrity check": "무결성 검사",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "백그라운드에서 각 파일의 시작, 중간, 끝 부분을 몇 초씩 디코딩합니다(최신 파일 먼저). 손상된 파일은 대기열에서 제외되고 라이브러리에 표시됩니다.",
+  "Notifications": "알림",
+  "Where to send": "보낼 곳",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Discord 또는 Slack 웹훅, ?chat_id=가 있는 Telegram 봇 URL, ntfy 토픽, ?token=이 있는 Gotify URL, 또는 JSON을 받는 모든 URL. 여러 개는 한 줄에 하나씩.",
+  "Detect from the URL": "URL에서 감지",
+  "JSON webhook": "JSON 웹훅",
+  "Send test": "테스트 보내기",
+  "Failed jobs, damaged files and other errors from the activity log.": "실패한 작업, 손상된 파일 및 활동 로그의 기타 오류.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "10분 이상 오프라인인 worker와 다시 돌아왔을 때.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "NAS가 거의 가득 차서 인코딩이 일시 중지될 때와 다시 시작될 때.",
+  "Daily report": "일일 보고서",
+  "What was done in the last 24 hours, what is left and how much space is free.": "지난 24시간 동안 한 일, 남은 일, 여유 공간.",
+  "Enter a notification URL first": "먼저 알림 URL을 입력하세요",
+  "Test message sent": "테스트 메시지를 보냈습니다",
+  "Database backups": "데이터베이스 백업",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "매일 밤 데이터 폴더(backup/)에 데이터베이스 복사본을 저장합니다. 이 개수만큼 보관, 0 = 끔.",
+  "No backup yet.": "아직 백업이 없습니다.",
+  "copies": "개",
+  "Download backup": "백업 다운로드",
+  "(update with docker compose pull && docker compose up -d)": "(docker compose pull && docker compose up -d 로 업데이트)",
+  "Redo": "다시 하기",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "이 자막을 제거하고 다시 검색하거나 생성합니다 (타이밍이 틀리거나 번역이 좋지 않을 때)",
+  "Queued with priority": "우선 순위로 대기 중",
+  "Library & subtitles": "라이브러리 및 자막",
+  "Connections": "연결",
+  "Storage": "저장 공간",
+  "Account": "계정"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex가 올바르게 응답하지 않음: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin 연결됨 (버전 $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin이 올바르게 응답하지 않음: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby 연결됨 (버전 $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby가 올바르게 응답하지 않음: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "오류: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "격리 폴더 이름 변경 실패 (미디어 공유가 마운트되어 있나요?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1을(를) 사용할 수 있습니다(현재 $2)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "파일 $1개가 손상된 것으로 보여 대기열에서 제외되었습니다."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "확인 $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "손상됨: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "전달되지 않음: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "현재 버전은 $1입니다."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "버전 $1을(를) 사용할 수 있습니다"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "마지막 백업 $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1개 확인 · $2개 손상 · $3개 남음"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "활동 $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "'$1' 폴더 규칙으로 제외됨"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "MediaScan이 만든 $1 자막을 제거하고 다시 검색하거나 생성할까요?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "다시 $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "대기: Plex에 연결할 수 없음"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "대기: Jellyfin에서 시청 중"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "대기: Jellyfin에 연결할 수 없음"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "대기: Emby에서 시청 중"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "대기: Emby에 연결할 수 없음"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "CPU 인코딩 끔"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "손상된 파일: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - 대기열에서 제외됨"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "손상된 파일 - 파일 세부 정보 참조"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "폴더 규칙으로 제외됨"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "알림이 전달되지 않음"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "데이터베이스 백업 실패"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "무결성 검사 실패"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   "개의 폴더 규칙"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "사용 가능(현재 "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "자막 다시 만들기 "
   ]
  ]
 }

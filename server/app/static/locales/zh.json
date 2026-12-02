@@ -78,6 +78,27 @@
   "Disconnect Plex?": "断开 Plex？",
   "Plex disconnected": "Plex 已断开",
   "Plex connected": "Plex 已连接",
+  "Media server": "媒体服务器",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "与 Plex 的工作方式相同：有人观看时不会替换，每次更改后都会刷新媒体库。",
+  "API key (unchanged)": "API 密钥（未更改）",
+  "Jellyfin API key": "Jellyfin API 密钥",
+  "Jellyfin connected": "Jellyfin 已连接",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "使用 Jellyfin 或 Emby？稍后可在「设置 › 媒体服务器」中连接。",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "API 密钥在 Jellyfin 控制台的「高级 › API 密钥」中创建。",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "API 密钥在 Emby 控制台的「高级 › API 密钥」中创建。",
+  "Emby API key": "Emby API 密钥",
+  "Enter an Emby API key": "请输入 Emby API 密钥",
+  "Emby connected": "Emby 已连接",
+  "Emby disconnected": "Emby 已断开",
+  "Disconnect Emby?": "断开 Emby？",
+  "waiting for Emby": "等待 Emby",
+  "Waiting for Emby: someone is watching this film": "等待 Emby：有人正在观看这部影片",
+  "Jellyfin disconnected": "Jellyfin 已断开",
+  "Disconnect Jellyfin?": "断开 Jellyfin？",
+  "Enter a Jellyfin API key": "请输入 Jellyfin API 密钥",
+  "waiting for Jellyfin": "等待 Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "等待 Jellyfin：有人正在观看这部影片",
+  "Invalid address, e.g. http://192.168.1.10:8096": "地址无效，例如 http://192.168.1.10:8096",
   "Incorrect password": "密码错误",
   "Incorrect code": "验证码错误",
   "Incorrect code from your authenticator app": "验证器应用中的验证码错误",
@@ -620,7 +641,70 @@
   "Leave": "离开",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "一次对比会从原始文件和新版本中各取 4 帧（总计约 1–2 MB）。只要原始文件仍在隔离区就可以创建，并会一直保留到你删除为止，即使原始文件已经不在了。",
   "Retry on CPU": "在 CPU 上重试",
-  "Scan": "扫描"
+  "Scan": "扫描",
+  "excluded": "已排除",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "文件夹规则将此文件排除在编码之外；字幕仍会处理",
+  "Excluded by rule": "按规则排除",
+  "Damaged": "已损坏",
+  "damaged": "已损坏",
+  "Integrity": "完整性",
+  "OK": "确定",
+  "not checked yet": "尚未检查",
+  "Check file": "检查文件",
+  "Checking the file, this takes a moment": "正在检查文件，请稍候",
+  "File is fine": "文件正常",
+  "What is new": "新功能",
+  "1 file looks damaged and was taken out of the queue.": "1 个文件疑似损坏，已从队列中移出。",
+  "All workers are outside their active hours.": "所有 worker 都在活动时间之外。",
+  "The workers wait until their PC is no longer in use.": "worker 会等到其 PC 不再被使用。",
+  "outside active hours": "活动时间之外",
+  "outside active hours now": "当前在活动时间之外",
+  "waiting: PC in use": "等待：PC 正在使用",
+  "Active hours": "活动时间",
+  "Only take new jobs between these times (server time). Leave empty for always.": "仅在这段时间内接受新任务（服务器时间）。留空表示始终。",
+  "Updates": "更新",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "每天在 GitHub 上检查一次；有新版本时概览会显示提示。",
+  "Folder rules": "文件夹规则",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "为某些文件夹设置不同的质量或码率，或让文件夹保持原样。最具体的文件夹优先；其余全部使用上面的设置。",
+  "Add rule": "添加规则",
+  "Min. bitrate 1080p": "最低码率 1080p",
+  "Leave alone": "保持原样",
+  "Same as above": "同上",
+  "Mbps": "Mbps",
+  "Audio tracks": "音轨",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "默认情况下，每条音轨都按原样复制。紧凑模式将无损音轨（TrueHD、DTS-HD MA、FLAC、PCM）转换为 EAC3 640 kbps，体积小得多且随处可播放；有损音轨保持不变。",
+  "Copy 1:1 (default)": "1:1 复制（默认）",
+  "Compact lossless tracks": "紧凑无损音轨",
+  "Keep only these languages": "仅保留这些语言",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "三字母代码，以逗号分隔（eng, dut, ger）。其他语言的音轨不会放入新文件；没有语言标签的音轨始终保留。留空 = 全部保留。",
+  "Integrity check": "完整性检查",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "在后台解码每个文件开头、中间和结尾的几秒钟（最新的优先）。损坏的文件会从队列中移出并在媒体库中标记。",
+  "Notifications": "通知",
+  "Where to send": "发送到",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Discord 或 Slack webhook、带 ?chat_id= 的 Telegram 机器人 URL、ntfy 主题、带 ?token= 的 Gotify URL，或任何接受 JSON 的 URL。多个请每行一个。",
+  "Detect from the URL": "从 URL 识别",
+  "JSON webhook": "JSON webhook",
+  "Send test": "发送测试",
+  "Failed jobs, damaged files and other errors from the activity log.": "失败的任务、损坏的文件以及活动日志中的其他错误。",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "离线超过 10 分钟的 worker，以及它恢复时。",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "因 NAS 几乎已满而暂停编码时，以及恢复时。",
+  "Daily report": "每日报告",
+  "What was done in the last 24 hours, what is left and how much space is free.": "过去 24 小时完成了什么、剩余什么以及可用空间多少。",
+  "Enter a notification URL first": "请先输入通知 URL",
+  "Test message sent": "测试消息已发送",
+  "Database backups": "数据库备份",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "每晚在数据文件夹（backup/）中保存一份数据库副本；保留这么多份，0 = 关闭。",
+  "No backup yet.": "尚无备份。",
+  "copies": "份",
+  "Download backup": "下载备份",
+  "(update with docker compose pull && docker compose up -d)": "（使用 docker compose pull && docker compose up -d 更新）",
+  "Redo": "重做",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "移除此字幕并重新搜索或生成（用于时间轴错误或翻译质量差的情况）",
+  "Queued with priority": "已优先排队",
+  "Library & subtitles": "媒体库与字幕",
+  "Connections": "连接",
+  "Storage": "存储",
+  "Account": "账户"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex 响应异常：$1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "已连接 Jellyfin（版本 $1）"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin 响应异常：$1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "已连接 Emby（版本 $1）"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby 响应异常：$1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "错误：$1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "重命名隔离文件夹失败（媒体共享已挂载吗？）：$1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 已可用（当前运行 $2）。"
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 个文件疑似损坏，已从队列中移出。"
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "检查于 $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "已损坏：$1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "未送达：$1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "当前运行版本 $1。"
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "版本 $1 已可用"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "上次备份 $1。"
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "已检查 $1 · 损坏 $2 · 待检查 $3"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "活动 $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "被“$1”的文件夹规则排除"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "移除 MediaScan 生成的 $1 字幕并重新搜索或生成？"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "重做 $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "等待：无法连接 Plex"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "等待：正在 Jellyfin 中观看"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "等待：无法连接 Jellyfin"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "等待：正在 Emby 中观看"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "等待：无法连接 Emby"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "CPU 编码 关"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "损坏的文件："
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - 已从队列中移出"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "文件损坏 - 请查看文件详情"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "被文件夹规则排除"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "通知未送达"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "数据库备份失败"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "完整性检查失败"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " 条文件夹规则"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "已可用（当前运行 "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "重做字幕 "
   ]
  ]
 }

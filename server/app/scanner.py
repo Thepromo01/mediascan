@@ -29,10 +29,37 @@ def _vfloor_settings():
     return _VF['v']
 
 
-def vfloor(width, height, hdr, category):
+_rules = {'t': 0, 'v': []}
+
+
+def rules():
+    """Folder rules (setting 'rules', JSON list of {folder, min_mean, min_p5, min_vbr, skip}), longest folder first so the
+    most specific rule wins. Re-read once a minute."""
+    if time.time() - _rules['t'] > 60:
+        try: lst = json.loads(db.setting('rules') or '[]')
+        except ValueError: lst = []
+        out = []
+        for r in lst if isinstance(lst, list) else []:
+            f = str(r.get('folder') or '').strip().strip('/').replace('\\', '/')
+            if f: out.append({**r, 'folder': f, '_k': f.lower() + '/'})
+        _rules.update(t=time.time(), v=sorted(out, key=lambda r: -len(r['_k'])))
+    return _rules['v']
+
+
+def rule_for(rel):
+    """The folder rule that applies to this path (None = default settings)."""
+    k = (rel or '').lower()
+    return next((r for r in rules() if k.startswith(r['_k'])), None)
+
+
+def vfloor(width, height, hdr, category, rel=''):
     """Minimum video bitrate (bit/s) for a film with this resolution/HDR/folder."""
     rc = rescls(width or 0, height or 0)
     fhd, uhd, _ = _vfloor_settings()                              # own 4K value (0 = 2.5 x the 1080p value)
+    r = rule_for(rel)
+    if r and r.get('min_vbr') not in (None, ''):                  # folder rule: its own 1080p floor (4K then scales from it)
+        try: fhd = float(r['min_vbr']); uhd = 0
+        except (TypeError, ValueError): pass
     base = uhd * 1e6 if rc == '2160p' and uhd > 0 else fhd * 1e6 * RES_FACTOR[rc]
     return base * (HDR_FACTOR if hdr else 1) * \
         (ANIM_FACTOR if category in _anim_dirs() else 1)
@@ -104,8 +131,10 @@ def plan(s, category, rel=''):
     if is_disc(rel): return 'disc', 0
     if s['ours']: return 'done', 0
     if s['dv']: return 'dolby-vision', 0
+    r = rule_for(rel)
+    if r and r.get('skip'): return 'excluded', 0                  # folder rule: leave these files alone
     if not s['duration'] or not s['vbr']: return 'unknown', 0
-    floor = max(vfloor(s['width'], s['height'], s['hdr'], category), 0.8e6)
+    floor = max(vfloor(s['width'], s['height'], s['hdr'], category, rel), 0.8e6)
     br, c = s['vbr'], s['codec']
     if br < floor * (1.15 if c in ('hevc', 'av1', 'vp9') else 1.1): return 'efficient', 0
     # estimate of the target bitrate (the worker measures the real value with VMAF)
@@ -126,8 +155,10 @@ def plan_reason(s, category, rel='', plan=None, err=None):
     if plan == 'dolby-vision' or s.get('dv'): return 'Dolby Vision: re-encoding would drop the DV layer'
     if plan == 'no-gain': return 'Tried: the new version could not meet the quality target with a smaller file'
     if plan == 'restored': return 'Original restored from quarantine'
+    r = rule_for(rel)
+    if plan == 'excluded' or (r and r.get('skip')): return f"Excluded by the folder rule for '{r['folder'] if r else rel.split('/')[0]}'"
     if not s.get('duration') or not s.get('vbr'): return 'Duration or bitrate unknown: the saving cannot be estimated'
-    floor = max(vfloor(s.get('width'), s.get('height'), s.get('hdr'), category), 0.8e6)
+    floor = max(vfloor(s.get('width'), s.get('height'), s.get('hdr'), category, rel), 0.8e6)
     br, c = s['vbr'], (s.get('codec') or 'unknown').upper()
     mb = lambda v: f'{v / 1e6:.1f} Mbps'
     if br < floor * (1.15 if c in ('HEVC', 'AV1', 'VP9') else 1.1):
@@ -328,7 +359,7 @@ def sync_discs():
 def replan():
     """Recalculate plans from the stored data (after a change to the planning rules; no ffprobe needed)."""
     rows = db.q("SELECT id, rel, category, codec, width, height, hdr, dv, duration, vbr, ours, plan FROM files "
-                "WHERE gone=0 AND plan IN ('encode','efficient','small-gain','unknown')")
+                "WHERE gone=0 AND plan IN ('encode','efficient','small-gain','unknown','excluded')")
     upd = []
     for r in rows:
         s = dict(codec=r['codec'], width=r['width'] or 0, height=r['height'] or 0, hdr=r['hdr'] or 0, dv=r['dv'] or 0,
@@ -341,7 +372,9 @@ def replan():
         # queued encodes (not picked by hand) that now fall below the minimum bitrate: skip instead of trying
         c.execute("UPDATE jobs SET status='skipped', message='bitrate already near the minimum' WHERE kind='encode' AND "
                   "status='queued' AND priority=0 AND file_id IN (SELECT id FROM files WHERE plan IN ('efficient','small-gain'))")
+        c.execute("UPDATE jobs SET status='skipped', message='excluded by a folder rule' WHERE kind='encode' AND "
+                  "status='queued' AND file_id IN (SELECT id FROM files WHERE plan='excluded')")
         # and the other way round: the rule was relaxed again, so those files are worth encoding after all
         c.execute("UPDATE jobs SET status='queued', message=NULL WHERE kind='encode' AND status='skipped' AND "
-                  "message='bitrate already near the minimum' AND file_id IN (SELECT id FROM files WHERE gone=0 AND plan='encode')")
+                  "message IN ('bitrate already near the minimum','excluded by a folder rule') AND file_id IN (SELECT id FROM files WHERE gone=0 AND plan='encode')")
     return sum(1 for u in upd if u[0] == 'encode')

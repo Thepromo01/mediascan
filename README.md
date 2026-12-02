@@ -64,8 +64,8 @@ step, and the Info page rates your hardware and holds a knowledge base.
   the server checks it again (duration, tracks) before swapping. Replaced originals stay in
   quarantine (7 days by default) and can be restored or re-encoded with one click. Audio, subtitles,
   chapters and HDR metadata are copied 1:1.
-- **Plex-aware.** With Plex connected, a movie isn't replaced while someone is watching it, and Plex
-  refreshes after every change.
+- **Plex-, Jellyfin- and Emby-aware.** With a media server connected, a movie isn't replaced while
+  someone is watching it, and the library refreshes after every change.
 - **Subtitles in 38 languages.** MediaScan fills in the languages you choose. It searches
   OpenSubtitles, checks the timing and syncs it if needed. If nothing is found, it transcribes the
   audio with Whisper and translates with [Ollama](https://ollama.com), all on your own machine.
@@ -75,7 +75,15 @@ step, and the Info page rates your hardware and holds a knowledge base.
   darkest scene plus two fixed points), with a wipe slider, a flip mode and an enlarged view, next to
   the measured scores. Comparisons can be made automatically for every replaced film, with a storage cap.
 - **Many workers.** NVIDIA (NVENC), Intel (QSV/VA-API), AMD (AMF/VA-API), Apple Silicon
-  (VideoToolbox), or CPU (x265). Workers update themselves when the server has a new version.
+  (VideoToolbox), or CPU (x265). Workers update themselves when the server has a new version, can be
+  limited to active hours, and can wait until nobody is using the PC.
+- **Your rules.** Another quality level or bitrate per folder, or folders that are left alone;
+  optional audio compaction (lossless tracks to EAC3, only the languages you want). Off by default:
+  without rules everything is copied 1:1.
+- **Keeps you posted.** Notifications to Discord, Slack, Telegram, ntfy, Gotify or any webhook for
+  errors, offline workers, the safety brake and a daily report; nightly database backups; an
+  integrity check that spots damaged files before a worker spends an hour on them; and a note when a
+  new MediaScan version is out.
 - **Know your hardware.** The Info page shows every worker's CPU, GPU, VRAM and memory, rates them
   for GPU encoding, CPU encoding, Whisper and the translation model (Low to Ultra), lists the tools
   in use with versions, and explains every setting in plain language.

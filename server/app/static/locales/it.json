@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Scollegare Plex?",
   "Plex disconnected": "Plex scollegato",
   "Plex connected": "Plex collegato",
+  "Media server": "Server multimediale",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Funziona come Plex: nessuna sostituzione mentre qualcuno sta guardando, e un aggiornamento della libreria dopo ogni modifica.",
+  "API key (unchanged)": "chiave API (invariata)",
+  "Jellyfin API key": "Chiave API Jellyfin",
+  "Jellyfin connected": "Jellyfin collegato",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin o Emby? Collegali più tardi in Impostazioni › Server multimediale.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "La chiave API si crea nel pannello di Jellyfin, in Avanzate › Chiavi API.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "La chiave API si crea nel pannello di Emby, in Avanzate › Chiavi API.",
+  "Emby API key": "Chiave API Emby",
+  "Enter an Emby API key": "Inserisci una chiave API Emby",
+  "Emby connected": "Emby collegato",
+  "Emby disconnected": "Emby scollegato",
+  "Disconnect Emby?": "Scollegare Emby?",
+  "waiting for Emby": "in attesa di Emby",
+  "Waiting for Emby: someone is watching this film": "In attesa di Emby: qualcuno sta guardando questo film",
+  "Jellyfin disconnected": "Jellyfin scollegato",
+  "Disconnect Jellyfin?": "Scollegare Jellyfin?",
+  "Enter a Jellyfin API key": "Inserisci una chiave API Jellyfin",
+  "waiting for Jellyfin": "in attesa di Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "In attesa di Jellyfin: qualcuno sta guardando questo film",
+  "Invalid address, e.g. http://192.168.1.10:8096": "Indirizzo non valido, es. http://192.168.1.10:8096",
   "Incorrect password": "Password errata",
   "Incorrect code": "Codice errato",
   "Incorrect code from your authenticator app": "Codice errato dall'app authenticator",
@@ -620,7 +641,70 @@
   "Leave": "Esci",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "Un confronto prende 4 fotogrammi dall’originale e dalla nuova versione (circa 1–2 MB in totale). Si può creare finché l’originale è ancora in quarantena e resta finché non lo elimini, anche dopo che l’originale è sparito.",
   "Retry on CPU": "Riprova su CPU",
-  "Scan": "Scansione"
+  "Scan": "Scansione",
+  "excluded": "escluso",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "Una regola di cartella esclude questo file dalla codifica; i sottotitoli vengono comunque gestiti",
+  "Excluded by rule": "Escluso da una regola",
+  "Damaged": "Danneggiato",
+  "damaged": "danneggiato",
+  "Integrity": "Integrità",
+  "OK": "OK",
+  "not checked yet": "non ancora verificato",
+  "Check file": "Verifica file",
+  "Checking the file, this takes a moment": "Verifica del file in corso, richiede un momento",
+  "File is fine": "Il file è a posto",
+  "What is new": "Novità",
+  "1 file looks damaged and was taken out of the queue.": "1 file sembra danneggiato ed è stato tolto dalla coda.",
+  "All workers are outside their active hours.": "Tutti i worker sono fuori dalle loro ore attive.",
+  "The workers wait until their PC is no longer in use.": "I worker aspettano finché il loro PC non è più in uso.",
+  "outside active hours": "fuori dalle ore attive",
+  "outside active hours now": "ora fuori dalle ore attive",
+  "waiting: PC in use": "in attesa: PC in uso",
+  "Active hours": "Ore attive",
+  "Only take new jobs between these times (server time). Leave empty for always.": "Prendere nuovi job solo tra questi orari (ora del server). Lascia vuoto per sempre.",
+  "Updates": "Aggiornamenti",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "Controllato una volta al giorno su GitHub; la Panoramica mostra un avviso quando è uscita una versione più recente.",
+  "Folder rules": "Regole per cartella",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "Qualità o bitrate diversi per alcune cartelle, oppure lasciare stare una cartella. Vince la cartella più specifica; tutto il resto usa le impostazioni qui sopra.",
+  "Add rule": "Aggiungi regola",
+  "Min. bitrate 1080p": "Bitrate min. 1080p",
+  "Leave alone": "Lascia stare",
+  "Same as above": "Come sopra",
+  "Mbps": "Mbps",
+  "Audio tracks": "Tracce audio",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "Per impostazione predefinita ogni traccia audio viene copiata esattamente com’è. Compatta converte le tracce lossless (TrueHD, DTS-HD MA, FLAC, PCM) in EAC3 640 kbps, molto più piccolo e riproducibile ovunque; le tracce lossy restano intatte.",
+  "Copy 1:1 (default)": "Copia 1:1 (predefinito)",
+  "Compact lossless tracks": "Compatta le tracce lossless",
+  "Keep only these languages": "Mantieni solo queste lingue",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "Codici a tre lettere, separati da virgole (eng, dut, ger). Le tracce in altre lingue restano fuori dal nuovo file; le tracce senza etichetta di lingua vengono sempre mantenute. Vuoto = mantieni tutte.",
+  "Integrity check": "Controllo di integrità",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "Decodifica in background alcuni secondi all’inizio, a metà e alla fine di ogni file (prima i più recenti). I file danneggiati vengono tolti dalla coda e segnati nella Libreria.",
+  "Notifications": "Notifiche",
+  "Where to send": "Dove inviare",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Un webhook Discord o Slack, un URL bot Telegram con ?chat_id=, un topic ntfy, un URL Gotify con ?token=, o qualsiasi URL che accetti JSON. Uno per riga se sono più d’uno.",
+  "Detect from the URL": "Rileva dall’URL",
+  "JSON webhook": "Webhook JSON",
+  "Send test": "Invia test",
+  "Failed jobs, damaged files and other errors from the activity log.": "Job non riusciti, file danneggiati e altri errori dal registro attività.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "Un worker che resta offline per più di 10 minuti, e quando torna.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "Quando la codifica si mette in pausa perché il NAS è quasi pieno, e quando riprende.",
+  "Daily report": "Rapporto giornaliero",
+  "What was done in the last 24 hours, what is left and how much space is free.": "Cosa è stato fatto nelle ultime 24 ore, cosa resta e quanto spazio è libero.",
+  "Enter a notification URL first": "Inserisci prima un URL di notifica",
+  "Test message sent": "Messaggio di prova inviato",
+  "Database backups": "Backup del database",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "Una copia del database ogni notte nella cartella dati (backup/); ne vengono conservate tante, 0 = disattivato.",
+  "No backup yet.": "Nessun backup ancora.",
+  "copies": "copie",
+  "Download backup": "Scarica backup",
+  "(update with docker compose pull && docker compose up -d)": "(aggiorna con docker compose pull && docker compose up -d)",
+  "Redo": "Rifai",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "Rimuovi questo sottotitolo e cercalo o ricrealo (per una sincronizzazione sbagliata o una traduzione scadente)",
+  "Queued with priority": "In coda con priorità",
+  "Library & subtitles": "Libreria e sottotitoli",
+  "Connections": "Collegamenti",
+  "Storage": "Archiviazione",
+  "Account": "Account"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex non risponde correttamente: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin connesso (versione $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin non risponde correttamente: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby connesso (versione $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby non risponde correttamente: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "errore: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "Rinomina della cartella di quarantena non riuscita (la condivisione dei media è montata?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 è disponibile (usi $2)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 file sembrano danneggiati e sono stati tolti dalla coda."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "verificato $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "Danneggiato: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "Non consegnata: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "Usi la versione $1."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "La versione $1 è disponibile"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "Ultimo backup $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 verificati · $2 danneggiati · $3 da fare"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "attivo $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "Escluso dalla regola di cartella per '$1'"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "Rimuovere il sottotitolo $1 creato da MediaScan e cercarlo o ricrearlo?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "rifai $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "in attesa: Plex non raggiungibile"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "in attesa: in riproduzione su Jellyfin"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "in attesa: Jellyfin non raggiungibile"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "in attesa: in riproduzione su Emby"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "in attesa: Emby non raggiungibile"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "Codifica CPU off"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "File danneggiato: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - tolto dalla coda"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "file danneggiato - vedi i dettagli del file"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "escluso da una regola di cartella"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "Notifica non consegnata"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "Backup del database non riuscito"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "Controllo di integrità non riuscito"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " regola/e di cartella"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "è disponibile (usi "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "Rifai sottotitolo "
   ]
  ]
 }

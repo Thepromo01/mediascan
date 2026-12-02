@@ -1,11 +1,12 @@
 """MediaScan server: dashboard API, worker API and background tasks (scanning, replacing, quarantine)."""
-import os, re, json, time, shutil, secrets, threading, asyncio, base64, hmac, hashlib, struct, contextlib, platform, urllib.request
+import os, re, json, time, shutil, secrets, threading, asyncio, base64, hmac, hashlib, struct, contextlib, platform, urllib.request, subprocess, datetime
 from fastapi import FastAPI, Request, HTTPException, Response, Depends
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.gzip import GZipMiddleware
 from starlette.concurrency import run_in_threadpool
-from . import db, scanner
+from . import db, scanner, notify
+from starlette.background import BackgroundTask
 from .langs import NAME_NL, NAME_EN
 
 MEDIA = scanner.MEDIA
@@ -15,6 +16,7 @@ QUAR = os.path.join(WORK, 'quarantine')
 QUAR_OLD = os.path.join(WORK, 'quarantaine')                 # name before 1.0: renamed once at start (_migrate_quarantine_dir)
 ENV_PASSWORD = os.environ.get('ADMIN_PASSWORD', '')          # optional; without it: choose a password the first time
 ENV_WORKER_TOKEN = os.environ.get('WORKER_TOKEN', '')       # optional; without it: the server creates one itself
+SLOW_MS = float(os.environ.get('SLOW_MS', '1000'))          # API requests slower than this are logged (docker compose logs)
 SETUP_CODE = secrets.token_hex(4).upper()                   # only needed while there is no password yet (printed in the log)
 STALE_SEC = 600
 SESSION_DAYS = 30                                            # longest session lifetime
@@ -27,7 +29,7 @@ async def lifespan(_app):
     startup(); yield
 
 
-APP_VERSION = '1.0.1'
+APP_VERSION = '1.0.2'
 app = FastAPI(title='MediaScan', version=APP_VERSION, docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 
@@ -49,7 +51,12 @@ async def security(request: Request, call_next):
     if request.method not in ('GET', 'HEAD') and path.startswith('/api/') and not path.startswith('/api/worker/'):
         if request.headers.get('x-ms') != '1' or not request.headers.get('content-type', '').startswith('application/json'):
             return JSONResponse({'detail': 'request refused'}, status_code=403)
+    t0 = time.time()
     resp = await call_next(request)
+    ms = (time.time() - t0) * 1000
+    if path.startswith('/api/'):
+        resp.headers['Server-Timing'] = f'app;dur={ms:.0f}'
+        if ms > SLOW_MS: print(f'slow request: {request.method} {path} {ms:.0f} ms', flush=True)     # container log
     if _https(request): resp.headers['Strict-Transport-Security'] = 'max-age=31536000'
     resp.headers['X-Frame-Options'] = 'DENY'
     resp.headers['X-Content-Type-Options'] = 'nosniff'
@@ -144,6 +151,15 @@ def plex_cfg():
     if db.setting('plex_off', bool): return '', ''
     url = (db.setting('plex_url') or os.environ.get('PLEX_URL', '')).rstrip('/')
     return url, db.auth_get('plex_token') or os.environ.get('PLEX_TOKEN', '')
+
+
+def mb_cfg(kind):
+    """Jellyfin or Emby address and API key (kind = 'Jellyfin' | 'Emby'): settings <kind>_url / <kind>_off, auth <kind>_key,
+    env <KIND>_URL / <KIND>_KEY."""
+    k = kind.lower()
+    if db.setting(f'{k}_off', bool): return '', ''
+    url = (db.setting(f'{k}_url') or os.environ.get(f'{kind.upper()}_URL', '')).rstrip('/')
+    return url, db.auth_get(f'{k}_key') or os.environ.get(f'{kind.upper()}_KEY', '')
 
 
 def session(request):
@@ -510,9 +526,90 @@ def plex_refresh():
         pass
 
 
+def mb_get(kind, path, timeout=10, cfg=None, method='GET'):
+    """Jellyfin and Emby share the same (Media Browser) API; only the way the key is sent differs."""
+    url, key = cfg or mb_cfg(kind)
+    if kind == 'Emby': hdr = {'X-Emby-Token': key}
+    else: hdr = {'Authorization': f'MediaBrowser Token="{key}", Client="MediaScan", Device="server", DeviceId="mediascan", Version="{APP_VERSION}"'}
+    req = urllib.request.Request(url + path, headers={**hdr, 'Accept': 'application/json'}, method=method)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        raw = r.read()
+    return json.loads(raw) if raw else {}
+
+
+def mb_playing(kind):
+    """File names currently playing in Jellyfin/Emby. Empty = nothing / not configured; None = server unreachable."""
+    if not all(mb_cfg(kind)): return set()
+    try:
+        names = set()
+        for ses in mb_get(kind, '/Sessions?ActiveWithinSeconds=120') or []:
+            item = ses.get('NowPlayingItem') or {}
+            for p in [item.get('Path')] + [m.get('Path') for m in item.get('MediaSources') or []]:
+                if p: names.add(os.path.basename(p.replace('\\', '/')).lower())
+        return names
+    except Exception:
+        return None
+
+
+def mb_refresh(kind):
+    if not all(mb_cfg(kind)): return
+    try:
+        mb_get(kind, '/Library/Refresh', method='POST')
+    except Exception:
+        pass
+
+
+MEDIA_SERVERS = (('Plex', plex_playing), ('Jellyfin', lambda: mb_playing('Jellyfin')), ('Emby', lambda: mb_playing('Emby')))
+
+
+def media_playing():
+    """What is being watched on the connected media servers: ({file name: server}, '') or (None, server) when one of
+    them does not answer. A replace is postponed in both cases."""
+    names = {}
+    for name, fn in MEDIA_SERVERS:
+        r = fn()
+        if r is None: return None, name
+        for n in r: names.setdefault(n, name)
+    return names, ''
+
+
+def media_refresh():
+    plex_refresh(); mb_refresh('Jellyfin'); mb_refresh('Emby')
+
+
 # ------------------------------------------------------------------ dashboard API
 _ov_cache = {'t': 0, 'v': None}
+_ov_slow = {'t': 0, 'v': None}                   # library totals, savings, daily history: change rarely, cost full table scans
 _ov_lock = threading.Lock()
+
+
+def ov_dirty():
+    """Something changed that the Overview shows: recompute it on the next request."""
+    _ov_cache['t'] = 0; _ov_slow['t'] = 0
+
+
+def _overview_slow():
+    if time.time() - _ov_slow['t'] < 30 and _ov_slow['v']: return _ov_slow['v']
+    lib = db.q('SELECT COUNT(*) n, COALESCE(SUM(size),0) s FROM files WHERE gone=0', one=True)
+    sv = db.q("SELECT COALESCE(SUM(src_size-out_size),0) saved, COALESCE(SUM(src_size),0) src FROM jobs WHERE kind='encode' AND status='done'", one=True)
+    rem = db.q("SELECT COALESCE(SUM(f.size),0) s, COALESCE(SUM(f.est_save),0) e FROM jobs j JOIN files f ON f.id=j.file_id "
+               "WHERE j.kind='encode' AND j.status='queued'", one=True)
+    thr = db.q("SELECT COALESCE(SUM(src_size),0) s FROM jobs WHERE kind='encode' AND status IN ('done','no-gain') AND finished>?",
+               (time.time() - 86400,), one=True)['s']
+    v = {'library': {'files': lib['n'], 'size': lib['s'],
+                     'categories': [dict(r) for r in db.q('SELECT category, COUNT(*) n, SUM(size) s FROM files WHERE gone=0 GROUP BY category ORDER BY s DESC')],
+                     'codecs': [r['codec'] for r in db.q("SELECT codec FROM files WHERE gone=0 AND codec IS NOT NULL AND codec!='' GROUP BY codec ORDER BY COUNT(*) DESC")]},
+         'saved': sv['saved'], 'done_src': sv['src'], 'remaining_src': rem['s'], 'remaining_est_save': rem['e'],
+         'throughput_24h': thr, 'throughput_bps': thr / 86400,            # source bytes processed per day / per second (last 24 h)
+         'eta_sec': (rem['s'] / thr * 86400) if thr else None,
+         'newest': [dict(r) for r in db.q('SELECT rel, first_seen FROM files WHERE gone=0 ORDER BY first_seen DESC LIMIT 8')],
+         'damaged': db.q("SELECT COUNT(*) n FROM files WHERE gone=0 AND health LIKE 'bad%'", one=True)['n'],
+         'health': {r['s']: r['n'] for r in db.q("SELECT CASE WHEN health IS NULL THEN 'todo' WHEN health='ok' THEN 'ok' ELSE 'bad' END s, COUNT(*) n "
+                                                 "FROM files WHERE gone=0 AND plan NOT IN ('disc','error') GROUP BY s")},
+         'daily': [dict(r) for r in db.q("SELECT date(finished,'unixepoch','localtime') d, SUM(src_size-out_size) saved, COUNT(*) n FROM jobs "
+                                         "WHERE kind='encode' AND status='done' AND finished>? GROUP BY d ORDER BY d", (time.time() - 14 * 86400,))]}
+    _ov_slow.update(t=time.time(), v=v)
+    return v
 
 
 # ------------------------------------------------------------------ selection ('Process only these')
@@ -585,7 +682,7 @@ async def selection_clear(request: Request):
             db.set_setting(f'sel_{k}', '[]')
         else:
             raise HTTPException(400, 'selection still running - pause or wait until it is done')
-    _ov_cache['t'] = 0
+    ov_dirty()
     return {'ok': True}
 
 
@@ -598,37 +695,27 @@ def overview():
 
 
 def _overview():
-    lib = db.q('SELECT COUNT(*) n, COALESCE(SUM(size),0) s FROM files WHERE gone=0', one=True)
     counts = {}
     for r in db.q('SELECT kind, status, COUNT(*) n FROM jobs GROUP BY kind, status'):
         counts.setdefault(r['kind'], {})[r['status']] = r['n']
-    sv = db.q("SELECT COALESCE(SUM(src_size-out_size),0) saved, COALESCE(SUM(src_size),0) src FROM jobs WHERE kind='encode' AND status='done'", one=True)
-    rem = db.q("SELECT COALESCE(SUM(f.size),0) s, COALESCE(SUM(f.est_save),0) e FROM jobs j JOIN files f ON f.id=j.file_id "
-               "WHERE j.kind='encode' AND j.status='queued'", one=True)
-    thr = db.q("SELECT COALESCE(SUM(src_size),0) s FROM jobs WHERE kind='encode' AND status IN ('done','no-gain') AND finished>?",
-               (time.time() - 86400,), one=True)['s']
     free, total = disk_free()
     workers = []
     for w in db.q('SELECT name, last_seen, info FROM workers ORDER BY name'):
         c = worker_cfg(w['name'])
         info = json.loads(w['info'] or '{}')
         workers.append({'name': w['name'], 'last_seen': w['last_seen'], 'online': time.time() - w['last_seen'] < 120, 'info': info,
-                        'cfg': {'encode': c['encode'], 'subs': c['subs'], 'cpu': c['cpu'], 'max_height': c['max_height']},
+                        'cfg': {'encode': c['encode'], 'subs': c['subs'], 'cpu': c['cpu'], 'max_height': c['max_height'], 'hours': c['hours']},
+                        'active': in_hours(c['hours']), 'waiting': info.get('waiting') or '',
                         'update': _worker_update(w['name'], info)})
     quar = db.q("SELECT COUNT(*) n, COALESCE(SUM(size),0) s FROM quarantine WHERE state='held'", one=True)
     return {
-        'library': {'files': lib['n'], 'size': lib['s'],
-                    'categories': [dict(r) for r in db.q('SELECT category, COUNT(*) n, SUM(size) s FROM files WHERE gone=0 GROUP BY category ORDER BY s DESC')],
-                    'codecs': [r['codec'] for r in db.q("SELECT codec FROM files WHERE gone=0 AND codec IS NOT NULL AND codec!='' GROUP BY codec ORDER BY COUNT(*) DESC")]},
-        'jobs': counts, 'saved': sv['saved'], 'done_src': sv['src'], 'remaining_src': rem['s'], 'remaining_est_save': rem['e'],
-        'throughput_24h': thr, 'throughput_bps': thr / 86400,            # source bytes processed per day / per second (last 24 h)
-        'eta_sec': (rem['s'] / thr * 86400) if thr else None, 'disk': {'free': free, 'total': total},
+        **_overview_slow(),
+        'jobs': counts, 'disk': {'free': free, 'total': total},
         'paused': db.setting('paused', bool), 'subs_paused': db.setting('subs_paused', bool), 'scan': dict(scanner.state),
         'workers': workers, 'quarantine': {'n': quar['n'], 'size': quar['s']},
         'running': [row(r) for r in db.q("SELECT j.id, j.file_id, j.kind, j.cpu, j.status, j.stage, j.message, j.progress, j.worker, f.rel FROM jobs j JOIN files f ON f.id=j.file_id "
                                           "WHERE j.status IN ('running','replacing') ORDER BY j.started")],
         'events': [dict(r) for r in db.q('SELECT ts, level, msg FROM events ORDER BY id DESC LIMIT 40')],
-        'newest': [dict(r) for r in db.q('SELECT rel, first_seen FROM files WHERE gone=0 ORDER BY first_seen DESC LIMIT 8')],
         'auto_paused_disk': bool(free) and free < db.setting('min_free_gb', float) * 1e9,
         'langs': db.setting('langs'), 'setup_done': db.setting('setup_done', bool), 'version': APP_VERSION,
         'sel_waiting': _sel_waiting('encode') + _sel_waiting('subs'),
@@ -638,8 +725,7 @@ def _overview():
         'cpu_waiting': db.q("SELECT COUNT(*) n FROM jobs WHERE kind='encode' AND status='queued' AND cpu=1", one=True)['n'],
         'cpu_worker': _cpu_worker_available(),
         'discs_running': _disc_running(),
-        'daily': [dict(r) for r in db.q("SELECT date(finished,'unixepoch','localtime') d, SUM(src_size-out_size) saved, COUNT(*) n FROM jobs "
-                                        "WHERE kind='encode' AND status='done' AND finished>? GROUP BY d ORDER BY d", (time.time() - 14 * 86400,))],
+        'update': update_available(),
     }
 
 
@@ -729,7 +815,7 @@ def job_action(jid: int, action: str):
         raise HTTPException(400, 'action not possible in this status')
     if not n: raise HTTPException(409, 'the job changed in the meantime')     # a worker picked it up a moment ago
     f = db.q('SELECT rel FROM files WHERE id=?', (j['file_id'],), one=True)
-    db.event(f"{ACTION_LABEL[action]}: {_base(f['rel']) if f else jid}"); _ov_cache['t'] = 0
+    db.event(f"{ACTION_LABEL[action]}: {_base(f['rel']) if f else jid}"); ov_dirty()
     return {'ok': True}
 
 
@@ -830,7 +916,7 @@ def jobs_bulk(b: dict = Depends(jbody)):
                          [(f, now) for f in fids])
             db.set_setting(f'only_{kind}', 1)        # only hand out jobs from the selection, then pause
             db.set_setting('paused' if kind == 'encode' else 'subs_paused', 0)
-        db.event(f'{ACTION_LABEL[action]}: {len(sel)} job(s)' + (f' (all {len(rows)})' if b.get('all') else '')); _ov_cache['t'] = 0
+        db.event(f'{ACTION_LABEL[action]}: {len(sel)} job(s)' + (f' (all {len(rows)})' if b.get('all') else '')); ov_dirty()
     return {'ok': True, 'n': len(sel), 'skipped': len(rows) - len(sel)}
 
 
@@ -849,7 +935,7 @@ def files_queue(b: dict = Depends(jbody)):
                if (f['id'], k) not in busy and f['plan'] not in ('disc',)
                and not (k == 'encode' and f['plan'] in ('done', 'error', 'dolby-vision'))]     # re-encoding would drop the DV layer
         db.xmany('INSERT INTO jobs(file_id,kind,status,priority,created) VALUES(?,?,?,?,?)', new)
-    if new: db.event(f'{len(new)} job(s) queued manually'); _ov_cache['t'] = 0
+    if new: db.event(f'{len(new)} job(s) queued manually'); ov_dirty()
     return {'ok': True, 'n': len(new), 'skipped': len(files) * len(kinds) - len(new)}
 
 
@@ -879,7 +965,8 @@ def files(plan: str = '', q: str = '', new_days: float = 0, limit: int = 100, of
           cat: str = '', res: str = '', codec: str = ''):
     limit = max(1, min(limit, 500)); offset = max(0, offset)
     where, args = ['gone=0'], []
-    if plan: where.append('plan=?'); args.append(plan)
+    if plan == 'damaged': where.append("health LIKE 'bad%'")
+    elif plan: where.append('plan=?'); args.append(plan)
     if q: w, a = _q_like('rel', q); where.append(w); args += a
     if new_days > 0: where.append('first_seen>?'); args.append(time.time() - new_days * 86400)
     w2, a2 = _file_filters(cat, res, codec); where += w2; args += a2
@@ -887,7 +974,7 @@ def files(plan: str = '', q: str = '', new_days: float = 0, limit: int = 100, of
     order = _order(sort, dir, {'name': 'rel', 'size': 'size', 'vbr': 'vbr', 'plan': 'plan', 'added': 'first_seen', 'subs': 'subs_have'},
                    'first_seen DESC' if new_days > 0 else 'size DESC')
     total = db.q(f'SELECT COUNT(*) n FROM files WHERE {w}', args, one=True)['n']
-    rows = db.q(f"SELECT id, rel, size, codec, width, height, hdr, dv, vbr, plan, subs_have, first_seen, probe_err FROM files WHERE {w} "
+    rows = db.q(f"SELECT id, rel, size, codec, width, height, hdr, dv, vbr, plan, subs_have, first_seen, probe_err, health FROM files WHERE {w} "
                 f"ORDER BY {order} LIMIT ? OFFSET ?", (*args, limit, offset))
     return {'total': total, 'rows': [row(r) for r in rows]}
 
@@ -990,7 +1077,7 @@ def compare_make(file_id: int):
     err = _cmp_check(file_id)
     if err: raise HTTPException(400, err)
     _cmp_queue(file_id)
-    _ov_cache['t'] = 0
+    ov_dirty()
     return {'ok': True}
 
 
@@ -1007,7 +1094,7 @@ def compare_bulk_make(b: dict = Depends(jbody)):
     for fid in ids:
         if fid in busy or _cmp_check(fid): continue
         _cmp_queue(fid); n += 1
-    if n: db.event(f'{n} comparison(s) requested'); _ov_cache['t'] = 0
+    if n: db.event(f'{n} comparison(s) requested'); ov_dirty()
     return {'ok': True, 'n': n, 'skipped': len(ids) - n}
 
 
@@ -1066,7 +1153,7 @@ def compare_done(b: dict = Depends(wbody)):
         db.x("UPDATE compares SET status='done', finished=?, result=?, message=NULL WHERE file_id=?", (time.time(), json.dumps(b.get('result') or {}), fid))
     else:
         db.x("UPDATE compares SET status='failed', finished=?, message=? WHERE file_id=?", (time.time(), str(b.get('message', ''))[:500], fid))
-    _ov_cache['t'] = 0
+    ov_dirty()
     return {'ok': True}
 
 
@@ -1124,13 +1211,14 @@ def discs_action(b: dict = Depends(jbody)):
         db.x(f"UPDATE discs SET status='skipped', message='skipped by you' WHERE id IN ({ph}) AND status IN ('found','queued','failed')", ids)
     else:
         db.x(f"UPDATE discs SET status='found', message=NULL WHERE id IN ({ph}) AND status IN ('skipped','failed')", ids)
-    _ov_cache['t'] = 0
+    ov_dirty()
     return {'ok': True, 'n': len(ids)}
 
 
 @app.post('/api/worker/remux-next', dependencies=[Depends(require_worker)])
 def remux_next(b: dict = Depends(wbody)):
     name = str(b.get('name', ''))[:64]
+    if not in_hours(worker_cfg(name)['hours']): return Response(status_code=204)
     with _assign_lock:
         r = db.q("SELECT id, folder, kind FROM discs WHERE status='queued' ORDER BY requested LIMIT 1", one=True)
         if not r: return Response(status_code=204)
@@ -1153,7 +1241,7 @@ def _remux_done(b):
     if not b.get('ok'):
         st = 'skipped' if b.get('skip') else 'failed'
         db.x('UPDATE discs SET status=?, finished=?, message=?, worker=NULL WHERE id=?', (st, time.time(), str(b.get('message', ''))[:500], rid))
-        db.event(f"DVD/Blu-ray {r['folder']}: {b.get('message', '')}", 'warn'); _ov_cache['t'] = 0
+        db.event(f"DVD/Blu-ray {r['folder']}: {b.get('message', '')}", 'warn'); ov_dirty()
         _disc_prog.pop(rid, None)
         return {'ok': True}
     p = _disc_prog.get(rid) or {}
@@ -1165,7 +1253,7 @@ def _remux_done(b):
         db.x("UPDATE discs SET status='failed', finished=?, message=?, worker=NULL WHERE id=?", (time.time(), f'replace failed: {e}'[:500], rid))
         db.event(f"DVD/Blu-ray {r['folder']}: {e}", 'error')
     _disc_prog.pop(rid, None)
-    _ov_cache['t'] = 0
+    ov_dirty()
     return {'ok': True}
 
 
@@ -1209,7 +1297,7 @@ def _disc_replace(r, res):
     res['new_rel'] = new_rel; res['new_size'] = os.path.getsize(target)
     db.event(f"DVD/Blu-ray converted: {new_rel} ({res['new_size']/1e9:.1f} GB); the disc folder is in quarantine")
     threading.Thread(target=scanner.scan, daemon=True).start()          # read in and plan the new .mkv right away
-    threading.Thread(target=plex_refresh, daemon=True).start()
+    threading.Thread(target=media_refresh, daemon=True).start()
     return res
 
 
@@ -1251,8 +1339,8 @@ def restore(qid: int):
         c.execute("UPDATE files SET rel=?, size=?, mtime=?, ours=0, plan='restored' WHERE id=?", (r['orig_rel'], st.st_size, st.st_mtime, r['file_id']))
         c.execute("UPDATE jobs SET status='restored' WHERE id=?", (r['job_id'],))
     _refresh_probe(r['file_id'], orig, st.st_size)
-    db.event(f"Original restored: {_base(r['orig_rel'])}", 'warn'); _ov_cache['t'] = 0
-    threading.Thread(target=plex_refresh, daemon=True).start()
+    db.event(f"Original restored: {_base(r['orig_rel'])}", 'warn'); ov_dirty()
+    threading.Thread(target=media_refresh, daemon=True).start()
     return {'ok': True}
 
 
@@ -1268,7 +1356,11 @@ def get_settings():
     s = {r['key']: r['value'] for r in db.q('SELECT key, value FROM settings')}
     url, tok = plex_cfg()
     s['plex_url'] = url; s['plex_token_set'] = bool(tok); s['lang_list'] = NAME_NL; s['lang_list_en'] = NAME_EN
-    for k in [k for k in s if k.startswith(('sel_', 'wver_', 'mig_'))]: del s[k]     # internal, not for display
+    for kind in ('Jellyfin', 'Emby'):
+        url, key = mb_cfg(kind)
+        s[f'{kind.lower()}_url'] = url; s[f'{kind.lower()}_key_set'] = bool(key)
+    for k in [k for k in s if k.startswith(('sel_', 'wver_', 'mig_', 'notify_daily_last'))]: del s[k]     # internal, not for display
+    s['version'] = APP_VERSION; s['update'] = update_available()
     return s
 
 
@@ -1297,6 +1389,39 @@ def _plex_set(b):
     db.event('Plex connected'); return {'ok': True, 'version': mc.get('version')}
 
 
+@app.post('/api/jellyfin', dependencies=[Depends(require_user)])
+async def jellyfin_set(request: Request):
+    """Connect Jellyfin: {url, key} (leave key empty = keep the current one) or {clear: true}. Tests the connection right away."""
+    b = await request.json()
+    return await run_in_threadpool(_mb_set, 'Jellyfin', b)
+
+
+@app.post('/api/emby', dependencies=[Depends(require_user)])
+async def emby_set(request: Request):
+    """Connect Emby, same body as /api/jellyfin."""
+    b = await request.json()
+    return await run_in_threadpool(_mb_set, 'Emby', b)
+
+
+def _mb_set(kind, b):
+    k = kind.lower()
+    if b.get('clear'):
+        db.set_setting(f'{k}_url', ''); db.auth_set(f'{k}_key', None); db.set_setting(f'{k}_off', 1)
+        db.event(f'{kind} disconnected'); return {'ok': True}
+    url = str(b.get('url') or '').strip().rstrip('/')
+    if not re.match(r'^https?://[A-Za-z0-9.\-\[\]:]+(/[^\s]*)?$', url): raise HTTPException(400, 'Invalid address, e.g. http://192.168.1.10:8096')
+    db.set_setting(f'{k}_off', 0)
+    key = str(b.get('key') or '').strip() or mb_cfg(kind)[1]
+    if not key: raise HTTPException(400, f'Enter a {kind} API key' if kind == 'Jellyfin' else f'Enter an {kind} API key')
+    try:
+        info = mb_get(kind, '/System/Info', timeout=6, cfg=(url, key)) or {}
+        mb_get(kind, '/Sessions', timeout=6, cfg=(url, key))
+    except Exception as e:
+        raise HTTPException(400, f'{kind} is not responding properly: {str(e)[:120]}')
+    db.set_setting(f'{k}_url', url); db.auth_set(f'{k}_key', key)
+    db.event(f'{kind} connected'); return {'ok': True, 'version': info.get('Version'), 'name': info.get('ServerName')}
+
+
 # allowed values per setting: (type, min, max) or regex
 VALID = {
     'min_mean': (float, 80, 100), 'min_p5': (float, 60, 100), 'min_saving_pct': (float, 0, 90), 'min_keep_pct': (float, 0, 80), 'min_vbr_1080': (float, 0, 40), 'min_vbr_2160': (float, 0, 100),
@@ -1305,7 +1430,70 @@ VALID = {
     'langs': r'^(%s)(,(%s)){0,9}$' % ('|'.join(NAME_NL), '|'.join(NAME_NL)), 'skip_dirs': r'^[^/\\]{0,500}$', 'anim_dirs': r'^[^/\\]{0,500}$',
     'cpu_fallback': (int, 0, 1), 'cpu_preset': r'^(medium|slow)$',
     'cmp_auto': (int, 0, 1), 'cmp_max_mb': (float, 0, 100000),       # automatic comparisons; cap on the stored frames (MB, 0 = none)
+    'rules': 'json',                                                   # folder rules, checked by _check_rules
+    'audio_mode': r'^(copy|compact)$', 'audio_langs': r'^([a-z]{2,3}(,[a-z]{2,3}){0,19})?$',
+    'notify_url': r'^(https?://[^\s]{1,500}(\s+https?://[^\s]{1,500}){0,9})?$', 'notify_kind': r'^(auto|discord|slack|telegram|ntfy|gotify|json)$',
+    'notify_errors': (int, 0, 1), 'notify_workers': (int, 0, 1), 'notify_disk': (int, 0, 1), 'notify_daily': (int, 0, 1), 'notify_daily_hour': (int, 0, 23),
+    'update_check': (int, 0, 1), 'backup_keep': (int, 0, 60), 'health_check': (int, 0, 1),
 }
+
+
+def _check_rules(v):
+    """Folder rules from the dashboard: a JSON list of {folder, min_mean, min_p5, min_vbr, skip}; returns the cleaned JSON."""
+    try: lst = json.loads(v or '[]')
+    except ValueError: raise HTTPException(400, 'invalid rules')
+    if not isinstance(lst, list) or len(lst) > 50: raise HTTPException(400, 'invalid rules')
+    out = []
+    for r in lst:
+        if not isinstance(r, dict): raise HTTPException(400, 'invalid rules')
+        folder = str(r.get('folder') or '').strip().strip('/\\').replace('\\', '/')
+        if not folder or len(folder) > 300 or '..' in folder: raise HTTPException(400, 'invalid rule folder')
+        c = {'folder': folder, 'skip': bool(r.get('skip'))}
+        for k, lo, hi in (('min_mean', 80, 100), ('min_p5', 60, 100), ('min_vbr', 0, 100)):
+            if r.get(k) in (None, ''): continue
+            try: n = float(r[k])
+            except (TypeError, ValueError): raise HTTPException(400, f'invalid {k} in rule {folder}')
+            if not lo <= n <= hi: raise HTTPException(400, f'{k} in rule {folder} must be between {lo} and {hi}')
+            c[k] = n
+        if any(o['folder'].lower() == folder.lower() for o in out): raise HTTPException(400, f'rule for {folder} is listed twice')
+        out.append(c)
+    return json.dumps(out)
+
+
+@app.post('/api/notify/test', dependencies=[Depends(require_user)])
+def notify_test(b: dict = Depends(jbody)):
+    """Send a test message to the URL(s) in the form (not yet saved): {url, kind} -> {ok, errors: [..]}."""
+    urls = [u for u in str(b.get('url') or '').split() if u]
+    if not urls: raise HTTPException(400, 'Enter a notification URL')
+    errs = [e for e in (notify.test(u, str(b.get('kind') or 'auto')) for u in urls) if e]
+    return {'ok': not errs, 'errors': errs}
+
+
+BACKUP_DIR = os.path.join(os.path.dirname(db.DB_PATH) or '.', 'backup')
+
+
+def backup_now(keep=None):
+    """Copy the database to <data>/backup/mediascan-<date>.db and keep the newest `keep` copies."""
+    os.makedirs(BACKUP_DIR, exist_ok=True)
+    path = os.path.join(BACKUP_DIR, f'mediascan-{datetime.date.today():%Y-%m-%d}.db')
+    db.backup_to(path + '.tmp'); os.replace(path + '.tmp', path)
+    db.set_setting('backup_last', int(time.time()))
+    keep = db.setting('backup_keep', int) if keep is None else keep
+    old = sorted(f for f in os.listdir(BACKUP_DIR) if re.fullmatch(r'mediascan-\d{4}-\d{2}-\d{2}\.db', f))
+    for f in old[:-max(keep, 1)]:
+        try: os.remove(os.path.join(BACKUP_DIR, f))
+        except OSError: pass
+    return path
+
+
+@app.get('/api/backup', dependencies=[Depends(require_user)])
+def backup_download():
+    """A fresh copy of the database as a download (the temporary file is removed after sending)."""
+    os.makedirs(BACKUP_DIR, exist_ok=True)
+    tmp = os.path.join(BACKUP_DIR, f'download-{secrets.token_hex(4)}.db')
+    db.backup_to(tmp)
+    return FileResponse(tmp, media_type='application/x-sqlite3', filename=f'mediascan-{datetime.datetime.now():%Y-%m-%d_%H%M}.db',
+                        background=BackgroundTask(lambda: os.path.exists(tmp) and os.remove(tmp)))
 
 
 @app.post('/api/settings', dependencies=[Depends(require_user)])
@@ -1315,8 +1503,11 @@ def post_settings(b: dict = Depends(jbody)):
         rule = VALID.get(k)
         if rule is None: continue
         v = str(v).strip()
-        if isinstance(rule, str):
-            v = v.replace(' ', '') if k == 'langs' else v
+        if rule == 'json':
+            v = _check_rules(v)
+        elif isinstance(rule, str):
+            v = v.replace(' ', '') if k in ('langs', 'audio_langs') else v
+            if k == 'notify_url': v = '\n'.join(v.split())
             if not re.fullmatch(rule, v): raise HTTPException(400, f'invalid value for {k}')
         else:
             typ, lo, hi = rule
@@ -1325,16 +1516,17 @@ def post_settings(b: dict = Depends(jbody)):
             if not lo <= n <= hi: raise HTTPException(400, f'{k} must be between {lo} and {hi}')
             v = str(n)
         db.set_setting(k, v)
-        if k != 'setup_done': changed.append(f'{k}={v}')
+        if k not in ('setup_done', 'rules', 'notify_url'): changed.append(f'{k}={v}')
+        elif k == 'rules': changed.append(f'{len(json.loads(v))} folder rule(s)')
         if k in ('paused', 'subs_paused'):        # switched on/off by hand: 'only these' no longer applies
             db.set_setting('only_encode' if k == 'paused' else 'only_subs', 0)
     if changed: db.event('Settings changed: ' + ', '.join(changed))
-    if any(k in body for k in ('min_vbr_1080', 'min_vbr_2160', 'anim_dirs', 'min_saving_pct')):   # recalculate the planning and the queue
-        scanner._VF['t'] = scanner._anim['t'] = 0
+    if any(k in body for k in ('min_vbr_1080', 'min_vbr_2160', 'anim_dirs', 'min_saving_pct', 'rules')):   # recalculate the planning and the queue
+        scanner._VF['t'] = scanner._anim['t'] = scanner._rules['t'] = 0
         threading.Thread(target=lambda: (scanner.replan(), scanner.plan_jobs()), daemon=True).start()
     elif 'langs' in body:
         threading.Thread(target=scanner.plan_jobs, daemon=True).start()
-    _ov_cache['t'] = 0
+    ov_dirty()
     return {'ok': True}
 
 
@@ -1347,6 +1539,16 @@ def worker_caps(info):
     return {'encode': 'encode' in roles, 'subs': 'subs' in roles, 'cpu': False}
 
 
+def in_hours(h, now=None):
+    """Is the local time inside an active-hours window 'HH:MM-HH:MM'? '' = always. A window may wrap midnight."""
+    m = re.fullmatch(r'(\d{2}):(\d{2})-(\d{2}):(\d{2})', h or '')
+    if not m: return True
+    a, b = int(m[1]) * 60 + int(m[2]), int(m[3]) * 60 + int(m[4])
+    t = now if now is not None else time.localtime(); t = t.tm_hour * 60 + t.tm_min if not isinstance(t, int) else t
+    if a == b: return True
+    return a <= t < b if a < b else (t >= a or t < b)
+
+
 def worker_cfg(name):
     """What the worker may do (set in the dashboard), limited by what it can do."""
     w = db.q('SELECT info, cfg FROM workers WHERE name=?', (name,), one=True)
@@ -1355,7 +1557,7 @@ def worker_cfg(name):
     cfg = json.loads(w['cfg']) if w and w['cfg'] else {'encode': caps['encode'], 'subs': caps['subs'], 'max_height': int(info.get('max_height') or 0)}
     return {'encode': bool(cfg.get('encode')) and caps['encode'], 'subs': bool(cfg.get('subs')) and caps['subs'],
             'cpu': bool(cfg.get('cpu')) and caps['cpu'],          # CPU encodes are opt-in: hours per film
-            'max_height': int(cfg.get('max_height') or 0), 'caps': caps, 'raw': cfg}
+            'max_height': int(cfg.get('max_height') or 0), 'hours': str(cfg.get('hours') or ''), 'caps': caps, 'raw': cfg}
 
 
 def _worker_update(name, info):
@@ -1420,7 +1622,8 @@ def workers_list():
         job = db.q("SELECT j.kind, j.cpu, j.stage, j.progress, f.rel FROM jobs j JOIN files f ON f.id=j.file_id WHERE j.worker=? AND j.status='running'", (w['name'],))
         info = json.loads(w['info'] or '{}')
         out.append({'name': w['name'], 'last_seen': w['last_seen'], 'online': time.time() - w['last_seen'] < 120, 'info': info,
-                    'cfg': c['raw'], 'caps': c['caps'], 'jobs': [dict(j) for j in job], 'update': _worker_update(w['name'], info)})
+                    'cfg': c['raw'], 'caps': c['caps'], 'jobs': [dict(j) for j in job], 'update': _worker_update(w['name'], info),
+                    'active': in_hours(c['hours'])})
     return out
 
 
@@ -1434,10 +1637,16 @@ def workers_set(name: str, b: dict = Depends(jbody)):
         mh = int(b['max_height'] or 0)
         if mh not in (0, 480, 720, 1080, 1440, 2160): raise HTTPException(400, 'invalid resolution')
         cur['max_height'] = mh
+    if 'hours' in b:                                  # active hours 'HH:MM-HH:MM' ('' = always)
+        h = str(b['hours'] or '').strip()
+        m = re.fullmatch(r'(\d{2}):(\d{2})-(\d{2}):(\d{2})', h)
+        if h and not (m and int(m[1]) < 24 and int(m[2]) < 60 and int(m[3]) < 24 and int(m[4]) < 60): raise HTTPException(400, 'invalid hours')
+        cur['hours'] = h
     db.x('UPDATE workers SET cfg=? WHERE name=?', (json.dumps(cur), name))
     db.event(f"Worker {name}: encoding {'on' if cur.get('encode') else 'off'}, subtitles {'on' if cur.get('subs') else 'off'}, "
-             f"CPU encodes {'on' if cur.get('cpu') else 'off'}" + (f", up to {cur['max_height']}p" if cur.get('max_height') else ''))
-    _ov_cache['t'] = 0
+             f"CPU encodes {'on' if cur.get('cpu') else 'off'}" + (f", up to {cur['max_height']}p" if cur.get('max_height') else '')
+             + (f", active {cur['hours']}" if cur.get('hours') else ''))
+    ov_dirty()
     return {'ok': True}
 
 
@@ -1451,7 +1660,7 @@ def workers_forget(name: str):
                "WHERE worker=? AND status='running'", (name,))
     db.x("UPDATE compares SET status='queued', worker=NULL WHERE worker=? AND status='running'", (name,))
     db.x("UPDATE discs SET status='queued', worker=NULL WHERE worker=? AND status='running'", (name,))
-    db.x('DELETE FROM workers WHERE name=?', (name,)); db.x('DELETE FROM settings WHERE key=?', (f'wver_{name}',)); db.event(f'Worker {name} removed' + (f': {n} job(s) back in the queue' if n else '')); _ov_cache['t'] = 0
+    db.x('DELETE FROM workers WHERE name=?', (name,)); db.x('DELETE FROM settings WHERE key=?', (f'wver_{name}',)); db.event(f'Worker {name} removed' + (f': {n} job(s) back in the queue' if n else '')); ov_dirty()
     return {'ok': True}
 
 
@@ -1476,7 +1685,7 @@ def hello(b: dict = Depends(wbody)):
     if n:
         db.x("UPDATE jobs SET status='queued', worker=NULL, progress=0, message='worker restarted - rescheduled', "
              "attempts=MAX(attempts-1,0) WHERE worker=? AND status='running'", (name,))
-        db.event(f'{name} restarted: {n} interrupted job(s) back in the queue', 'warn'); _ov_cache['t'] = 0
+        db.event(f'{name} restarted: {n} interrupted job(s) back in the queue', 'warn'); ov_dirty()
     db.x("UPDATE compares SET status='queued', worker=NULL WHERE worker=? AND status='running'", (name,))
     db.x("UPDATE discs SET status='queued', worker=NULL WHERE worker=? AND status='running'", (name,))
     # new worker version: recently failed jobs get another chance (the update may have fixed the error)
@@ -1488,7 +1697,7 @@ def hello(b: dict = Depends(wbody)):
         if retried:
             db.x("UPDATE jobs SET status='queued', worker=NULL, progress=0, attempts=0, not_before=0, finished=NULL, "
                  "message='retry after worker update' WHERE status='failed' AND finished>?", (time.time() - 3 * 86400,))
-            db.event(f'{name} updated to {ver}: {retried} failed job(s) back in the queue'); _ov_cache['t'] = 0
+            db.event(f'{name} updated to {ver}: {retried} failed job(s) back in the queue'); ov_dirty()
     if ver: db.set_setting(key, ver)
     return {'ok': True, 'requeued': n, 'retried': retried}
 
@@ -1503,6 +1712,7 @@ def next_job(b: dict = Depends(wbody)):
     cpu = 1 if (kind == 'encode' and b.get('cpu')) else 0
     cfg = worker_cfg(name)
     if not cfg['cpu' if cpu else kind]: return Response(status_code=204)      # this role is switched off for this worker
+    if not in_hours(cfg['hours']): return Response(status_code=204)           # outside this worker's active hours
     try: maxh = max(0, int(b.get('max_height') or 0))
     except (TypeError, ValueError): maxh = 0
     if cfg['max_height']: maxh = cfg['max_height'] if not maxh else min(maxh, cfg['max_height'])
@@ -1533,12 +1743,18 @@ def next_job(b: dict = Depends(wbody)):
         if only and not db.q("SELECT 1 FROM jobs WHERE status='queued' AND id IN (%s) LIMIT 1" % ','.join('?' * len(ids)), ids, one=True):
             _only_done(kind)                          # the last one from the selection was handed out: pause afterwards
     d = dict(r)
-    vf = scanner.vfloor(d.pop('width'), d.pop('height'), d.pop('hdr'), d.pop('category'))
-    d['settings'] = {'min_vbr_bps': round(vf),'min_mean': db.setting('min_mean', float), 'min_p5': db.setting('min_p5', float),
+    vf = scanner.vfloor(d.pop('width'), d.pop('height'), d.pop('hdr'), d.pop('category'), r['rel'])
+    rule = scanner.rule_for(r['rel']) or {}
+    num = lambda v, dflt: float(v) if v not in (None, '') else dflt
+    d['settings'] = {'min_vbr_bps': round(vf), 'min_mean': num(rule.get('min_mean'), db.setting('min_mean', float)),
+                     'min_p5': num(rule.get('min_p5'), db.setting('min_p5', float)),
                      'langs': db.setting('langs'), 'min_saving_pct': db.setting('min_saving_pct', float),
-                     'min_keep_pct': db.setting('min_keep_pct', float), 'cpu_preset': db.setting('cpu_preset') or 'medium'}
+                     'min_keep_pct': db.setting('min_keep_pct', float), 'cpu_preset': db.setting('cpu_preset') or 'medium',
+                     'audio': {'mode': db.setting('audio_mode') or 'copy',
+                               'langs': [x for x in (db.setting('audio_langs') or '').split(',') if x]}}
+    if rule: d['rule'] = rule.get('folder')
     d['cpu'] = cpu
-    db.event(f"{name} started {'CPU encoding' if cpu else 'encoding' if kind == 'encode' else 'subtitles'}: {_base(r['rel'])}"); _ov_cache['t'] = 0
+    db.event(f"{name} started {'CPU encoding' if cpu else 'encoding' if kind == 'encode' else 'subtitles'}: {_base(r['rel'])}"); ov_dirty()
     return d
 
 
@@ -1601,9 +1817,13 @@ def done(b: dict = Depends(wbody)):
         f = db.q('SELECT subs_have FROM files WHERE id=?', (j['file_id'],), one=True)
         have = set(json.loads(f['subs_have'] or '[]')) | {m['lang'] for m in made}
         db.x('UPDATE files SET subs_have=? WHERE id=?', (json.dumps(sorted(have)), j['file_id']))
+        try: prev = [m for m in (json.loads(j['result'] or '{}').get('made') or []) if isinstance(m, dict)]     # earlier runs of this job
+        except ValueError: prev = []
+        new_langs = {m['lang'] for m in made}
+        all_made = [m for m in prev if m.get('lang') not in new_langs] + made
         db.x('UPDATE jobs SET status=?, finished=?, progress=100, result=?, message=? WHERE id=?',
-             ('done' if made else 'not-found', now, json.dumps({'made': made}), msg, jid))
-    _ov_cache['t'] = 0
+             ('done' if all_made else 'not-found', now, json.dumps({'made': all_made}), msg, jid))
+    ov_dirty()
     return {'ok': True}
 
 
@@ -1622,7 +1842,7 @@ def fail(b: dict = Depends(wbody)):
     else:
         db.x("UPDATE jobs SET status='failed', stage=NULL, finished=?, message=? WHERE id=?", (time.time(), msg, jid))
     f = db.q('SELECT rel FROM files WHERE id=?', (j['file_id'],), one=True)
-    db.event(f"Error in {_base(f['rel']) if f else jid}: {msg[:200]}", 'error'); _ov_cache['t'] = 0
+    db.event(f"Error in {_base(f['rel']) if f else jid}: {msg[:200]}", 'error'); ov_dirty()
     return {'ok': True}
 
 
@@ -1654,12 +1874,15 @@ def do_replace(j, playing=None):
         os.remove(staged); return set_job(j['id'], status='cancelled', message='original disappeared', finished=now)
     if j['src_size'] and st0.st_size != j['src_size']:
         os.remove(staged); return set_job(j['id'], status='cancelled', message='original has changed in the meantime', finished=now)
-    if playing is None: playing = plex_playing()
-    if playing is None: return set_job(j['id'], stage='waiting: Plex unreachable')
-    if os.path.basename(orig).lower() in playing: return set_job(j['id'], stage='waiting: being watched in Plex')
+    if playing is None: playing = media_playing()
+    names, down = playing
+    if names is None: return set_job(j['id'], stage=f'waiting: {down} unreachable')
+    srv = names.get(os.path.basename(orig).lower())
+    if srv: return set_job(j['id'], stage=f'waiting: being watched in {srv}')
     try:                                              # final check on the NAS itself
         p, po = scanner.ffprobe(staged), scanner.ffprobe(orig)
-        ok = abs(float(p['format'].get('duration') or 0) - float(po['format'].get('duration') or 0)) < 1.5 and len(p['streams']) == len(po['streams'])
+        dropped = int(res.get('dropped_streams') or 0)        # audio tracks left out on purpose (language filter)
+        ok = abs(float(p['format'].get('duration') or 0) - float(po['format'].get('duration') or 0)) < 1.5 and len(p['streams']) == len(po['streams']) - dropped
     except Exception:
         ok = False
     if not ok:
@@ -1703,8 +1926,8 @@ def do_replace(j, playing=None):
     db.event(f"Replaced: {_base(new_rel)} ({st0.st_size/1e9:.1f} -> {st.st_size/1e9:.1f} GB, VMAF {res.get('vmaf_mean')})")
     if db.setting('cmp_auto', bool): _cmp_queue(j['file_id'])            # picture comparison for every replaced film
     else: db.x("UPDATE compares SET status='queued', requested=? WHERE file_id=? AND status='planned'", (time.time(), j['file_id']))
-    _ov_cache['t'] = 0
-    threading.Thread(target=plex_refresh, daemon=True).start()
+    ov_dirty()
+    threading.Thread(target=media_refresh, daemon=True).start()
 
 
 def purge_quarantine():
@@ -1740,7 +1963,7 @@ def purge_compares():
         shutil.rmtree(os.path.join(CMP, str(r['file_id'])), ignore_errors=True)
         db.x('DELETE FROM compares WHERE file_id=?', (r['file_id'],))
         total -= r['kb']; removed += 1
-    if removed: db.event(f'Comparisons cleaned up: {removed} removed (over {over:.0f} MB)'); _ov_cache['t'] = 0
+    if removed: db.event(f'Comparisons cleaned up: {removed} removed (over {over:.0f} MB)'); ov_dirty()
 
 
 STARTED = time.time()
@@ -1767,7 +1990,171 @@ def requeue_stale():
             db.event(f"Worker {w['name']} offline: {n} job(s) back in the queue", 'warn')
 
 
-_sweep = {'t': 0}
+# ------------------------------------------------------------------ integrity check of the originals
+HEALTH_SEC = 25           # seconds decoded at the start, the middle and the end of a file
+
+
+def check_file(path, dur=None):
+    """Decode three short stretches of the file; '' when fine, else the first ffmpeg error. Catches truncated and damaged
+    files before they reach the queue (a worker would fail on them after copying the whole film)."""
+    if not dur:
+        try: dur = float(scanner.ffprobe(path)['format'].get('duration') or 0)
+        except Exception as e: return f'cannot be read: {str(e)[:150]}'
+    spots = [0] + ([max(0, dur / 2 - HEALTH_SEC / 2), max(0, dur - HEALTH_SEC)] if dur > 3 * HEALTH_SEC else [])
+    for t in spots:
+        cmd = ['nice', '-n', '15', 'ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-threads', '2', '-ss', f'{t:.1f}', '-t', str(HEALTH_SEC),
+               '-i', path, '-map', '0:v', '-map', '0:a?', '-f', 'null', '-']
+        try: r = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600)
+        except subprocess.TimeoutExpired: return f'decoding took too long at {t:.0f} s'
+        err = (r.stderr or '').strip().splitlines()
+        if r.returncode != 0 or err:
+            return f"at {t / 60:.0f} min: {(err[0] if err else 'decode error')[:180]}"
+    return ''
+
+
+def mark_health(fid, rel, err):
+    now = time.time()
+    db.x('UPDATE files SET health=?, health_at=? WHERE id=?', (f'bad: {err}' if err else 'ok', now, fid))
+    if err:
+        n = db.xn("UPDATE jobs SET status='skipped', message='damaged file - see the file details' WHERE file_id=? AND kind='encode' AND status='queued'", (fid,))
+        db.event(f'Damaged file: {_base(rel)} ({err})' + (' - taken out of the queue' if n else ''), 'warn')
+        notify.send('MediaScan: damaged file', f'{rel}\n{err}', 'warn', 'errors'); ov_dirty()
+
+
+@app.post('/api/files/{fid}/subs-redo', dependencies=[Depends(require_user)])
+def subs_redo(fid: int, b: dict = Depends(jbody)):
+    """Throw away a subtitle MediaScan made (wrong timing, poor translation) and search for or make it again."""
+    lang = str(b.get('lang') or '')
+    if not re.fullmatch(r'[a-z]{2}', lang): raise HTTPException(400, 'invalid language')
+    f = db.q('SELECT id, rel, subs_have FROM files WHERE id=? AND gone=0', (fid,), one=True)
+    if not f: raise HTTPException(404)
+    j = db.q("SELECT id, status, result FROM jobs WHERE file_id=? AND kind='subs' ORDER BY id DESC LIMIT 1", (fid,), one=True)
+    try: made = [m for m in (json.loads(j['result'] or '{}').get('made') or []) if isinstance(m, dict)] if j else []
+    except ValueError: made = []
+    if lang not in {m.get('lang') for m in made}: raise HTTPException(409, 'MediaScan did not make this subtitle')
+    if j['status'] in ('running', 'queued'): raise HTTPException(409, 'a subtitle job for this file is already running or queued')
+    path = os.path.splitext(os.path.join(MEDIA, f['rel']))[0] + f'.{lang}.srt'
+    if os.path.exists(path):
+        try: os.remove(path)
+        except OSError as e: raise HTTPException(500, f'cannot remove the subtitle file: {e}')
+    db.x('UPDATE files SET subs_have=? WHERE id=?', (json.dumps([l for l in json.loads(f['subs_have'] or '[]') if l != lang]), fid))
+    db.x("UPDATE jobs SET status='queued', message=?, progress=0, attempts=0, not_before=0, finished=NULL, result=?, "
+         "priority=(SELECT COALESCE(MAX(priority),0)+1 FROM jobs) WHERE id=?",
+         (f'redo {lang}', json.dumps({'made': [m for m in made if m.get('lang') != lang]}), j['id']))
+    db.event(f"Redo subtitle {lang.upper()}: {_base(f['rel'])}"); ov_dirty()
+    return {'ok': True}
+
+
+@app.post('/api/files/{fid}/check', dependencies=[Depends(require_user)])
+async def file_check(fid: int):
+    """Integrity check of one file on demand (the Library drawer)."""
+    f = db.q('SELECT id, rel, duration FROM files WHERE id=? AND gone=0', (fid,), one=True)
+    if not f: raise HTTPException(404)
+    err = await run_in_threadpool(check_file, os.path.join(MEDIA, f['rel']), f['duration'])
+    mark_health(f['id'], f['rel'], err)
+    return {'ok': not err, 'error': err}
+
+
+def health_loop():
+    """One file per round while the switch is on, newest first; nothing runs while the library is being scanned."""
+    time.sleep(90)
+    while True:
+        try:
+            if db.setting('health_check', bool) and not scanner.state.get('running'):
+                f = db.q("SELECT id, rel, duration FROM files WHERE gone=0 AND health IS NULL AND plan NOT IN ('disc','error') "
+                         "ORDER BY first_seen DESC LIMIT 1", one=True)
+                if f:
+                    path = os.path.join(MEDIA, f['rel'])
+                    if os.path.exists(path): mark_health(f['id'], f['rel'], check_file(path, f['duration']))
+                    else: db.x('UPDATE files SET health=?, health_at=? WHERE id=?', ('ok', time.time(), f['id']))   # gone: the scan handles it
+                    time.sleep(5); continue
+        except Exception as e:
+            try: db.event(f'Integrity check failed: {e}', 'warn')
+            except Exception: pass
+        time.sleep(30)
+
+
+# ------------------------------------------------------------------ update check (GitHub releases, once a day)
+RELEASES_URL = 'https://api.github.com/repos/Thepromo01/mediascan/releases/latest'
+_upd = {'t': 0}
+
+
+def _vt(v):
+    return tuple(int(x) for x in re.findall(r'\d+', str(v))[:3]) or (0,)
+
+
+def check_update():
+    if not db.setting('update_check', bool): return
+    req = urllib.request.Request(RELEASES_URL, headers={'User-Agent': f'MediaScan/{APP_VERSION}', 'Accept': 'application/vnd.github+json'})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r: rel = json.loads(r.read())
+    except Exception as e:
+        db.set_setting('upd_error', str(e)[:120]); return
+    ver = str(rel.get('tag_name') or '').lstrip('v')[:20]
+    if not ver: return
+    url = str(rel.get('html_url') or '')[:300]
+    if _vt(ver) > _vt(APP_VERSION) and db.setting('upd_latest') != ver:
+        db.event(f'MediaScan {ver} is available (you run {APP_VERSION})')
+        notify.send('MediaScan update', f'Version {ver} is available (you run {APP_VERSION}). {url}', 'info', 'daily')
+    db.set_setting('upd_latest', ver); db.set_setting('upd_url', url); db.set_setting('upd_error', ''); db.set_setting('upd_at', int(time.time()))
+    ov_dirty()
+
+
+def update_available():
+    v = db.setting('upd_latest')
+    return {'version': v, 'url': db.setting('upd_url') or ''} if v and _vt(v) > _vt(APP_VERSION) and db.setting('update_check', bool) else None
+
+
+# ------------------------------------------------------------------ daily summary + state changes that deserve a push message
+_notif = {'offline': set(), 'disk': None, 'daily': ''}
+
+
+def daily_summary():
+    since = time.time() - 86400
+    j = {r['status']: r['n'] for r in db.q("SELECT status, COUNT(*) n FROM jobs WHERE kind='encode' AND finished>? GROUP BY status", (since,))}
+    sv = db.q("SELECT COALESCE(SUM(src_size-out_size),0) s FROM jobs WHERE kind='encode' AND status='done' AND finished>?", (since,), one=True)['s']
+    subs = db.q("SELECT COUNT(*) n FROM jobs WHERE kind='subs' AND status='done' AND finished>?", (since,), one=True)['n']
+    ov = _overview_slow(); free, _ = disk_free()
+    gb = lambda b: f'{(b or 0) / 1e9:.1f} GB'
+    left = ov['eta_sec']
+    lines = [f"Last 24 h: {j.get('done', 0)} replaced ({gb(sv)} saved), {j.get('no-gain', 0)} no gain, {j.get('failed', 0)} failed, {subs} subtitle jobs done.",
+             f"Queue: {db.q("SELECT COUNT(*) n FROM jobs WHERE kind='encode' AND status='queued'", one=True)['n']} films, {gb(ov['remaining_src'])}"
+             + (f", about {left / 3600:.0f} h left" if left else '') + f". Saved in total: {gb(ov['saved'])}. Free on the NAS: {gb(free)}."]
+    if ov.get('damaged'): lines.append(f"{ov['damaged']} file(s) look damaged.")
+    if db.setting('paused', bool): lines.append('Encoding is paused.')
+    return '\n'.join(lines)
+
+
+def watch_state():
+    """Called from the background loop: workers going offline/online, the disk safety brake, the daily summary."""
+    now = time.time()
+    if now - STARTED > STALE_SEC:
+        for w in db.q('SELECT name, last_seen FROM workers'):
+            off = now - w['last_seen'] > STALE_SEC
+            if off and w['name'] not in _notif['offline']:
+                _notif['offline'].add(w['name'])
+                notify.send(f"Worker {w['name']} is offline", f"Last seen {datetime.datetime.fromtimestamp(w['last_seen']):%H:%M}.", 'warn', 'workers')
+            elif not off and w['name'] in _notif['offline']:
+                _notif['offline'].discard(w['name']); notify.send(f"Worker {w['name']} is back online", '', 'info', 'workers')
+    free, _ = disk_free()
+    low = bool(free) and free < db.setting('min_free_gb', float) * 1e9
+    if _notif['disk'] is not None and low != _notif['disk']:
+        if low: notify.send('MediaScan paused: NAS almost full', f'Only {free / 1e9:.0f} GB free, below the safety brake. Encoding is paused.', 'warn', 'disk')
+        else: notify.send('MediaScan resumed', f'{free / 1e9:.0f} GB free again on the NAS.', 'info', 'disk')
+    _notif['disk'] = low
+    lt = time.localtime(now); today = time.strftime('%Y-%m-%d', lt)
+    if db.setting('notify_daily', bool) and lt.tm_hour == db.setting('notify_daily_hour', int) and _notif['daily'] != today:
+        _notif['daily'] = today
+        if db.setting('notify_daily_last') != today:
+            db.set_setting('notify_daily_last', today); notify.send('MediaScan daily report', daily_summary(), 'info', 'daily')
+    if now - _upd['t'] > 86400:
+        _upd['t'] = now; threading.Thread(target=check_update, daemon=True).start()
+    if db.setting('backup_keep', int) > 0 and time.strftime('%Y-%m-%d', time.localtime(db.setting('backup_last', float) or 0)) != today and lt.tm_hour >= 3:
+        try: backup_now()
+        except Exception as e: db.event(f'Database backup failed: {e}', 'error')
+
+
+_sweep = {'t': 0, 'db': time.time()}
 
 
 def background_loop():
@@ -1775,7 +2162,7 @@ def background_loop():
         try:
             todo = db.q("SELECT j.id, j.file_id, j.result, j.src_size, f.rel FROM jobs j JOIN files f ON f.id=j.file_id "
                         "WHERE j.kind='encode' AND j.status='replacing'")
-            playing = plex_playing() if todo else set()
+            playing = media_playing() if todo else ({}, '')
             for j in todo:
                 try: do_replace(j, playing)
                 except Exception as e:
@@ -1786,6 +2173,9 @@ def background_loop():
             requeue_stale()
             if time.time() - _sweep['t'] > 6 * 3600:
                 _sweep['t'] = time.time(); sweep_staging()
+            if time.time() - _sweep['db'] > 1800:
+                _sweep['db'] = time.time(); db.maintain(); ov_dirty()
+            watch_state()
         except Exception as e:
             try: db.event(f'Background task failed: {e}', 'error')
             except Exception: pass
@@ -1866,8 +2256,11 @@ def startup():
         db.auth_set('mfa_reset_done', None)
     _migrate_quarantine_dir()
     os.makedirs(STAGING, exist_ok=True); os.makedirs(QUAR, exist_ok=True)
+    db.hooks.append(notify.on_event)
+    _upd['t'] = time.time() - 86400 + 120                     # first update check two minutes after start
     threading.Thread(target=background_loop, daemon=True).start()
     threading.Thread(target=scan_scheduler, daemon=True).start()
+    threading.Thread(target=health_loop, daemon=True).start()
     db.event('MediaScan started')
 
 

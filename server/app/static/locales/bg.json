@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Прекъсване на връзката с Plex?",
   "Plex disconnected": "Връзката с Plex е прекъсната",
   "Plex connected": "Plex е свързан",
+  "Media server": "Медиен сървър",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Работи по същия начин като Plex: без замяна, докато някой гледа, и опресняване на библиотеката след всяка промяна.",
+  "API key (unchanged)": "API ключ (непроменен)",
+  "Jellyfin API key": "Jellyfin API ключ",
+  "Jellyfin connected": "Jellyfin е свързан",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin или Emby? Свържете ги по-късно в Настройки › Медиен сървър.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "API ключът се създава в таблото на Jellyfin в Разширени › API ключове.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "API ключът се създава в таблото на Emby в Разширени › API ключове.",
+  "Emby API key": "Emby API ключ",
+  "Enter an Emby API key": "Въведете Emby API ключ",
+  "Emby connected": "Emby е свързан",
+  "Emby disconnected": "Връзката с Emby е прекъсната",
+  "Disconnect Emby?": "Прекъсване на връзката с Emby?",
+  "waiting for Emby": "чака Emby",
+  "Waiting for Emby: someone is watching this film": "Изчакване на Emby: някой гледа този филм",
+  "Jellyfin disconnected": "Връзката с Jellyfin е прекъсната",
+  "Disconnect Jellyfin?": "Прекъсване на връзката с Jellyfin?",
+  "Enter a Jellyfin API key": "Въведете Jellyfin API ключ",
+  "waiting for Jellyfin": "чака Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "Изчакване на Jellyfin: някой гледа този филм",
+  "Invalid address, e.g. http://192.168.1.10:8096": "Невалиден адрес, напр. http://192.168.1.10:8096",
   "Incorrect password": "Грешна парола",
   "Incorrect code": "Грешен код",
   "Incorrect code from your authenticator app": "Грешен код от приложението за удостоверяване",
@@ -620,7 +641,70 @@
   "Leave": "Излез",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "Сравнението взема 4 кадъра от оригинала и новата версия (общо около 1–2 МБ). Може да се направи, докато оригиналът е още в карантина, и се пази, докато не го изтриете, дори след като оригиналът изчезне.",
   "Retry on CPU": "Повторен опит на CPU",
-  "Scan": "Сканиране"
+  "Scan": "Сканиране",
+  "excluded": "изключен",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "Правило за папка изключва този файл от кодиране; субтитрите все пак се обработват",
+  "Excluded by rule": "Изключен по правило",
+  "Damaged": "Повреден",
+  "damaged": "повреден",
+  "Integrity": "Цялост",
+  "OK": "OK",
+  "not checked yet": "още не е проверен",
+  "Check file": "Провери файла",
+  "Checking the file, this takes a moment": "Файлът се проверява, това отнема момент",
+  "File is fine": "Файлът е наред",
+  "What is new": "Какво ново",
+  "1 file looks damaged and was taken out of the queue.": "1 файл изглежда повреден и беше изваден от опашката.",
+  "All workers are outside their active hours.": "Всички работници са извън активните си часове.",
+  "The workers wait until their PC is no longer in use.": "Работниците чакат, докато компютърът им спре да се използва.",
+  "outside active hours": "извън активните часове",
+  "outside active hours now": "сега извън активните часове",
+  "waiting: PC in use": "изчаква: компютърът се използва",
+  "Active hours": "Активни часове",
+  "Only take new jobs between these times (server time). Leave empty for always.": "Вземай нови задачи само между тези часове (време на сървъра). Оставете празно за винаги.",
+  "Updates": "Обновления",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "Проверява се веднъж дневно в GitHub; Обзорът показва бележка, когато има по-нова версия.",
+  "Folder rules": "Правила за папки",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "Друго качество или битрейт за някои папки, или оставете папка на мира. Най-конкретната папка печели; всичко останало използва настройките по-горе.",
+  "Add rule": "Добави правило",
+  "Min. bitrate 1080p": "Мин. битрейт 1080p",
+  "Leave alone": "Остави на мира",
+  "Same as above": "Както по-горе",
+  "Mbps": "Mbps",
+  "Audio tracks": "Аудио писти",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "По подразбиране всяка аудио писта се копира точно както е. Компактно преобразува пистите без загуби (TrueHD, DTS-HD MA, FLAC, PCM) в EAC3 640 kbps, който е много по-малък и се възпроизвежда навсякъде; пистите със загуби остават недокоснати.",
+  "Copy 1:1 (default)": "Копирай 1:1 (по подразбиране)",
+  "Compact lossless tracks": "Компактни писти без загуби",
+  "Keep only these languages": "Запази само тези езици",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "Трибуквени кодове, разделени със запетая (eng, dut, ger). Пистите на други езици се изпускат от новия файл; пистите без езиков етикет винаги се запазват. Празно = запази всички.",
+  "Integrity check": "Проверка на целостта",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "Декодира на заден план по няколко секунди в началото, средата и края на всеки файл (най-новите първо). Повредените файлове се извеждат от опашката и се маркират в Библиотеката.",
+  "Notifications": "Известия",
+  "Where to send": "Къде да се изпраща",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Discord или Slack webhook, URL на Telegram бот с ?chat_id=, ntfy тема, Gotify URL с ?token= или всеки URL, който приема JSON. По един на ред за няколко.",
+  "Detect from the URL": "Разпознай от URL",
+  "JSON webhook": "JSON webhook",
+  "Send test": "Изпрати тест",
+  "Failed jobs, damaged files and other errors from the activity log.": "Неуспешни задачи, повредени файлове и други грешки от дневника на активността.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "Работник, който е офлайн повече от 10 минути, и когато се върне.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "Когато кодирането спре, защото NAS е почти пълен, и когато продължи.",
+  "Daily report": "Дневен отчет",
+  "What was done in the last 24 hours, what is left and how much space is free.": "Какво беше направено през последните 24 часа, какво остава и колко място е свободно.",
+  "Enter a notification URL first": "Първо въведете URL за известия",
+  "Test message sent": "Тестовото съобщение е изпратено",
+  "Database backups": "Резервни копия на базата данни",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "Копие на базата данни всяка нощ в папката с данни (backup/); толкова се пазят, 0 = изкл.",
+  "No backup yet.": "Още няма резервно копие.",
+  "copies": "копия",
+  "Download backup": "Изтегли резервно копие",
+  "(update with docker compose pull && docker compose up -d)": "(обновете с docker compose pull && docker compose up -d)",
+  "Redo": "Отново",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "Премахни тези субтитри и ги потърси или създай отново (при грешен тайминг или слаб превод)",
+  "Queued with priority": "На опашка с приоритет",
+  "Library & subtitles": "Библиотека и субтитри",
+  "Connections": "Връзки",
+  "Storage": "Съхранение",
+  "Account": "Акаунт"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex не отговаря правилно: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin е свързан (версия $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin не отговаря правилно: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby е свързан (версия $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby не отговаря правилно: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "грешка: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "Преименуването на папката за карантина е неуспешно (монтирана ли е споделената папка с медии?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 е наличен (вие използвате $2)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 файла изглеждат повредени и бяха извадени от опашката."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "проверен $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "Повреден: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "Недоставено: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "Вие използвате версия $1."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "Версия $1 е налична"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "Последно резервно копие $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 проверени · $2 повредени · $3 остават"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "активен $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "Изключен по правилото за папка '$1'"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "Да се премахнат ли субтитрите $1, създадени от MediaScan, и да се потърсят или създадат отново?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "отново $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "изчаква: Plex не е достъпен"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "изчаква: гледа се в Jellyfin"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "изчаква: Jellyfin не е достъпен"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "изчаква: гледа се в Emby"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "изчаква: Emby не е достъпен"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "Кодиране на CPU изкл."
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "Повреден файл: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - изваден от опашката"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "повреден файл - вижте детайлите на файла"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "изключен по правило за папка"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "Известието не е доставено"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "Резервното копие на базата данни е неуспешно"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "Проверката на целостта е неуспешна"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " правило(а) за папки"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "е наличен (вие използвате "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "Субтитри отново "
   ]
  ]
 }

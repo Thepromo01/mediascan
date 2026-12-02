@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Putuskan Plex?",
   "Plex disconnected": "Plex diputuskan",
   "Plex connected": "Plex terhubung",
+  "Media server": "Server media",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Bekerja sama seperti Plex: tidak ada penggantian selama seseorang menonton, dan pustaka disegarkan setelah setiap perubahan.",
+  "API key (unchanged)": "kunci API (tidak berubah)",
+  "Jellyfin API key": "Kunci API Jellyfin",
+  "Jellyfin connected": "Jellyfin terhubung",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin atau Emby? Hubungkan nanti di Pengaturan › Server media.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "Kunci API dibuat di dasbor Jellyfin pada Lanjutan › Kunci API.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "Kunci API dibuat di dasbor Emby pada Lanjutan › Kunci API.",
+  "Emby API key": "Kunci API Emby",
+  "Enter an Emby API key": "Masukkan kunci API Emby",
+  "Emby connected": "Emby terhubung",
+  "Emby disconnected": "Emby diputuskan",
+  "Disconnect Emby?": "Putuskan Emby?",
+  "waiting for Emby": "menunggu Emby",
+  "Waiting for Emby: someone is watching this film": "Menunggu Emby: seseorang sedang menonton film ini",
+  "Jellyfin disconnected": "Jellyfin diputuskan",
+  "Disconnect Jellyfin?": "Putuskan Jellyfin?",
+  "Enter a Jellyfin API key": "Masukkan kunci API Jellyfin",
+  "waiting for Jellyfin": "menunggu Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "Menunggu Jellyfin: seseorang sedang menonton film ini",
+  "Invalid address, e.g. http://192.168.1.10:8096": "Alamat tidak valid, mis. http://192.168.1.10:8096",
   "Incorrect password": "Kata sandi salah",
   "Incorrect code": "Kode salah",
   "Incorrect code from your authenticator app": "Kode dari aplikasi autentikator salah",
@@ -620,7 +641,70 @@
   "Leave": "Keluar",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "Perbandingan mengambil 4 frame dari file asli dan versi baru (total sekitar 1–2 MB). Dapat dibuat selama file asli masih di karantina, dan tetap tersimpan sampai Anda menghapusnya, bahkan setelah file asli hilang.",
   "Retry on CPU": "Coba lagi di CPU",
-  "Scan": "Pemindaian"
+  "Scan": "Pemindaian",
+  "excluded": "dikecualikan",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "Aturan folder mengecualikan file ini dari encoding; subtitle tetap ditangani",
+  "Excluded by rule": "Dikecualikan oleh aturan",
+  "Damaged": "Rusak",
+  "damaged": "rusak",
+  "Integrity": "Integritas",
+  "OK": "OK",
+  "not checked yet": "belum diperiksa",
+  "Check file": "Periksa file",
+  "Checking the file, this takes a moment": "Memeriksa file, ini butuh waktu sebentar",
+  "File is fine": "File baik-baik saja",
+  "What is new": "Yang baru",
+  "1 file looks damaged and was taken out of the queue.": "1 file tampak rusak dan dikeluarkan dari antrean.",
+  "All workers are outside their active hours.": "Semua worker berada di luar jam aktifnya.",
+  "The workers wait until their PC is no longer in use.": "Worker menunggu sampai PC-nya tidak lagi dipakai.",
+  "outside active hours": "di luar jam aktif",
+  "outside active hours now": "sekarang di luar jam aktif",
+  "waiting: PC in use": "menunggu: PC sedang dipakai",
+  "Active hours": "Jam aktif",
+  "Only take new jobs between these times (server time). Leave empty for always.": "Ambil tugas baru hanya di antara waktu ini (waktu server). Kosongkan untuk selalu.",
+  "Updates": "Pembaruan",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "Diperiksa sekali sehari di GitHub; Ringkasan menampilkan catatan saat versi lebih baru tersedia.",
+  "Folder rules": "Aturan folder",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "Kualitas atau bitrate lain untuk folder tertentu, atau biarkan folder apa adanya. Folder yang paling spesifik menang; selebihnya memakai pengaturan di atas.",
+  "Add rule": "Tambah aturan",
+  "Min. bitrate 1080p": "Bitrate min. 1080p",
+  "Leave alone": "Biarkan",
+  "Same as above": "Sama seperti di atas",
+  "Mbps": "Mbps",
+  "Audio tracks": "Trek audio",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "Secara bawaan setiap trek audio disalin persis apa adanya. Ringkas mengonversi trek lossless (TrueHD, DTS-HD MA, FLAC, PCM) ke EAC3 640 kbps, yang jauh lebih kecil dan bisa diputar di mana saja; trek lossy tidak disentuh.",
+  "Copy 1:1 (default)": "Salin 1:1 (bawaan)",
+  "Compact lossless tracks": "Ringkas trek lossless",
+  "Keep only these languages": "Simpan hanya bahasa ini",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "Kode tiga huruf, dipisahkan koma (eng, dut, ger). Trek dalam bahasa lain tidak dimasukkan ke file baru; trek tanpa tag bahasa selalu disimpan. Kosong = simpan semua.",
+  "Integrity check": "Pemeriksaan integritas",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "Mendekode beberapa detik di awal, tengah, dan akhir setiap file di latar belakang (terbaru dahulu). File rusak dikeluarkan dari antrean dan ditandai di Pustaka.",
+  "Notifications": "Notifikasi",
+  "Where to send": "Kirim ke mana",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Webhook Discord atau Slack, URL bot Telegram dengan ?chat_id=, topik ntfy, URL Gotify dengan ?token=, atau URL apa pun yang menerima JSON. Satu per baris untuk beberapa.",
+  "Detect from the URL": "Deteksi dari URL",
+  "JSON webhook": "Webhook JSON",
+  "Send test": "Kirim uji",
+  "Failed jobs, damaged files and other errors from the activity log.": "Tugas gagal, file rusak, dan kesalahan lain dari log aktivitas.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "Worker yang offline lebih dari 10 menit, dan saat kembali.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "Saat encoding dijeda karena NAS hampir penuh, dan saat dilanjutkan.",
+  "Daily report": "Laporan harian",
+  "What was done in the last 24 hours, what is left and how much space is free.": "Apa yang dikerjakan dalam 24 jam terakhir, apa yang tersisa, dan berapa ruang kosong.",
+  "Enter a notification URL first": "Masukkan URL notifikasi dahulu",
+  "Test message sent": "Pesan uji terkirim",
+  "Database backups": "Cadangan basis data",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "Salinan basis data setiap malam di folder data (backup/); sebanyak ini disimpan, 0 = nonaktif.",
+  "No backup yet.": "Belum ada cadangan.",
+  "copies": "salinan",
+  "Download backup": "Unduh cadangan",
+  "(update with docker compose pull && docker compose up -d)": "(perbarui dengan docker compose pull && docker compose up -d)",
+  "Redo": "Ulangi",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "Hapus subtitle ini lalu cari atau buat lagi (untuk timing yang salah atau terjemahan yang buruk)",
+  "Queued with priority": "Dalam antrean dengan prioritas",
+  "Library & subtitles": "Pustaka & subtitle",
+  "Connections": "Koneksi",
+  "Storage": "Penyimpanan",
+  "Account": "Akun"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex tidak merespons dengan benar: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin terhubung (versi $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin tidak merespons dengan benar: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby terhubung (versi $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby tidak merespons dengan benar: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "kesalahan: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "Mengubah nama folder karantina gagal (apakah share media sudah ter-mount?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 tersedia (Anda memakai $2)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 file tampak rusak dan dikeluarkan dari antrean."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "diperiksa $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "Rusak: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "Tidak terkirim: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "Anda memakai versi $1."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "Versi $1 tersedia"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "Cadangan terakhir $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 diperiksa · $2 rusak · $3 tersisa"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "aktif $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "Dikecualikan oleh aturan folder untuk '$1'"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "Hapus subtitle $1 yang dibuat MediaScan lalu cari atau buat lagi?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "ulangi $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "menunggu: Plex tidak terjangkau"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "menunggu: sedang ditonton di Jellyfin"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "menunggu: Jellyfin tidak terjangkau"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "menunggu: sedang ditonton di Emby"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "menunggu: Emby tidak terjangkau"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "Encoding CPU nonaktif"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "File rusak: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - dikeluarkan dari antrean"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "file rusak - lihat detail file"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "dikecualikan oleh aturan folder"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "Notifikasi tidak terkirim"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "Cadangan basis data gagal"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "Pemeriksaan integritas gagal"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " aturan folder"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "tersedia (Anda memakai "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "Ulangi subtitle "
   ]
  ]
 }

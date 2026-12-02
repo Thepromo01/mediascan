@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Girêdana Plex qut bike?",
   "Plex disconnected": "Girêdana Plex hate qutkirin",
   "Plex connected": "Plex hate girêdan",
+  "Media server": "Servera medyayê",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Wekî Plex dixebite: dema kesek temaşe dike guhertin nabe, û piştî her guhertinê pirtûkxane nû dibe.",
+  "API key (unchanged)": "mifteya API (neguhertî)",
+  "Jellyfin API key": "Mifteya API ya Jellyfin",
+  "Jellyfin connected": "Jellyfin hate girêdan",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin an Emby? Paşê di Mîheng › Servera medyayê de girê bide.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "Mifteya API di panela Jellyfin de di bin Pêşketî › Mifteyên API de tê çêkirin.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "Mifteya API di panela Emby de di bin Pêşketî › Mifteyên API de tê çêkirin.",
+  "Emby API key": "Mifteya API ya Emby",
+  "Enter an Emby API key": "Mifteya API ya Emby binivîse",
+  "Emby connected": "Emby hate girêdan",
+  "Emby disconnected": "Girêdana Emby hate qutkirin",
+  "Disconnect Emby?": "Girêdana Emby qut bike?",
+  "waiting for Emby": "li benda Emby",
+  "Waiting for Emby: someone is watching this film": "Li benda Emby: kesek vê fîlmê temaşe dike",
+  "Jellyfin disconnected": "Girêdana Jellyfin hate qutkirin",
+  "Disconnect Jellyfin?": "Girêdana Jellyfin qut bike?",
+  "Enter a Jellyfin API key": "Mifteya API ya Jellyfin binivîse",
+  "waiting for Jellyfin": "li benda Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "Li benda Jellyfin: kesek vê fîlmê temaşe dike",
+  "Invalid address, e.g. http://192.168.1.10:8096": "Navnîşana nederbasdar, mînak http://192.168.1.10:8096",
   "Incorrect password": "Şîfre şaş e",
   "Incorrect code": "Kod şaş e",
   "Incorrect code from your authenticator app": "Koda ji sepana authenticator şaş e",
@@ -620,7 +641,70 @@
   "Leave": "Derkeve",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "Berawirdek 4 çarçove ji ya resen û ji guhertoya nû digire (bi tevahî nêzîkî 1–2 MB). Dikare were çêkirin heta ku ya resen hîn di karantînê de be, û dimîne heta ku tu wê jê bibî, tevî ku ya resen êdî tune be.",
   "Retry on CPU": "Li ser CPU dîsa biceribîne",
-  "Scan": "Venêrîn"
+  "Scan": "Venêrîn",
+  "excluded": "derxistî",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "Rêbazeke peldankê vê pelê ji encodkirinê derdixe; binnivîs dîsa jî tên kirin",
+  "Excluded by rule": "Bi rêbazê derxistî",
+  "Damaged": "Xisarbûyî",
+  "damaged": "xisarbûyî",
+  "Integrity": "Tevahî",
+  "OK": "Baş e",
+  "not checked yet": "hê nehatiye kontrolkirin",
+  "Check file": "Pelê kontrol bike",
+  "Checking the file, this takes a moment": "Pel tê kontrolkirin, ev hinek dem digire",
+  "File is fine": "Pel baş e",
+  "What is new": "Çi nû ye",
+  "1 file looks damaged and was taken out of the queue.": "1 pel xisarbûyî xuya dike û ji rêzê hat derxistin.",
+  "All workers are outside their active hours.": "Hemû worker li derveyî saetên xwe yên çalak in.",
+  "The workers wait until their PC is no longer in use.": "Worker li bendê dimînin heta PC-ya wan êdî neyê bikaranîn.",
+  "outside active hours": "li derveyî saetên çalak",
+  "outside active hours now": "niha li derveyî saetên çalak",
+  "waiting: PC in use": "li bendê: PC tê bikaranîn",
+  "Active hours": "Saetên çalak",
+  "Only take new jobs between these times (server time). Leave empty for always.": "Karên nû tenê di navbera van demên de bigire (dema serverê). Ji bo herdem vala bihêle.",
+  "Updates": "Nûvekirin",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "Rojê carekê li ser GitHub tê kontrolkirin; Nihêrîn notekê nîşan dide dema guhertoyeke nûtir derket.",
+  "Folder rules": "Rêbazên peldankan",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "Kalîte an bitrateyeke din ji bo hin peldankan, an peldankekê bi tenê bihêle. Peldanka herî taybet serdikeve; her tiştê din mîhengên jorîn bi kar tîne.",
+  "Add rule": "Rêbaz lê zêde bike",
+  "Min. bitrate 1080p": "Bitrateya kêmtirîn 1080p",
+  "Leave alone": "Bi tenê bihêle",
+  "Same as above": "Wek jor",
+  "Mbps": "Mbps",
+  "Audio tracks": "Rêçên dengê",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "Bi standardî her rêça dengê wekî xwe tê kopîkirin. Kompakt rêçên bê windahî (TrueHD, DTS-HD MA, FLAC, PCM) vediguherîne EAC3 640 kbps, ku pir biçûktir e û li her derê tê lêdan; rêçên bi windahî wekî xwe dimînin.",
+  "Copy 1:1 (default)": "1:1 kopî bike (standard)",
+  "Compact lossless tracks": "Rêçên bê windahî kompakt bike",
+  "Keep only these languages": "Tenê van zimanan biparêze",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "Kodên sê-tîpî, bi bêhnok veqetandî (eng, dut, ger). Rêçên bi zimanên din nakevin pelê nû; rêçên bê etîketa zimanê her tim tên parastin. Vala = hemû biparêze.",
+  "Integrity check": "Kontrola tevahiyê",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "Di paşxanê de çend çirkeyan li destpêk, navîn û dawiya her pelê dekod dike (yên nû pêşî). Pelên xisarbûyî ji rêzê tên derxistin û di Pirtûkxaneyê de tên nîşankirin.",
+  "Notifications": "Agahdariyan",
+  "Where to send": "Bişîne ku",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Webhookeke Discord an Slack, URL-ya botê Telegram bi ?chat_id=, mijareke ntfy, URL-ya Gotify bi ?token=, an her URL-ya ku JSON qebûl dike. Ji bo çendan, yek di her rêzê de.",
+  "Detect from the URL": "Ji URL-yê nas bike",
+  "JSON webhook": "Webhooka JSON",
+  "Send test": "Testê bişîne",
+  "Failed jobs, damaged files and other errors from the activity log.": "Karên têkçûyî, pelên xisarbûyî û çewtiyên din ji tomara çalakiyê.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "Workerek ku zêdetirî 10 xulekan offline dimîne, û dema vedigere.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "Dema encodkirin radiweste ji ber ku NAS hema tije ye, û dema dîsa dest pê dike.",
+  "Daily report": "Rapora rojane",
+  "What was done in the last 24 hours, what is left and how much space is free.": "Di 24 saetên dawî de çi hat kirin, çi maye û çiqas cih vala ye.",
+  "Enter a notification URL first": "Pêşî URL-ya agahdariyê binivîse",
+  "Test message sent": "Peyama testê hat şandin",
+  "Database backups": "Hilanînên databasê",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "Her şev kopiyeke databasê di peldanka daneyan de (backup/); ev qas tên parastin, 0 = girtî.",
+  "No backup yet.": "Hê hilanîn tune.",
+  "copies": "kopî",
+  "Download backup": "Hilanînê daxe",
+  "(update with docker compose pull && docker compose up -d)": "(bi docker compose pull && docker compose up -d nûve bike)",
+  "Redo": "Dîsa bike",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "Ev binnivîs rake û dîsa lê bigere an çêke (ji bo demsaziya çewt an wergera xirab)",
+  "Queued with priority": "Di rêzê de bi pêşanî",
+  "Library & subtitles": "Pirtûkxane & binnivîs",
+  "Connections": "Girêdan",
+  "Storage": "Hilanîn",
+  "Account": "Hesab"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex rast bersiv nade: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin ve girêdayî ye (guhertoya $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin rast bersiv nade: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby ve girêdayî ye (guhertoya $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby rast bersiv nade: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "çewtî: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "Navguhertina peldanka karantînayê têk çû (share-a medyayê mountkirî ye?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 heye (tu $2 bi kar tînî)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 pel xisarbûyî xuya dikin û ji rêzê hatin derxistin."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "kontrolkirî $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "Xisarbûyî: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "Negihîşt: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "Tu guhertoya $1 bi kar tînî."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "Guhertoya $1 heye"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "Hilanîna dawî $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 kontrolkirî · $2 xisarbûyî · $3 mane"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "çalak $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "Bi rêbaza peldankê ji bo '$1' derxistî"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "Binnivîsa $1 ya ku MediaScan çêkiriye rake û dîsa lê bigere an çêke?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "dîsa $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "li bendê: Plex nayê gihîştin"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "li bendê: niha di Jellyfin de tê temaşekirin"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "li bendê: Jellyfin nayê gihîştin"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "li bendê: niha di Emby de tê temaşekirin"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "li bendê: Emby nayê gihîştin"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "Encodkirina CPU girtî"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "Pelê xisarbûyî: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - ji rêzê hat derxistin"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "pelê xisarbûyî - li hûrguliyên pelê binêre"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "bi rêbazeke peldankê derxistî"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "Agahdarî negihîşt"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "Hilanîna databasê têk çû"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "Kontrola tevahiyê têk çû"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " rêbaz(ên) peldankan"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "heye (tu bi kar tînî: "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "Binnivîs dîsa çêke "
   ]
  ]
 }

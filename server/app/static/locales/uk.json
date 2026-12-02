@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Відключити Plex?",
   "Plex disconnected": "Plex відключено",
   "Plex connected": "Plex підключено",
+  "Media server": "Медіасервер",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Працює так само, як Plex: без заміни, поки хтось дивиться, і оновлення бібліотеки після кожної зміни.",
+  "API key (unchanged)": "API-ключ (без змін)",
+  "Jellyfin API key": "API-ключ Jellyfin",
+  "Jellyfin connected": "Jellyfin підключено",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin або Emby? Підключіть їх пізніше в Налаштування › Медіасервер.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "API-ключ створюється в панелі Jellyfin у розділі Розширені › API-ключі.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "API-ключ створюється в панелі Emby у розділі Розширені › API-ключі.",
+  "Emby API key": "API-ключ Emby",
+  "Enter an Emby API key": "Введіть API-ключ Emby",
+  "Emby connected": "Emby підключено",
+  "Emby disconnected": "Emby відключено",
+  "Disconnect Emby?": "Відключити Emby?",
+  "waiting for Emby": "очікує Emby",
+  "Waiting for Emby: someone is watching this film": "Очікування Emby: хтось дивиться цей фільм",
+  "Jellyfin disconnected": "Jellyfin відключено",
+  "Disconnect Jellyfin?": "Відключити Jellyfin?",
+  "Enter a Jellyfin API key": "Введіть API-ключ Jellyfin",
+  "waiting for Jellyfin": "очікує Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "Очікування Jellyfin: хтось дивиться цей фільм",
+  "Invalid address, e.g. http://192.168.1.10:8096": "Неправильна адреса, напр. http://192.168.1.10:8096",
   "Incorrect password": "Неправильний пароль",
   "Incorrect code": "Неправильний код",
   "Incorrect code from your authenticator app": "Неправильний код із застосунку автентифікатора",
@@ -620,7 +641,70 @@
   "Leave": "Вийти",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "Порівняння бере 4 кадри з оригіналу та нової версії (разом близько 1–2 МБ). Його можна створити, поки оригінал ще в карантині, і воно зберігається, доки ви його не видалите, навіть коли оригіналу вже немає.",
   "Retry on CPU": "Повторити на CPU",
-  "Scan": "Сканування"
+  "Scan": "Сканування",
+  "excluded": "виключено",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "Правило папки виключає цей файл із кодування; субтитри все одно обробляються",
+  "Excluded by rule": "Виключено правилом",
+  "Damaged": "Пошкоджено",
+  "damaged": "пошкоджено",
+  "Integrity": "Цілісність",
+  "OK": "OK",
+  "not checked yet": "ще не перевірено",
+  "Check file": "Перевірити файл",
+  "Checking the file, this takes a moment": "Файл перевіряється, це займе трохи часу",
+  "File is fine": "Файл у порядку",
+  "What is new": "Що нового",
+  "1 file looks damaged and was taken out of the queue.": "1 файл виглядає пошкодженим і вилучений з черги.",
+  "All workers are outside their active hours.": "Усі workers поза своїми активними годинами.",
+  "The workers wait until their PC is no longer in use.": "Workers чекають, доки їхній ПК не перестануть використовувати.",
+  "outside active hours": "поза активними годинами",
+  "outside active hours now": "зараз поза активними годинами",
+  "waiting: PC in use": "очікування: ПК використовується",
+  "Active hours": "Активні години",
+  "Only take new jobs between these times (server time). Leave empty for always.": "Брати нові завдання лише між цими годинами (час сервера). Залиште порожнім, щоб завжди.",
+  "Updates": "Оновлення",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "Перевіряється раз на день на GitHub; Огляд показує примітку, коли вийшла новіша версія.",
+  "Folder rules": "Правила папок",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "Інша якість або бітрейт для деяких папок, або не чіпати папку. Перемагає найконкретніша папка; усе інше використовує налаштування вище.",
+  "Add rule": "Додати правило",
+  "Min. bitrate 1080p": "Мін. бітрейт 1080p",
+  "Leave alone": "Не чіпати",
+  "Same as above": "Як вище",
+  "Mbps": "Mbps",
+  "Audio tracks": "Аудіодоріжки",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "За замовчуванням кожна аудіодоріжка копіюється як є. Компактно перетворює доріжки без втрат (TrueHD, DTS-HD MA, FLAC, PCM) в EAC3 640 kbps — значно менший і відтворюється всюди; доріжки із втратами не чіпаються.",
+  "Copy 1:1 (default)": "Копіювати 1:1 (за замовчуванням)",
+  "Compact lossless tracks": "Стиснути доріжки без втрат",
+  "Keep only these languages": "Залишити лише ці мови",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "Трилітерні коди через кому (eng, dut, ger). Доріжки іншими мовами не потрапляють у новий файл; доріжки без мовної мітки завжди зберігаються. Порожньо = залишити всі.",
+  "Integrity check": "Перевірка цілісності",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "У фоні декодує кілька секунд на початку, в середині та в кінці кожного файлу (найновіші першими). Пошкоджені файли вилучаються з черги й позначаються в Бібліотеці.",
+  "Notifications": "Сповіщення",
+  "Where to send": "Куди надсилати",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Вебхук Discord або Slack, URL Telegram-бота з ?chat_id=, тема ntfy, URL Gotify з ?token= або будь-який URL, що приймає JSON. Кілька — по одному в рядку.",
+  "Detect from the URL": "Визначити з URL",
+  "JSON webhook": "JSON-вебхук",
+  "Send test": "Надіслати тест",
+  "Failed jobs, damaged files and other errors from the activity log.": "Невдалі завдання, пошкоджені файли та інші помилки з журналу активності.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "Worker, що офлайн понад 10 хвилин, і коли він повернувся.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "Коли кодування призупиняється, бо NAS майже повний, і коли воно відновлюється.",
+  "Daily report": "Щоденний звіт",
+  "What was done in the last 24 hours, what is left and how much space is free.": "Що зроблено за останні 24 години, що залишилось і скільки місця вільно.",
+  "Enter a notification URL first": "Спочатку введіть URL для сповіщень",
+  "Test message sent": "Тестове повідомлення надіслано",
+  "Database backups": "Резервні копії бази даних",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "Копія бази даних щоночі в папці даних (backup/); зберігається стільки копій, 0 = вимк.",
+  "No backup yet.": "Резервних копій ще немає.",
+  "copies": "копій",
+  "Download backup": "Завантажити резервну копію",
+  "(update with docker compose pull && docker compose up -d)": "(оновіть через docker compose pull && docker compose up -d)",
+  "Redo": "Переробити",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "Видалити ці субтитри та знайти або створити їх знову (за неправильного таймінгу чи поганого перекладу)",
+  "Queued with priority": "У черзі з пріоритетом",
+  "Library & subtitles": "Бібліотека та субтитри",
+  "Connections": "Підключення",
+  "Storage": "Сховище",
+  "Account": "Обліковий запис"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex відповідає некоректно: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin підключено (версія $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin відповідає некоректно: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby підключено (версія $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby відповідає некоректно: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "помилка: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "Не вдалося перейменувати теку карантину (чи змонтована мережева папка з медіа?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "Доступна MediaScan $1 (у вас $2)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 файлів виглядають пошкодженими і вилучені з черги."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "перевірено $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "Пошкоджено: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "Не доставлено: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "У вас версія $1."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "Доступна версія $1"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "Остання резервна копія $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 перевірено · $2 пошкоджено · $3 залишилось"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "активний $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "Виключено правилом папки '$1'"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "Видалити субтитри $1, створені MediaScan, і знайти або створити їх знову?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "переробити $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "очікування: Plex недоступний"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "очікування: переглядається в Jellyfin"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "очікування: Jellyfin недоступний"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "очікування: переглядається в Emby"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "очікування: Emby недоступний"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "Кодування на CPU вимк."
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "Пошкоджений файл: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - вилучено з черги"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "пошкоджений файл - див. відомості про файл"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "виключено правилом папки"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "Сповіщення не доставлено"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "Резервне копіювання бази даних не вдалося"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "Перевірка цілісності не вдалася"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " правил(о) папок"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "доступна (у вас "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "Переробити субтитри "
   ]
  ]
 }

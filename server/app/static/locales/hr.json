@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Prekinuti vezu s Plexom?",
   "Plex disconnected": "Veza s Plexom prekinuta",
   "Plex connected": "Plex povezan",
+  "Media server": "Medijski poslužitelj",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Radi isto kao Plex: nema zamjene dok netko gleda, a biblioteka se osvježava nakon svake promjene.",
+  "API key (unchanged)": "API ključ (nepromijenjen)",
+  "Jellyfin API key": "Jellyfin API ključ",
+  "Jellyfin connected": "Jellyfin povezan",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin ili Emby? Poveži ih kasnije pod Postavke › Medijski poslužitelj.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "API ključ se izrađuje u Jellyfin nadzornoj ploči pod Napredno › API ključevi.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "API ključ se izrađuje u Emby nadzornoj ploči pod Napredno › API ključevi.",
+  "Emby API key": "Emby API ključ",
+  "Enter an Emby API key": "Unesi Emby API ključ",
+  "Emby connected": "Emby povezan",
+  "Emby disconnected": "Veza s Embyjem prekinuta",
+  "Disconnect Emby?": "Prekinuti vezu s Embyjem?",
+  "waiting for Emby": "čeka Emby",
+  "Waiting for Emby: someone is watching this film": "Čeka se Emby: netko gleda ovaj film",
+  "Jellyfin disconnected": "Veza s Jellyfinom prekinuta",
+  "Disconnect Jellyfin?": "Prekinuti vezu s Jellyfinom?",
+  "Enter a Jellyfin API key": "Unesi Jellyfin API ključ",
+  "waiting for Jellyfin": "čeka Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "Čeka se Jellyfin: netko gleda ovaj film",
+  "Invalid address, e.g. http://192.168.1.10:8096": "Neispravna adresa, npr. http://192.168.1.10:8096",
   "Incorrect password": "Netočna lozinka",
   "Incorrect code": "Netočan kod",
   "Incorrect code from your authenticator app": "Netočan kod iz aplikacije za autentifikaciju",
@@ -620,7 +641,70 @@
   "Leave": "Otiđi",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "Usporedba uzima 4 sličice iz originala i nove verzije (ukupno oko 1–2 MB). Može se napraviti dok je original još u karanteni i ostaje dok je ne obrišeš, čak i nakon što original nestane.",
   "Retry on CPU": "Pokušaj ponovno na CPU-u",
-  "Scan": "Skeniranje"
+  "Scan": "Skeniranje",
+  "excluded": "izuzeto",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "Pravilo mape izuzima ovu datoteku iz kodiranja; titlovi se ipak obrađuju",
+  "Excluded by rule": "Izuzeto pravilom",
+  "Damaged": "Oštećeno",
+  "damaged": "oštećeno",
+  "Integrity": "Integritet",
+  "OK": "OK",
+  "not checked yet": "još nije provjereno",
+  "Check file": "Provjeri datoteku",
+  "Checking the file, this takes a moment": "Datoteka se provjerava, ovo traje trenutak",
+  "File is fine": "Datoteka je u redu",
+  "What is new": "Što je novo",
+  "1 file looks damaged and was taken out of the queue.": "1 datoteka izgleda oštećeno i izbačena je iz reda čekanja.",
+  "All workers are outside their active hours.": "Svi workeri su izvan svojih aktivnih sati.",
+  "The workers wait until their PC is no longer in use.": "Workeri čekaju dok se njihov PC više ne koristi.",
+  "outside active hours": "izvan aktivnih sati",
+  "outside active hours now": "trenutno izvan aktivnih sati",
+  "waiting: PC in use": "čeka: PC se koristi",
+  "Active hours": "Aktivni sati",
+  "Only take new jobs between these times (server time). Leave empty for always.": "Uzimaj nove poslove samo između ovih vremena (vrijeme poslužitelja). Ostavi prazno za uvijek.",
+  "Updates": "Ažuriranja",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "Provjerava se jednom dnevno na GitHubu; Pregled pokazuje napomenu kad izađe novija verzija.",
+  "Folder rules": "Pravila mapa",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "Druga kvaliteta ili bitrate za neke mape, ili ostavi mapu na miru. Pobjeđuje najkonkretnija mapa; sve ostalo koristi gornje postavke.",
+  "Add rule": "Dodaj pravilo",
+  "Min. bitrate 1080p": "Min. bitrate 1080p",
+  "Leave alone": "Ostavi na miru",
+  "Same as above": "Kao iznad",
+  "Mbps": "Mbps",
+  "Audio tracks": "Audio zapisi",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "Zadano se svaki audio zapis kopira točno kakav jest. Kompaktno pretvara zapise bez gubitaka (TrueHD, DTS-HD MA, FLAC, PCM) u EAC3 640 kbps, koji je mnogo manji i svira svugdje; zapisi s gubicima ostaju netaknuti.",
+  "Copy 1:1 (default)": "Kopiraj 1:1 (zadano)",
+  "Compact lossless tracks": "Kompaktiraj zapise bez gubitaka",
+  "Keep only these languages": "Zadrži samo ove jezike",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "Troslovni kodovi odvojeni zarezom (eng, dut, ger). Zapisi na drugim jezicima izostavljaju se iz nove datoteke; zapisi bez oznake jezika uvijek se zadržavaju. Prazno = zadrži sve.",
+  "Integrity check": "Provjera integriteta",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "U pozadini dekodira nekoliko sekundi na početku, sredini i kraju svake datoteke (najnovije prvo). Oštećene datoteke izbacuju se iz reda čekanja i označavaju u Biblioteci.",
+  "Notifications": "Obavijesti",
+  "Where to send": "Kamo slati",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Discord ili Slack webhook, URL Telegram bota s ?chat_id=, ntfy tema, Gotify URL s ?token= ili bilo koji URL koji prima JSON. Po jedan u retku za više njih.",
+  "Detect from the URL": "Prepoznaj iz URL-a",
+  "JSON webhook": "JSON webhook",
+  "Send test": "Pošalji test",
+  "Failed jobs, damaged files and other errors from the activity log.": "Neuspjeli poslovi, oštećene datoteke i druge greške iz dnevnika aktivnosti.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "Worker koji je offline dulje od 10 minuta, i kad se vrati.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "Kad se kodiranje pauzira jer je NAS gotovo pun, i kad se nastavi.",
+  "Daily report": "Dnevni izvještaj",
+  "What was done in the last 24 hours, what is left and how much space is free.": "Što je napravljeno u posljednja 24 sata, što je ostalo i koliko je prostora slobodno.",
+  "Enter a notification URL first": "Prvo unesi URL za obavijesti",
+  "Test message sent": "Testna poruka poslana",
+  "Database backups": "Sigurnosne kopije baze podataka",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "Kopija baze podataka svake noći u mapi podataka (backup/); toliko se čuva, 0 = isključeno.",
+  "No backup yet.": "Još nema sigurnosne kopije.",
+  "copies": "kopija",
+  "Download backup": "Preuzmi sigurnosnu kopiju",
+  "(update with docker compose pull && docker compose up -d)": "(ažuriraj s docker compose pull && docker compose up -d)",
+  "Redo": "Ponovi",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "Ukloni ovaj titl i ponovno ga potraži ili izradi (zbog krivog vremena ili lošeg prijevoda)",
+  "Queued with priority": "U redu čekanja s prednošću",
+  "Library & subtitles": "Biblioteka i titlovi",
+  "Connections": "Veze",
+  "Storage": "Pohrana",
+  "Account": "Račun"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex ne odgovara ispravno: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin povezan (verzija $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin ne odgovara ispravno: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby povezan (verzija $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby ne odgovara ispravno: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "greška: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "Preimenovanje mape karantene nije uspjelo (je li dijeljenje medija montirano?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 je dostupan (koristiš $2)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 datoteka izgleda oštećeno i izbačene su iz reda čekanja."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "provjereno $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "Oštećeno: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "Nije isporučeno: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "Koristiš verziju $1."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "Verzija $1 je dostupna"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "Posljednja sigurnosna kopija $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 provjereno · $2 oštećeno · $3 preostalo"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "aktivno $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "Izuzeto pravilom mape za '$1'"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "Ukloniti $1 titl koji je MediaScan izradio i ponovno ga potražiti ili izraditi?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "ponovi $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "čeka: Plex nedostupan"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "čeka: gleda se u Jellyfinu"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "čeka: Jellyfin nedostupan"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "čeka: gleda se u Embyju"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "čeka: Emby nedostupan"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "CPU kodiranje isključeno"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "Oštećena datoteka: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - izbačeno iz reda čekanja"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "oštećena datoteka - pogledaj detalje datoteke"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "izuzeto pravilom mape"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "Obavijest nije isporučena"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "Sigurnosna kopija baze podataka nije uspjela"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "Provjera integriteta nije uspjela"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " pravilo/a mapa"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "je dostupan (koristiš "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "Ponovi titl "
   ]
  ]
 }

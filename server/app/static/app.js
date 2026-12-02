@@ -293,13 +293,13 @@ function onSearch(el){ clearTimeout(searchT); searchT = setTimeout(async()=>{ fi
 const LABEL = {queued:'queued', running:'running', replacing:'replacing', done:'done', failed:'failed', 'no-gain':'no gain',
   skipped:'skipped', cancelled:'cancelled', restored:'restored', 'not-found':'nothing found', subtitles:'subtitles',
   encode:'to encode', efficient:'already efficient', 'small-gain':'small gain', 'dolby-vision':'Dolby Vision', disc:'DVD/Blu-ray',
-  unknown:'unknown', error:'read error', waiting:'waiting for Plex'};
+  unknown:'unknown', error:'read error', excluded:'excluded', waiting:'waiting for Plex', waitingjf:'waiting for Jellyfin', waitingemby:'waiting for Emby'};
 const HELP = {queued:'Waiting for a worker; the queue runs from top to bottom', running:'A worker is busy with this file', replacing:'The new version is on the NAS and is swapped in as soon as nobody is watching',
   done:'Replaced after the quality check; the original is in quarantine for a while', failed:'Stopped with an error; see the message and try again', 'no-gain':'The new file would save less than the minimum saving, so the original was kept',
   skipped:'Skipped by you; Retry puts it back in the queue', cancelled:'Stopped because the file changed or disappeared', restored:'The original was put back from quarantine', 'not-found':'No subtitles found online and none could be made',
   subtitles:'A worker is searching or making subtitles', encode:'Planned for encoding', efficient:'Already efficient: encoding would hardly save anything', 'small-gain':'Would save less than the minimum saving', 'dolby-vision':'Dolby Vision: not re-encoded, the DV layer would be lost',
-  disc:'Part of a DVD or Blu-ray folder; convert it on the DVD & Blu-ray page', error:'The file could not be read; see the drawer', waiting:'Waiting for Plex: someone is watching this film'};
-function chip(st){ const cls = {running:'running',done:'done',failed:'failed',replacing:'replacing',subtitles:'running',waiting:'replacing'}[st]||''; return `<span class="chip ${cls}" ${HELP[st]?`title="${esc(HELP[st])}"`:''}>${esc(LABEL[st]||st)}</span>`; }
+  disc:'Part of a DVD or Blu-ray folder; convert it on the DVD & Blu-ray page', error:'The file could not be read; see the drawer', waiting:'Waiting for Plex: someone is watching this film', waitingjf:'Waiting for Jellyfin: someone is watching this film', waitingemby:'Waiting for Emby: someone is watching this film', excluded:'A folder rule excludes this file from encoding; subtitles are still handled'};
+function chip(st){ const cls = {running:'running',done:'done',failed:'failed',replacing:'replacing',subtitles:'running',waiting:'replacing',waitingjf:'replacing',waitingemby:'replacing'}[st]||''; return `<span class="chip ${cls}" ${HELP[st]?`title="${esc(HELP[st])}"`:''}>${esc(LABEL[st]||st)}</span>`; }
 const cpuTag = r => r && r.cpu ? ' <span class="chip cpu" title="Encoded on the CPU with x265 (tune grain)">CPU</span>' : '';
 function langChips(have, made){ return (OV?.langs||'en,nl,tr').split(',').map(l=> `<span class="lang ${made?.includes(l)?'made':have?.includes(l)?'have':'miss'}">${l.toUpperCase()}</span>`).join(''); }
 function fileInfo(r){ const p=[]; if(r.codec) p.push(r.codec.toUpperCase()); if(r.width) p.push(res(r.width,r.height)); if(r.hdr) p.push('HDR'); if(r.dv) p.push('DV'); if(r.vbr) p.push((r.vbr/1e6).toFixed(1)+' Mbps'); return p.join(' · '); }
@@ -373,6 +373,8 @@ R.overview = (v) => {
   ${OV.paused&&OV.subs_paused?`<div class="banner row"><span>Encoding and subtitles are paused.</span><span class="btns"><button class="sm" ${on('click','resume','paused')}>Resume encoding</button><button class="sm" ${on('click','resume','subs_paused')}>Resume subtitles</button></span></div>`
     : OV.paused?`<div class="banner row"><span>Encoding is paused: no new encode jobs are handed out.</span><button class="sm" ${on('click','resume','paused')}>Resume</button></div>`
     : OV.subs_paused?`<div class="banner row"><span>Subtitles are paused: no new subtitle jobs are handed out.</span><button class="sm" ${on('click','resume','subs_paused')}>Resume</button></div>`:''}
+  ${OV.update?`<div class="banner row"><span>MediaScan ${esc(OV.update.version)} is available (you run ${esc(OV.version)}).</span><a class="acc" href="${esc(OV.update.url||'https://github.com/Thepromo01/mediascan/releases')}" target="_blank" rel="noopener">What is new</a></div>`:''}
+  ${OV.damaged?`<div class="banner row"><span>${OV.damaged===1?'1 file looks damaged':nf(OV.damaged)+' files look damaged'} and ${OV.damaged===1?'was':'were'} taken out of the queue.</span><button class="sm" data-click=\'["goDamaged"]\'>Show</button></div>`:''}
   ${scanBanner()}
   <div class="hero">
     <div class="card kpi acc"><div class="l">Saved</div><div class="v">${size(OV.saved)}</div><div class="s">${OV.done_src?pct(OV.saved,OV.done_src)+'% smaller on processed files':'nothing processed yet'}</div></div>
@@ -408,7 +410,7 @@ function workerRow(w){
   return `<div style="padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer" data-click=\'["go","workers"]\'>
     <div class="row1" style="border:0;padding:0"><span class="t"><span class="dot ${w.online?'ok':'bad'}" style="display:inline-block;margin-right:8px"></span><b>${esc(w.name)}</b></span><span class="w">${w.online?'online':'seen '+ago(w.last_seen)}</span></div>
     <div class="sub" style="margin-left:16px">${esc(i.gpu||'')}${i.encoder?' · '+esc(i.encoder):''}${i.os?' · '+esc(i.os):''}</div>
-    <div class="sub" style="margin-left:16px">${roles}${c.max_height?` · up to ${num(c.max_height)}p`:''}${jobs.length?` · working on ${jobs.map(j=>`<span class="acc">${esc(base(j.rel))}</span>`).join(', ')}`:''}</div></div>`;
+    <div class="sub" style="margin-left:16px">${roles}${c.max_height?` · up to ${num(c.max_height)}p`:''}${c.hours?` · <span>active ${esc(c.hours.replace('-',' – '))}</span>`:''}${w.online&&w.active===false?' · <span class="acc">outside active hours</span>':''}${w.online&&w.waiting&&!jobs.length?' · <span class="acc">waiting: PC in use</span>':''}${jobs.length?` · working on ${jobs.map(j=>`<span class="acc">${esc(base(j.rel))}</span>`).join(', ')}`:''}</div></div>`;
 }
 function scanBanner(){
   const sc = OV.scan || {}; if (!sc.running) return '';
@@ -432,6 +434,8 @@ function idleReason(){
   if (OV.paused && e.queued && !su.queued) return {text:'Encoding is paused.', btn:`<button class="sm" ${on('click','resume','paused')}>Resume</button>`};
   if (OV.subs_paused && su.queued && !e.queued) return {text:'Subtitles are paused.', btn:`<button class="sm" ${on('click','resume','subs_paused')}>Resume</button>`};
   if (OV.auto_paused_disk) return {text:'Paused automatically: the NAS has less free space than the safety brake.', btn:goBtn('settings','Open settings')};
+  if (queued && online.every(w=>w.active===false)) return {text:'All workers are outside their active hours.', btn:goBtn('workers','Open Workers')};
+  if (queued && online.every(w=>w.waiting)) return {text:'The workers wait until their PC is no longer in use.', btn:''};
   if (!queued) return {text:'The queue is empty. New files are queued after a scan.', btn:`<button class="sm" data-click='["scanNow"]'>Scan now</button>`};
   return {text:'A worker picks up the next job within a few seconds.', btn:''};
 }
@@ -439,8 +443,8 @@ function jobEta(j){ const p = +j.progress || 0; if (!j.started || p < 5 || p >= 
 function stepTxt(j){ const m = String(j.message||'').match(/\b(\d+)\/(\d+)\b/); return m ? ` · step ${m[1]} of ${m[2]}` : ''; }
 function runningHtml0(){
   if(!OV.running.length) { if ((OV.discs_running||[]).length) return ''; const r = idleReason(); return `<div class="empty idle"><div>${r.text}</div>${r.btn?`<div class="ea">${r.btn}</div>`:''}</div>`; }
-  return OV.running.map(j=>{ const waiting = j.status==='replacing' && /watched|Plex/i.test(j.stage||''); return `<div class="job" ${on('click','openFile',j.file_id)}>
-    <div class="row1" style="border:0;padding:0"><span class="t n">${esc(base(j.rel))}</span><span>${chip(j.kind==='subs'?'subtitles':waiting?'waiting':j.status==='replacing'?'replacing':'running')}${cpuTag(j)}</span></div>
+  return OV.running.map(j=>{ const waiting = j.status==='replacing' && /watched|Plex|Jellyfin|Emby/i.test(j.stage||'') ? (/Jellyfin/.test(j.stage||'')?'waitingjf':/Emby/.test(j.stage||'')?'waitingemby':'waiting') : ''; return `<div class="job" ${on('click','openFile',j.file_id)}>
+    <div class="row1" style="border:0;padding:0"><span class="t n">${esc(base(j.rel))}</span><span>${chip(j.kind==='subs'?'subtitles':waiting||(j.status==='replacing'?'replacing':'running'))}${cpuTag(j)}</span></div>
     <div class="m"><span>${esc(trW(j.stage||''))}${j.message&&!stepTxt(j)?' · '+esc(trW(j.message)):''}${stepTxt(j)}${jobEta(j)}</span><span>${Math.round(j.progress||0)}%</span></div>
     <div class="bar ${j.kind==='subs'?'soft':''}"><i style="width:${j.progress||0}%"></i></div></div>`; }).join('');
 }
@@ -568,7 +572,7 @@ async function failedPage(v, seq, k, tabs){
   setView(v, pageHead() + listCard({tabs, extra:filterBar(), body, total:d.total, cols:4, empty:{text:k==='encode'?'No failed encodes.':'No failed subtitle jobs.'}}));
 }
 
-const PLANS = [['','All'],['encode','Encoding'],['done','Done'],['efficient','Already efficient'],['small-gain','Small gain'],['no-gain','No gain'],['dolby-vision','Dolby Vision'],['disc','DVD/Blu-ray'],['restored','Restored'],['error','Error']];
+const PLANS = [['','All'],['encode','Encoding'],['done','Done'],['efficient','Already efficient'],['small-gain','Small gain'],['no-gain','No gain'],['dolby-vision','Dolby Vision'],['disc','DVD/Blu-ray'],['restored','Restored'],['excluded','Excluded by rule'],['error','Error'],['damaged','Damaged']];
 let libPlan = '';
 async function filesPage(v, seq, newDays, tabs=''){
   const plan = newDays ? '' : libPlan;
@@ -578,7 +582,7 @@ async function filesPage(v, seq, newDays, tabs=''){
   bulk = {type:'files', total:d.total, allowAll:false, actions:[['Encoding','enc','primary'],['Subtitles','subs'],['Both','both']]};
   pageIds = d.rows.map(r=>r.id);
   const extra = (newDays ? '' : `<select data-change=\'["planSel"]\' class="${plan?'on':''}">${PLANS.map(([k,l])=>`<option value="${k}" ${k===plan?'selected':''}>Plan: ${l}</option>`).join('')}</select>`) + filterBar();
-  const body = d.rows.length ? `<thead><tr>${ckHead()}${th('File','name')}${th('Source','size')}${th('Plan','plan')}${th('Subtitles','subs')}${newDays?th('Added','added','num'):''}</tr></thead><tbody>` + d.rows.map(r=>`<tr class="${sel.has(r.id)?'sel':''}" ${on('click','openFile',r.id)}>${ck(r.id)}${nameCell(r.rel)}<td>${fileInfo(r)}<div class="sub">${GB(r.size)} GB</div></td><td>${chip(r.plan)}</td><td>${langChips(r.subs_have)}</td>${newDays?`<td class="num sub">${ago(r.first_seen)}</td>`:''}</tr>`).join('') + '</tbody>' : '';
+  const body = d.rows.length ? `<thead><tr>${ckHead()}${th('File','name')}${th('Source','size')}${th('Plan','plan')}${th('Subtitles','subs')}${newDays?th('Added','added','num'):''}</tr></thead><tbody>` + d.rows.map(r=>`<tr class="${sel.has(r.id)?'sel':''}" ${on('click','openFile',r.id)}>${ck(r.id)}${nameCell(r.rel)}<td>${fileInfo(r)}<div class="sub">${GB(r.size)} GB</div></td><td>${chip(r.plan)}${r.health&&r.health.startsWith('bad')?` <span class="chip failed" title="${esc(r.health.slice(5))}">damaged</span>`:''}</td><td>${langChips(r.subs_have)}</td>${newDays?`<td class="num sub">${ago(r.first_seen)}</td>`:''}</tr>`).join('') + '</tbody>' : '';
   const empty = newDays ? {text:'Nothing was added in the last 14 days.'} : plan ? {text:'No videos with this plan.'} : {text:OV.scan?.running?'The library is being scanned; videos appear as they are found.':'No videos found yet. Check the media folder and run a scan.', actions:`<button class="sm" data-click='["scanNow"]'>Scan now</button>`};
   setView(v, pageHead() + listCard({tabs, extra, body, total:d.total, cols:5, empty}));
 }
@@ -721,14 +725,15 @@ R.workers = async (v,s,seq) => {
   const [ws, setup] = await Promise.all([api('/api/workers'), api('/api/worker-setup')]); if (stale(seq)) return; WS = setup;
   const sw = (w, k) => { const can = w.caps[k]; const isOn = can && w.cfg[k];
     return can ? `<div class="sw ${isOn?'on':''}" role="switch" aria-checked="${isOn}" aria-label="${esc(k)}" tabindex="0" ${on('click','workerFlag',w.name,k,!isOn)}><span class="t"></span></div>` : `<span class="sub" title="This machine lacks the hardware or software for this">not supported here</span>`; };
-  const body = ws.length ? `<thead><tr><th>Worker</th><th>Hardware</th><th>Encoding</th><th>CPU encoding</th><th>Subtitles</th><th>Resolution</th><th>Working on</th><th></th></tr></thead><tbody>` + ws.map(w=>{
+  const body = ws.length ? `<thead><tr><th>Worker</th><th>Hardware</th><th>Encoding</th><th>CPU encoding</th><th>Subtitles</th><th>Resolution</th><th>Active hours</th><th>Working on</th><th></th></tr></thead><tbody>` + ws.map(w=>{ const [h0,h1] = (w.cfg.hours||'').split('-');
     const i = w.info||{};
     return `<tr style="cursor:default">
       <td><div class="fn"><span class="dot ${w.online?'ok':'bad'}" style="display:inline-block;margin-right:8px"></span>${esc(w.name)}${w.update==='available'?' <span class="chip running" title="The server hands out newer worker files; the worker installs them after its current job">update pending</span>':''}</div><div class="sub" title="${esc(when(w.last_seen))}">${w.online?'online':'seen '+ago(w.last_seen)}${i.os?' · '+esc(i.os):''}${w.version?' · '+esc(w.version):''}</div></td>
       <td><div>${esc(i.gpu||'–')}</div><div class="caps">${capChips(w)}</div></td>
       <td data-l="Encoding">${sw(w,'encode')}</td><td data-l="CPU encoding">${sw(w,'cpu')}</td><td data-l="Subtitles">${sw(w,'subs')}</td>
       <td data-l="Resolution">${w.caps.encode?`<select ${on('change','workerHeight',w.name)}>${RESOPTS.map(([k,l])=>`<option value="${k}" ${+(w.cfg.max_height||0)===k?'selected':''}>${l}</option>`).join('')}</select>`:'<span class="sub">–</span>'}</td>
-      <td data-l="Working on">${w.jobs.length?w.jobs.map(j=>`<div class="sub"><span class="acc">${j.kind==='subs'?'subtitles':j.cpu?'CPU encoding':'encode'}</span> ${esc(base(j.rel))} · ${Math.round(j.progress||0)}%</div>`).join(''):'<span class="sub">nothing</span>'}</td>
+      <td data-l="Active hours"><div class="hrs" data-w="${esc(w.name)}" title="Only take new jobs between these times (server time). Leave empty for always."><input type="time" value="${esc(h0||'')}" ${on('change','workerHours',w.name)}><span class="sub">–</span><input type="time" value="${esc(h1||'')}" ${on('change','workerHours',w.name)}></div>${w.cfg.hours&&!w.active?'<div class="sub">outside active hours now</div>':''}</td>
+      <td data-l="Working on">${w.jobs.length?w.jobs.map(j=>`<div class="sub"><span class="acc">${j.kind==='subs'?'subtitles':j.cpu?'CPU encoding':'encode'}</span> ${esc(base(j.rel))} · ${Math.round(j.progress||0)}%</div>`).join(''):(w.info||{}).waiting?'<span class="sub">waiting: PC in use</span>':'<span class="sub">nothing</span>'}</td>
       <td class="act">${w.online?'':`<button class="sm ghost" ${on('click','forgetWorker',w.name)}>Remove</button>`}</td></tr>`;}).join('') + '</tbody>' : '';
   const add = !ws.length || showAdd;
   setView(v, pageHead(ws.length ? `<button data-click=\'["showAdd"]\'>${showAdd?'Close':'Add worker'}</button>` : '') +
@@ -736,6 +741,7 @@ R.workers = async (v,s,seq) => {
     (ws.length ? `<div class="card flush" style="margin-top:${add?16:0}px"><div class="tscroll"><table>${body}</table></div></div>
     <p class="sub" style="margin-top:12px">Each worker reports what it can do (encoder found, Whisper installed). Here you decide what it may do. Changes apply from the next job; a running job is finished first.</p>` : ''));
 };
+function workerHours(name){ const b = document.querySelector(`[data-w="${CSS.escape(name)}"]`); const [a, z] = [...b.querySelectorAll('input')].map(i=>i.value); if ((a && !z) || (!a && z)) return; setWorker(name, {hours: a && z ? `${a}-${z}` : ''}); }
 async function setWorker(name, patch){ await post('/api/workers/'+encodeURIComponent(name), patch); toast('Settings saved'); lastHtml=''; render(); refresh(); }
 async function forgetWorker(name){ if (!await ask(`Remove worker ${name} from the list? If it comes back online it reappears automatically.`, 'Remove')) return; await post('/api/workers/'+encodeURIComponent(name)+'/forget'); lastHtml=''; render(); refresh(); }
 
@@ -845,7 +851,7 @@ async function openFile(id){
   const enc = f.jobs.find(j=>j.kind==='encode'), sub = f.jobs.find(j=>j.kind==='subs');
   const R2 = enc?.result || {};
   const search = (R2.search||[]).map(t=>`<tr class="${t.cq===R2.cq?'chosen':''}"><td>cq ${num(t.cq)}${t.cq===R2.cq?' <span class="chip done">chosen</span>':''}</td><td class="num">${num(t.mean)}</td><td class="num">${num(t.p5)}</td><td class="num">${(+t.kbps/1000||0).toFixed(1)} Mbps</td></tr>`).join('');
-  const made = (sub?.result?.made||[]).map(m=>`<div class="row1"><span class="t"><span class="lang made">${esc(String(m.lang||'').toUpperCase())}</span> ${esc(m.source)}</span><span class="w">${m.score!=null?'timing '+num(m.score):''}</span></div>`).join('');
+  const made = (sub?.result?.made||[]).map(m=>`<div class="row1"><span class="t"><span class="lang made">${esc(String(m.lang||'').toUpperCase())}</span> ${esc(m.source)}</span><span class="w">${m.score!=null?'timing '+num(m.score):''} ${['running','queued'].includes(sub.status)?'':`<button class="sm ghost" title="Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)" ${on('click','subsRedo',f.id,m.lang)}>Redo</button>`}</span></div>`).join('');
   const q = f.quarantine.find(x=>x.state==='held');
   $('#dr-body').innerHTML = `
     <div class="sec"><h4>File</h4><dl class="kv">
@@ -857,12 +863,13 @@ async function openFile(id){
       <dt>Subtitles</dt><dd>${langChips(f.subs_have)}</dd>
       <dt>Added</dt><dd>${when(f.first_seen)}</dd>
       ${f.probe_err?`<dt>Error</dt><dd class="bad">${esc(f.probe_err)}</dd>`:''}
+      <dt>Integrity</dt><dd>${f.health?(f.health==='ok'?`<span class="good">OK</span> <span class="sub">checked ${ago(f.health_at)}</span>`:`<span class="bad">Damaged</span> <span class="sub">${esc(f.health.slice(5))}</span>`):'<span class="sub">not checked yet</span>'} <button class="sm ghost" ${on('click','checkFile',f.id)}>Check file</button></dd>
     </dl></div>
     ${enc?`<div class="sec"><h4>Encode</h4><dl class="kv">
       <dt>Status</dt><dd>${chip(enc.status)}${cpuTag(enc)}${enc.stage&&['running','replacing'].includes(enc.status)?' <span class="sub">'+esc(trW(enc.stage))+(enc.message?' · '+esc(trW(enc.message)):'')+'</span>':''}</dd>
       ${R2.out_size?`<dt>Result</dt><dd>${GB(R2.src_size)} → <b>${GB(R2.out_size)} GB</b> <span class="good">−${pct(R2.src_size-R2.out_size,R2.src_size)}%</span></dd>
       <dt>Quality</dt><dd>VMAF ${num(R2.vmaf_mean)} · worst 5% ${num(R2.vmaf_p5)} · cq ${num(R2.cq)}${R2.encoder==='x265-grain'?` · x265 ${esc(R2.preset||'')}`:''}</dd>
-      <dt>Encode time</dt><dd>${num(R2.encode_min)} min</dd>`:''}
+      <dt>Encode time</dt><dd>${num(R2.encode_min)} min</dd>${R2.audio?`<dt>Audio</dt><dd>${esc(R2.audio)}</dd>`:''}`:''}
       ${enc.message?`<dt>Message</dt><dd>${esc(trW(enc.message))}</dd>`:''}
     </dl>${timelineHtml(enc, q || f.quarantine[0])}${search?`<table class="mini" style="margin-top:10px"><tr><td class="sub">Step</td><td class="num sub">VMAF</td><td class="num sub">weakest 5%</td><td class="num sub">video</td></tr>${search}</table>`:''}</div>`:''}
     ${sub?`<div class="sec"><h4>Subtitles</h4><dl class="kv"><dt>Status</dt><dd>${chip(sub.status)}</dd>${sub.message?`<dt>Message</dt><dd>${esc(trW(sub.message))}</dd>`:''}</dl>${made?`<div style="margin-top:8px">${made}</div>`:''}</div>`:''}
@@ -877,6 +884,8 @@ async function openFile(id){
     </div>`;
   closeDrawer._back = closeDrawer._back || document.activeElement; const d = $('#drawer'); d.classList.add('on'); d.setAttribute('aria-hidden', 'false'); $('#scrim').classList.add('on'); $('#dr-close').focus();
 }
+async function subsRedo(fid, lang){ if (!await ask(`Remove the ${lang.toUpperCase()} subtitle MediaScan made and search for or make it again?`, 'Redo')) return; await post(`/api/files/${fid}/subs-redo`, {lang}); toast('Queued with priority'); openFile(fid); refresh(); }
+async function checkFile(id){ toast('Checking the file, this takes a moment'); const r = await post(`/api/files/${id}/check`); toast(r.ok?'File is fine':'Damaged: '+r.error, null, r.ok?'':'bad'); openFile(id); refresh(); }
 async function queueOne(id, kind){ const r = await post('/api/files/queue', {ids:[id], kinds:[kind]}); toast(r.n?'Added to the queue':'Not applicable'); closeDrawer(); lastHtml=''; render(); refresh(); }
 async function redoOne(qid){ if (!await ask('Re-encode with the current rules? The original is restored and the film gets priority.', 'Re-encode')) return; const r = await post('/api/quarantine/restore', {ids:[qid], redo:true}); toast(r.queued?'Back in the queue':'Failed'); closeDrawer(); lastHtml=''; render(); refresh(); }
 async function restoreOne(qid){ if (!await ask('Restore the original? The new version will be deleted.', 'Restore', true)) return; await post('/api/quarantine/restore', {ids:[qid]}); toast('Restored'); closeDrawer(); lastHtml=''; render(); refresh(); }
@@ -928,6 +937,7 @@ function drawWizard(v){
      <div class="srow"><div><div class="lbl">Minimum bitrate (1080p)</div><div class="hint">A safety net for grain and dark scenes. 5 Mbps is a good default; 4K and other resolutions scale accordingly.</div></div><div><input type="number" step="0.5" value="${esc(String(S.min_vbr_1080).replace(/\.0$/,''))}" data-change=\'["sField","min_vbr_1080"]\'><span class="unit">Mbps</span></div></div>`,
     `<h2>Plex (optional)</h2>
      <p>With Plex connected, MediaScan waits to replace a movie while someone is watching it, and refreshes Plex after every change. No Plex? Just skip this step.</p>
+     <p class="hint">Jellyfin or Emby? Connect them later under Settings › Media server.</p>
      <div class="srow"><div><div class="lbl">Plex address and token</div><div class="hint">${S.plex_token_set?'<span class="good">Connected</span> · ':''}<a class="acc" href="https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/" target="_blank" rel="noopener">Where do I find the token?</a></div></div>
        <div class="btns"><input id="plex-url" placeholder="http://192.168.1.10:32400" value="${esc(S.plex_url||'')}" style="width:220px"><input id="plex-tok" type="password" placeholder="${S.plex_token_set?'token (unchanged)':'Plex token'}" style="width:160px" autocomplete="off"></div></div>`,
     `<h2>Add a worker</h2>
@@ -947,7 +957,11 @@ function wzLang(l){ const a = S.langs.split(',').filter(Boolean); const i = a.in
 /* ============================== settings ============================== */
 const PRESETS = [['std','Standard',95,90],['high','High',96.5,93],['max','Maximum',97.5,95]];
 let S0 = null, S = null, ACC = null, WS = null, customQ = false, wzMax = 0, settingsDirty = false;
-const LIM = {min_mean:[80,100], min_p5:[70,100], min_vbr_1080:[0,100], min_vbr_2160:[0,200], min_saving_pct:[0,90], min_keep_pct:[0,100], quarantine_days:[0,365], quarantine_max_gb:[0,100000], min_free_gb:[0,100000], cmp_max_mb:[10,100000]};   // sensible ranges for the number fields
+const LIM = {min_mean:[80,100], min_p5:[70,100], min_vbr_1080:[0,100], min_vbr_2160:[0,200], min_saving_pct:[0,90], min_keep_pct:[0,100], quarantine_days:[0,365], quarantine_max_gb:[0,100000], min_free_gb:[0,100000], cmp_max_mb:[10,100000], backup_keep:[0,60]};
+const SET_TABS = [['general','General'],['quality','Quality'],['library','Library & subtitles'],['connections','Connections'],['storage','Storage'],['account','Account']];
+function setTabS(k){ tab = k; try { history.replaceState(null, '', '#settings/' + k); } catch {} drawSettings($('#view')); }     // keeps unsaved changes, unlike setTab
+const QUAL = [['', 'Same as above'], ...PRESETS.map(([k,l,a,b])=>[`${a}/${b}`, `${l} (${a}/${b})`])];      // quality choices in a folder rule
+const NKINDS = [['auto','Detect from the URL'],['discord','Discord'],['slack','Slack'],['telegram','Telegram'],['ntfy','ntfy'],['gotify','Gotify'],['json','JSON webhook']];   // sensible ranges for the number fields
 R.settings = async (v,s,seq) => {
   const [st, acc] = await Promise.all([api('/api/settings'), api('/api/account')]);
   if (stale(seq)) return;
@@ -963,17 +977,19 @@ function drawSettings(v){
   const sw = (k, inv) => { const isOn = inv ? S[k]==='0' : S[k]==='1'; return `<div class="sw ${isOn?'on':''}" role="switch" aria-checked="${isOn}" aria-label="${esc(k)}" tabindex="0" ${on('click','setSToggle',k)}><span class="t"></span></div>`; };
   const scanOpts = [['0','Off'],['60','Every hour'],['360','Every 6 hours'],['720','Every 12 hours'],['1440','Daily']];
   const sv = String(+S.scan_interval_min);
-  const html = pageHead() + `<div class="set">
-    <div class="card"><h3>Processing</h3>
+  const cur = SET_TABS.some(([k]) => k === tab) ? tab : 'general';
+  const html = pageHead() + tabsHtml(SET_TABS, cur, 'setTabS') + `<div class="set" data-tab="${cur}">
+    <div class="card" data-tab="general"><h3>Processing</h3>
       <div class="srow"><div><div class="lbl">Encoding</div><div class="hint">Hand out new encode jobs to the workers.</div></div>${sw('paused', true)}</div>
       <div class="srow"><div><div class="lbl">Subtitles</div><div class="hint">Hand out new subtitle jobs to the workers.</div></div>${sw('subs_paused', true)}</div>
       <div class="srow"><div><div class="lbl">Workers</div><div class="hint">${OV.workers.filter(w=>w.online).length===1?'1 worker online':nf(OV.workers.filter(w=>w.online).length)+' workers online'} · adding a worker, the worker key and the downloads are on the Workers page.</div></div>${goBtn('workers','Go to Workers')}</div>
     </div>
-    <div class="card"><h3>General</h3>
+    <div class="card" data-tab="general"><h3>General</h3>
       <div class="srow"><div><div class="lbl">Language</div><div class="hint">Dashboard language.</div></div>${langSelect()}</div>
       <div class="srow"><div><div class="lbl">Theme</div><div class="hint">Auto follows your system setting.</div></div>${tabsHtml([['auto','Auto'],['light','Light'],['dark','Dark']], PREF.theme, 'pickTheme')}</div>
+      <div class="srow"><div><div class="lbl">Updates</div><div class="hint"><span>You run version ${esc(S.version||'')}.</span> ${S.update?`<a class="acc" href="${esc(S.update.url||'https://github.com/Thepromo01/mediascan/releases')}" target="_blank" rel="noopener">Version ${esc(S.update.version)} is available</a> <span>(update with docker compose pull && docker compose up -d)</span>`:'<span>Checked once a day on GitHub; the Overview shows a note when a newer version is out.</span>'}</div></div>${sw('update_check')}</div>
     </div>
-    <div class="card"><h3>Quality</h3>
+    <div class="card" data-tab="quality"><h3>Quality</h3>
       <div class="srow"><div><div class="lbl">Quality level</div><div class="hint">How strict the VMAF measurement is. Higher = better picture, less space saved.</div></div>
         ${tabsHtml([...PRESETS.map(([k,l,a,b])=>[k,`${l} <span class="n">${a.toLocaleString(LOC)}/${b}</span>`]),['custom','Custom']], pr, 'pickPreset')}</div>
       ${pr==='custom'?`<div class="srow"><div><div class="lbl">Custom target</div><div class="hint">Average VMAF and the weakest 5% of frames.</div></div><div>${num('min_mean','avg.',0.1)} &nbsp; ${num('min_p5','weakest 5%',0.5)}</div></div>`:''}
@@ -982,38 +998,64 @@ function drawSettings(v){
       <div class="srow"><div><div class="lbl">Minimum saving</div><div class="hint">If a file saves less, the original is kept.</div></div><div>${num('min_saving_pct','%')}</div></div>
       <div class="srow"><div><div class="lbl">CPU fallback for grainy films</div><div class="hint">When the GPU cannot keep the quality without exceeding the source bitrate (film grain), the film is encoded once more on a worker's CPU with x265, which keeps grain far more efficiently. Takes hours per film; switch on CPU encode for a worker on the Workers page.</div></div>${sw('cpu_fallback')}</div>
       ${S.cpu_fallback==='1'?`<div class="srow"><div><div class="lbl">CPU preset</div><div class="hint">Medium: about 2 hours for a 2-hour 1080p film on 8 cores. Slow: 2-3 times longer for roughly 5-10% smaller files.</div></div><select ${on('change','setSVal','cpu_preset')}><option value="medium" ${S.cpu_preset!=='slow'?'selected':''}>Medium (faster)</option><option value="slow" ${S.cpu_preset==='slow'?'selected':''}>Slow (smaller)</option></select></div>`:''}
+      <div class="srow"><div><div class="lbl">Folder rules</div><div class="hint">Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.</div></div><button class="sm" data-click=\'["ruleAdd"]\'>Add rule</button></div>
+      ${rulesHtml()}
       <details class="adv"><summary>Advanced</summary>
         <div class="srow"><div><div class="lbl">Extra floor (share of the source)</div><div class="hint">Optional: also keep at least this share of the original video bitrate. Only useful for sources with a very high bitrate. 0 = off.</div></div><div>${num('min_keep_pct','%')}</div></div>
       </details>
     </div>
-    <div class="card"><h3>Subtitles</h3>
+    <div class="card" data-tab="quality"><h3>Audio</h3>
+      <div class="srow"><div><div class="lbl">Audio tracks</div><div class="hint">By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.</div></div>
+        <select ${on('change','setSVal','audio_mode')}><option value="copy" ${S.audio_mode!=='compact'?'selected':''}>Copy 1:1 (default)</option><option value="compact" ${S.audio_mode==='compact'?'selected':''}>Compact lossless tracks</option></select></div>
+      <div class="srow"><div><div class="lbl">Keep only these languages</div><div class="hint">Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.</div></div><input style="width:min(260px,100%)" placeholder="all" value="${esc(S.audio_langs||'')}" data-change=\'["setSVal","audio_langs"]\'></div>
+    </div>
+    <div class="card" data-tab="library"><h3>Subtitles</h3>
       <div class="srow"><div><div class="lbl">Languages</div><div class="hint">Which subtitles every file should have. Missing ones are searched for, or else generated.</div></div>
         <div class="btns"><div class="togglechips">${langs.map(l=>`<button class="on" title="${esc(LN()[l]||l)} - click to remove" ${on('click','toggleLang',l)}>${esc(l.toUpperCase())}</button>`).join('')}</div>
           <select data-change=\'["langAddSel"]\'><option value="">+ Add language</option>${Object.entries(LN()).filter(([k])=>!langs.includes(k)).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,n])=>`<option value="${esc(k)}">${esc(n)} (${esc(k.toUpperCase())})</option>`).join('')}</select></div></div>
     </div>
-    <div class="card"><h3>Library</h3>
+    <div class="card" data-tab="library"><h3>Library</h3>
       <div class="srow"><div><div class="lbl">Automatic scan</div><div class="hint">New files are queued automatically.</div></div>
         <select data-change=\'["setSVal","scan_interval_min"]\'>${scanOpts.map(([k,l])=>`<option value="${k}" ${k===sv?'selected':''}>${l}</option>`).join('')}${scanOpts.some(([k])=>k===sv)?'':`<option selected value="${sv}">${sv} min</option>`}</select></div>
       <div class="srow"><div><div class="lbl">Skip folders</div><div class="hint">Comma-separated folder names.</div></div><input style="width:min(360px,100%)" value="${esc(S.skip_dirs)}" data-change=\'["setSVal","skip_dirs"]\'></div>
       <div class="srow"><div><div class="lbl">Animation folders</div><div class="hint">Top-level folders with animation: these may use a lower bitrate.</div></div><input style="width:min(360px,100%)" value="${esc(S.anim_dirs||'')}" data-change=\'["setSVal","anim_dirs"]\'></div>
+      <div class="srow"><div><div class="lbl">Integrity check</div><div class="hint">Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library. ${OV.health?`<span>${nf(OV.health.ok||0)} checked · ${nf(OV.health.bad||0)} damaged · ${nf(OV.health.todo||0)} to go</span>`:''}</div></div>${sw('health_check')}</div>
     </div>
-    <div class="card"><h3>Comparisons</h3>
+    <div class="card" data-tab="connections"><h3>Notifications</h3>
+      <div class="srow"><div><div class="lbl">Where to send</div><div class="hint">A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.</div></div>
+        <div class="btns" style="flex-direction:column;align-items:stretch"><textarea rows="2" style="width:320px;max-width:100%" placeholder="https://…" data-change=\'["setSVal","notify_url"]\'>${esc(S.notify_url||'')}</textarea>
+          <div class="btns"><select ${on('change','setSVal','notify_kind')}>${NKINDS.map(([k,l])=>`<option value="${k}" ${(S.notify_kind||'auto')===k?'selected':''}>${l}</option>`).join('')}</select><button class="sm" data-click=\'["notifyTest"]\'>Send test</button></div></div></div>
+      <div class="srow"><div><div class="lbl">Errors</div><div class="hint">Failed jobs, damaged files and other errors from the activity log.</div></div>${sw('notify_errors')}</div>
+      <div class="srow"><div><div class="lbl">Workers</div><div class="hint">A worker that goes offline for more than 10 minutes, and when it is back.</div></div>${sw('notify_workers')}</div>
+      <div class="srow"><div><div class="lbl">Safety brake</div><div class="hint">When encoding pauses because the NAS is almost full, and when it resumes.</div></div>${sw('notify_disk')}</div>
+      <div class="srow"><div><div class="lbl">Daily report</div><div class="hint">What was done in the last 24 hours, what is left and how much space is free.</div></div><div class="btns">${S.notify_daily==='1'?`<select ${on('change','setSVal','notify_daily_hour')}>${[...Array(24).keys()].map(h=>`<option value="${h}" ${+S.notify_daily_hour===h?'selected':''}>${String(h).padStart(2,'0')}:00</option>`).join('')}</select>`:''}${sw('notify_daily')}</div></div>
+    </div>
+    <div class="card" data-tab="storage"><h3>Comparisons</h3>
       <div class="srow"><div><div class="lbl">Automatic comparisons</div><div class="hint">Grab four frames of the original and the new version for every replaced film, so you can always check the picture on the Compare page. About 1–2 MB per film.</div></div>${sw('cmp_auto')}</div>
       ${S.cmp_auto==='1'?`<div class="srow"><div><div class="lbl">Comparison storage limit</div><div class="hint">Above this, the oldest comparisons are deleted automatically.</div></div><div>${num('cmp_max_mb','MB',50)}</div></div>`:''}
     </div>
-    <div class="card"><h3>Storage & safety</h3>
+    <div class="card" data-tab="storage"><h3>Storage & safety</h3>
       <div class="srow"><div><div class="lbl">Keep originals for</div><div class="hint">How long replaced originals can be restored.</div></div><div>${num('quarantine_days','days')}</div></div>
       <div class="srow"><div><div class="lbl">Quarantine size limit</div><div class="hint">Above this, the oldest originals are deleted permanently.</div></div><div>${num('quarantine_max_gb','GB',50)}</div></div>
       <div class="srow"><div><div class="lbl">Safety brake</div><div class="hint">Encoding pauses when the NAS has less free space than this.</div></div><div>${num('min_free_gb','GB',50)}</div></div>
+      <div class="srow"><div><div class="lbl">Database backups</div><div class="hint">A copy of the database every night in the data folder (backup/); this many are kept, 0 = off. <span>${S.backup_last?`Last backup ${ago(+S.backup_last)}.`:'No backup yet.'}</span></div></div><div class="btns"><div>${num('backup_keep','copies')}</div><button class="sm" data-click=\'["dlBackup"]\'>Download backup</button></div></div>
     </div>
-    <div class="card"><h3>Plex</h3>
-      <div class="srow"><div><div class="lbl">Connection ${S.plex_token_set?'<span class="chip done">Connected</span>':'<span class="chip">Not connected</span>'}</div><div class="hint">Replacing waits while a film is being watched, and Plex refreshes after every change.
+    <div class="card" data-tab="connections"><h3>Media server</h3>
+      <div class="srow"><div><div class="lbl">Plex ${S.plex_token_set?'<span class="chip done">Connected</span>':'<span class="chip">Not connected</span>'}</div><div class="hint">Replacing waits while a film is being watched, and Plex refreshes after every change.
           <a class="acc" href="https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/" target="_blank" rel="noopener">Where do I find the token?</a></div></div>
         <div class="btns"><input id="plex-url" placeholder="http://192.168.1.10:32400" value="${esc(S.plex_url||'')}" style="width:220px" data-input=\'["plexDirty"]\'>
           <input id="plex-tok" type="password" placeholder="${S.plex_token_set?'token (unchanged)':'Plex token'}" style="width:160px" autocomplete="off" data-input=\'["plexDirty"]\'>
           <button class="sm" id="plex-btn" data-click=\'["plexSave"]\'>${S.plex_token_set?'Update':'Connect'}</button>${S.plex_token_set?'<button class="sm ghost" data-click=\'["plexClear"]\'>Disconnect</button>':''}</div></div>
+      <div class="srow"><div><div class="lbl">Jellyfin ${S.jellyfin_key_set?'<span class="chip done">Connected</span>':'<span class="chip">Not connected</span>'}</div><div class="hint">Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change. <span>The API key is made in the Jellyfin dashboard under Advanced › API Keys.</span></div></div>
+        <div class="btns"><input id="jellyfin-url" placeholder="http://192.168.1.10:8096" value="${esc(S.jellyfin_url||'')}" style="width:220px" data-input=\'["mbDirty","jellyfin"]\'>
+          <input id="jellyfin-key" type="password" placeholder="${S.jellyfin_key_set?'API key (unchanged)':'Jellyfin API key'}" style="width:160px" autocomplete="off" data-input=\'["mbDirty","jellyfin"]\'>
+          <button class="sm" id="jellyfin-btn" data-click=\'["mbSave","jellyfin"]\'>${S.jellyfin_key_set?'Update':'Connect'}</button>${S.jellyfin_key_set?'<button class="sm ghost" data-click=\'["mbClear","jellyfin"]\'>Disconnect</button>':''}</div></div>
+      <div class="srow"><div><div class="lbl">Emby ${S.emby_key_set?'<span class="chip done">Connected</span>':'<span class="chip">Not connected</span>'}</div><div class="hint">Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change. <span>The API key is made in the Emby dashboard under Advanced › API Keys.</span></div></div>
+        <div class="btns"><input id="emby-url" placeholder="http://192.168.1.10:8096" value="${esc(S.emby_url||'')}" style="width:220px" data-input=\'["mbDirty","emby"]\'>
+          <input id="emby-key" type="password" placeholder="${S.emby_key_set?'API key (unchanged)':'Emby API key'}" style="width:160px" autocomplete="off" data-input=\'["mbDirty","emby"]\'>
+          <button class="sm" id="emby-btn" data-click=\'["mbSave","emby"]\'>${S.emby_key_set?'Update':'Connect'}</button>${S.emby_key_set?'<button class="sm ghost" data-click=\'["mbClear","emby"]\'>Disconnect</button>':''}</div></div>
     </div>
-    <div class="card"><h3>Account & security</h3>
+    <div class="card" data-tab="account"><h3>Account & security</h3>
       <div class="srow"><div><div class="lbl">Two-factor authentication</div><div class="hint">${ACC.mfa?`Active · ${ACC.recovery_left} recovery code(s) left`:'Not active'}</div></div>
         <div class="btns"><button class="sm" data-click=\'["secModal","recovery"]\'>New recovery codes</button><button class="sm danger" data-click=\'["secModal","mfa"]\'>Reset MFA</button></div></div>
       <div class="srow"><div><div class="lbl">Password</div><div class="hint">Other sessions are signed out after a change.</div></div><button class="sm" data-click=\'["secModal","password"]\'>Change password</button></div>
@@ -1024,18 +1066,43 @@ function drawSettings(v){
   </div>`;
   v.innerHTML = html; lastHtml = html;
 }
+function rules(){ try { const r = JSON.parse(S.rules||'[]'); return Array.isArray(r) ? r : []; } catch { return []; } }
+function rulesHtml(){
+  const rs = rules(); if (!rs.length) return '';
+  const cats = (OV.library?.categories||[]).map(c=>c.category);
+  return `<datalist id="rule-cats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist><div class="tscroll"><table class="mini rules"><tr><td class="sub">Folder</td><td class="sub">Quality</td><td class="sub">Min. bitrate 1080p</td><td class="sub">Leave alone</td><td></td></tr>
+    ${rs.map((r,i)=>`<tr><td><input list="rule-cats" placeholder="Movies/Kids" value="${esc(r.folder||'')}" style="width:min(220px,100%)" ${on('change','ruleField',i,'folder')}></td>
+      <td><select ${on('change','ruleField',i,'quality')} ${r.skip?'disabled':''}>${QUAL.map(([k,l])=>`<option value="${k}" ${(r.min_mean!=null&&r.min_p5!=null?`${+r.min_mean}/${+r.min_p5}`:'')===k?'selected':''}>${l}</option>`).join('')}</select></td>
+      <td><input type="number" min="0" max="100" step="0.5" placeholder="default" value="${r.min_vbr!=null?esc(String(r.min_vbr)):''}" style="width:90px" ${on('change','ruleField',i,'min_vbr')} ${r.skip?'disabled':''}><span class="unit">Mbps</span></td>
+      <td><div class="sw ${r.skip?'on':''}" role="switch" aria-checked="${!!r.skip}" tabindex="0" ${on('click','ruleSkip',i)}><span class="t"></span></div></td>
+      <td class="act"><button class="sm ghost" ${on('click','ruleDel',i)}>Remove</button></td></tr>`).join('')}</table></div>`;
+}
+function ruleField(i, k, val){ const rs = rules(); const r = rs[i]; if (!r) return;
+  if (k === 'quality') { if (val) { const [m, p] = val.split('/'); r.min_mean = +m; r.min_p5 = +p; } else { delete r.min_mean; delete r.min_p5; } }
+  else if (k === 'min_vbr') { if (val === '') delete r.min_vbr; else r.min_vbr = +val; }
+  else r[k] = val;
+  setS('rules', JSON.stringify(rs)); }
+function ruleSkip(i){ const rs = rules(); if (rs[i]) rs[i].skip = !rs[i].skip; setS('rules', JSON.stringify(rs)); }
+function ruleDel(i){ const rs = rules(); rs.splice(i, 1); setS('rules', JSON.stringify(rs)); }
+function ruleAdd(){ setS('rules', JSON.stringify([...rules(), {folder:'', skip:false}])); setTimeout(()=>{ const ins = document.querySelectorAll('table.rules input[list]'); ins[ins.length-1]?.focus(); }, 0); }
+async function notifyTest(){ const url = $('.set textarea')?.value.trim(); if (!url) return toast('Enter a notification URL first'); const r = await post('/api/notify/test', {url, kind: S.notify_kind||'auto'}); toast(r.ok ? 'Test message sent' : 'Not delivered: ' + r.errors.join('; '), null, r.ok ? '' : 'bad'); }
 function pickTheme(k){ applyTheme(k); renderNav(); drawSettings($('#view')); }
 function pickPreset(k){ const p = PRESETS.find(x=>x[0]===k); customQ = !p; if (p) { S.min_mean = String(p[2]); S.min_p5 = String(p[3]); } drawSettings($('#view')); if(!p) setTimeout(()=>document.querySelector('.srow input[type=number]')?.focus(),0); }
 const LN = () => { const b = (PREF.lang==='nl' ? S.lang_list : S.lang_list_en) || S.lang_list_en || S.lang_list || {}; if (PREF.lang==='nl'||PREF.lang==='en') return b; const o = {}; for (const k in b) o[k] = langName(k, b[k]); return o; };
 function toggleLang(l){ const a = S.langs.split(',').filter(Boolean); const i = a.indexOf(l); if (i>-1) { if (a.length===1) return toast('At least one language'); a.splice(i,1); } else a.push(l); setS('langs', a.join(',')); }
 async function saveSettings(){
-  const keys=['min_mean','min_p5','min_saving_pct','min_keep_pct','min_vbr_1080','min_vbr_2160','langs','quarantine_days','quarantine_max_gb','min_free_gb','scan_interval_min','skip_dirs','anim_dirs','paused','subs_paused','cpu_fallback','cpu_preset','cmp_auto','cmp_max_mb'];
+  const keys=['min_mean','min_p5','min_saving_pct','min_keep_pct','min_vbr_1080','min_vbr_2160','langs','quarantine_days','quarantine_max_gb','min_free_gb','scan_interval_min','skip_dirs','anim_dirs','paused','subs_paused','cpu_fallback','cpu_preset','cmp_auto','cmp_max_mb',
+    'rules','audio_mode','audio_langs','notify_url','notify_kind','notify_errors','notify_workers','notify_disk','notify_daily','notify_daily_hour','update_check','backup_keep','health_check'];
   const body={}; keys.forEach(k=>{ if (S[k]!==S0[k]) body[k]=S[k]; });
   await post('/api/settings', body); toast('Settings saved'); await refresh(); lastHtml=''; render();
 }
 function plexDirty(){ const b = $('#plex-btn'); if (b && b.classList.contains('linked')) { b.classList.remove('linked'); b.classList.add('primary'); b.textContent = 'Connect'; } }
 async function plexSave(){ const r = await post('/api/plex', {url:$('#plex-url').value, token:$('#plex-tok').value}); toast(r.version?`Plex connected (version ${r.version})`:'Plex connected'); lastHtml=''; render(); }
 async function plexClear(){ if (!await ask('Disconnect Plex?', 'Disconnect', true)) return; await post('/api/plex', {clear:true}); toast('Plex disconnected'); lastHtml=''; render(); }
+const MB_NAME = {jellyfin:'Jellyfin', emby:'Emby'};
+function mbDirty(k){ const b = $(`#${k}-btn`); if (b && b.classList.contains('linked')) { b.classList.remove('linked'); b.classList.add('primary'); b.textContent = 'Connect'; } }
+async function mbSave(k){ const r = await post(`/api/${k}`, {url:$(`#${k}-url`).value, key:$(`#${k}-key`).value}); toast(r.version?`${MB_NAME[k]} connected (version ${r.version})`:`${MB_NAME[k]} connected`); lastHtml=''; render(); }
+async function mbClear(k){ if (!await ask(`Disconnect ${MB_NAME[k]}?`, 'Disconnect', true)) return; await post(`/api/${k}`, {clear:true}); toast(`${MB_NAME[k]} disconnected`); lastHtml=''; render(); }
 async function logoutOthers(){ const r = await post('/api/account/logout-others'); toast(`${r.n} other session(s) signed out`); lastHtml=''; render(); }
 function secModal(kind){
   const t = {mfa:['Reset MFA','Your current authenticator link and recovery codes will stop working. You will set up MFA again right away.','Reset'],
@@ -1112,6 +1179,9 @@ Object.assign(ACT, {
     page = 0; resetSel(); render(); },
   flt: (el, e, k) => { flt[k] = el.value; page = 0; resetSel(); render(); },
   planSel: el => { libPlan = el.value; page = 0; resetSel(); render(); },
+  goDamaged: () => { location.hash = '#library'; setTimeout(() => { libPlan = 'damaged'; page = 0; render(); }, 0); },
+  ruleField: (el, e, i, k) => ruleField(i, k, el.value.trim()),
+  dlBackup: () => { location.href = '/api/backup'; },
   search: el => onSearch(el),
   wipe: el => el.parentElement.style.setProperty('--p', el.value + '%'),
   wzLangSel: el => { if (el.value) wzLang(el.value); },
@@ -1122,7 +1192,7 @@ Object.assign(ACT, {
   sField: (el, e, k) => { S[k] = el.value; },
   resetS: () => { S = {...S0}; customQ = presetOf(S.min_mean, S.min_p5) === 'custom'; drawSettings($('#view')); },
   theme: (el, e, k) => { applyTheme(k); renderNav(); if (view === 'settings') { lastHtml = ''; drawSettings($('#view')); } },
-  tab: (el, e, fn, k) => ({setTab, pickTheme, wzTheme, pickPreset, wzPreset})[fn](k),
+  tab: (el, e, fn, k) => ({setTab, setTabS, pickTheme, wzTheme, pickPreset, wzPreset})[fn](k),
   logout: () => post('/api/logout').finally(() => location.reload()),
   showTok: () => { $('#wtok').textContent = WS.token; },
   copyTok: () => navigator.clipboard.writeText(WS.token).then(() => toast('Copied')),

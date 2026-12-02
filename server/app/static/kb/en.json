@@ -123,6 +123,10 @@
     {
      "q": "What happens when a worker goes offline?",
      "a": "A job that was running goes back into the queue after 10 minutes and another worker (or the same one, later) picks it up. Nothing is replaced until a new file has been checked in full."
+    },
+    {
+     "q": "Does MediaScan work with Jellyfin or Emby?",
+     "a": "Yes. Under Settings › Media server you can connect Plex, Jellyfin, Emby or several at once. MediaScan only asks a media server two things: is someone watching this film right now (then the replace waits), and please refresh the library after a change. Jellyfin and Emby need an API key (admin dashboard › Advanced › API Keys)."
     }
    ]
   }

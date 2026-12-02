@@ -78,6 +78,27 @@
   "Disconnect Plex?": "לנתק את Plex?",
   "Plex disconnected": "Plex נותק",
   "Plex connected": "Plex חובר",
+  "Media server": "שרת מדיה",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "עובד בדיוק כמו Plex: אין החלפה כל עוד מישהו צופה, ורענון הספרייה אחרי כל שינוי.",
+  "API key (unchanged)": "מפתח API (ללא שינוי)",
+  "Jellyfin API key": "מפתח API של Jellyfin",
+  "Jellyfin connected": "Jellyfin חובר",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin או Emby? אפשר לחבר אותם מאוחר יותר תחת הגדרות › שרת מדיה.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "את מפתח ה-API יוצרים בלוח הבקרה של Jellyfin, תחת מתקדם › מפתחות API.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "את מפתח ה-API יוצרים בלוח הבקרה של Emby, תחת מתקדם › מפתחות API.",
+  "Emby API key": "מפתח API של Emby",
+  "Enter an Emby API key": "הזינו מפתח API של Emby",
+  "Emby connected": "Emby חובר",
+  "Emby disconnected": "Emby נותק",
+  "Disconnect Emby?": "לנתק את Emby?",
+  "waiting for Emby": "מחכה ל-Emby",
+  "Waiting for Emby: someone is watching this film": "מחכה ל-Emby: מישהו צופה בסרט הזה",
+  "Jellyfin disconnected": "Jellyfin נותק",
+  "Disconnect Jellyfin?": "לנתק את Jellyfin?",
+  "Enter a Jellyfin API key": "הזינו מפתח API של Jellyfin",
+  "waiting for Jellyfin": "מחכה ל-Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "מחכה ל-Jellyfin: מישהו צופה בסרט הזה",
+  "Invalid address, e.g. http://192.168.1.10:8096": "כתובת לא תקינה, למשל http://192.168.1.10:8096",
   "Incorrect password": "סיסמה שגויה",
   "Incorrect code": "קוד שגוי",
   "Incorrect code from your authenticator app": "קוד שגוי מאפליקציית האימות",
@@ -620,7 +641,70 @@
   "Leave": "יציאה",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "השוואה לוקחת 4 פריימים מהמקור ומהגרסה החדשה (בסך הכול כ‑1–2 MB). אפשר ליצור אותה כל עוד המקור עדיין בהסגר, והיא נשמרת עד שתמחקו אותה, גם אחרי שהמקור נעלם.",
   "Retry on CPU": "ניסיון חוזר במעבד",
-  "Scan": "סריקה"
+  "Scan": "סריקה",
+  "excluded": "לא נכלל",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "כלל תיקייה מוציא את הקובץ הזה מהקידוד; הכתוביות עדיין מטופלות",
+  "Excluded by rule": "לא נכלל לפי כלל",
+  "Damaged": "פגום",
+  "damaged": "פגום",
+  "Integrity": "תקינות",
+  "OK": "אישור",
+  "not checked yet": "עדיין לא נבדק",
+  "Check file": "בדיקת קובץ",
+  "Checking the file, this takes a moment": "הקובץ נבדק, זה לוקח רגע",
+  "File is fine": "הקובץ תקין",
+  "What is new": "מה חדש",
+  "1 file looks damaged and was taken out of the queue.": "קובץ אחד נראה פגום והוצא מהתור.",
+  "All workers are outside their active hours.": "כל הוורקרים מחוץ לשעות הפעילות שלהם.",
+  "The workers wait until their PC is no longer in use.": "הוורקרים מחכים עד שהמחשב שלהם לא יהיה בשימוש.",
+  "outside active hours": "מחוץ לשעות הפעילות",
+  "outside active hours now": "כעת מחוץ לשעות הפעילות",
+  "waiting: PC in use": "ממתין: המחשב בשימוש",
+  "Active hours": "שעות פעילות",
+  "Only take new jobs between these times (server time). Leave empty for always.": "לקחת משימות חדשות רק בין השעות האלה (שעון השרת). להשאיר ריק עבור תמיד.",
+  "Updates": "עדכונים",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "נבדק פעם ביום ב-GitHub; הסקירה מציגה הודעה כשיוצאת גרסה חדשה יותר.",
+  "Folder rules": "כללי תיקיות",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "איכות או קצב סיביות אחרים לתיקיות מסוימות, או להשאיר תיקייה כמו שהיא. התיקייה הספציפית ביותר קובעת; כל השאר משתמש בהגדרות שלמעלה.",
+  "Add rule": "הוספת כלל",
+  "Min. bitrate 1080p": "קצב סיביות מינימלי 1080p",
+  "Leave alone": "להשאיר כמו שהיא",
+  "Same as above": "כמו למעלה",
+  "Mbps": "Mbps",
+  "Audio tracks": "רצועות שמע",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "כברירת מחדל כל רצועת שמע מועתקת בדיוק כפי שהיא. קומפקטי ממיר רצועות ללא אובדן (TrueHD, DTS-HD MA, FLAC, PCM) ל-EAC3 640 kbps, שקטן בהרבה ומתנגן בכל מקום; רצועות עם אובדן נשארות ללא שינוי.",
+  "Copy 1:1 (default)": "העתקה 1:1 (ברירת מחדל)",
+  "Compact lossless tracks": "כיווץ רצועות ללא אובדן",
+  "Keep only these languages": "לשמור רק את השפות האלה",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "קודים בני שלוש אותיות, מופרדים בפסיקים (eng, dut, ger). רצועות בשפות אחרות לא נכללות בקובץ החדש; רצועות ללא תג שפה נשמרות תמיד. ריק = לשמור הכול.",
+  "Integrity check": "בדיקת תקינות",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "מפענח ברקע כמה שניות בתחילת, באמצע ובסוף כל קובץ (החדשים ביותר קודם). קבצים פגומים מוצאים מהתור ומסומנים בספרייה.",
+  "Notifications": "התראות",
+  "Where to send": "לאן לשלוח",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Webhook של Discord או Slack, כתובת URL של בוט Telegram עם ?chat_id=, נושא ntfy, כתובת Gotify עם ?token=, או כל URL שמקבל JSON. אחד בכל שורה עבור כמה.",
+  "Detect from the URL": "זיהוי מתוך ה-URL",
+  "JSON webhook": "Webhook JSON",
+  "Send test": "שליחת בדיקה",
+  "Failed jobs, damaged files and other errors from the activity log.": "משימות שנכשלו, קבצים פגומים ושגיאות אחרות מיומן הפעילות.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "וורקר שלא מקוון יותר מ-10 דקות, וכשהוא חוזר.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "כשהקידוד מושהה כי ה-NAS כמעט מלא, וכשהוא ממשיך.",
+  "Daily report": "דוח יומי",
+  "What was done in the last 24 hours, what is left and how much space is free.": "מה נעשה ב-24 השעות האחרונות, מה נותר וכמה מקום פנוי.",
+  "Enter a notification URL first": "יש להזין קודם כתובת URL להתראות",
+  "Test message sent": "הודעת הבדיקה נשלחה",
+  "Database backups": "גיבויי מסד הנתונים",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "עותק של מסד הנתונים בכל לילה בתיקיית הנתונים (backup/); נשמר מספר כזה, 0 = כבוי.",
+  "No backup yet.": "עדיין אין גיבוי.",
+  "copies": "עותקים",
+  "Download backup": "הורדת גיבוי",
+  "(update with docker compose pull && docker compose up -d)": "(עדכון באמצעות docker compose pull && docker compose up -d)",
+  "Redo": "ביצוע מחדש",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "הסרת הכתוביות האלה וחיפוש או יצירה שלהן מחדש (בגלל תזמון שגוי או תרגום גרוע)",
+  "Queued with priority": "בתור עם עדיפות",
+  "Library & subtitles": "ספרייה וכתוביות",
+  "Connections": "חיבורים",
+  "Storage": "אחסון",
+  "Account": "חשבון"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex לא מגיב כראוי: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin מחובר (גרסה $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin לא מגיב כראוי: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby מחובר (גרסה $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby לא מגיב כראוי: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "שגיאה: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "שינוי שם תיקיית ההסגר נכשל (האם שיתוף המדיה מחובר?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 זמין (אצלכם $2)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 קבצים נראים פגומים והוצאו מהתור."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "נבדק $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "פגום: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "לא נמסר: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "אצלכם גרסה $1."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "גרסה $1 זמינה"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "גיבוי אחרון $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 נבדקו · $2 פגומים · $3 נותרו"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "פעיל $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "לא נכלל לפי כלל התיקייה עבור '$1'"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "להסיר את כתוביות $1 ש-MediaScan יצר ולחפש או ליצור אותן מחדש?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "מחדש $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "ממתין: Plex לא זמין"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "ממתין: נצפה כעת ב-Jellyfin"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "ממתין: Jellyfin לא זמין"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "ממתין: נצפה כעת ב-Emby"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "ממתין: Emby לא זמין"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "קידוד במעבד כבוי"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "קובץ פגום: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - הוצא מהתור"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "קובץ פגום - ראו את פרטי הקובץ"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "לא נכלל לפי כלל תיקייה"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "ההתראה לא נמסרה"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "גיבוי מסד הנתונים נכשל"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "בדיקת התקינות נכשלה"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " כללי תיקיות"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "זמין (אצלכם "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "כתוביות מחדש "
   ]
  ]
 }

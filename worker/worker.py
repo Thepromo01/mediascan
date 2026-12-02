@@ -8,7 +8,7 @@ import os, re, sys, json, time, glob, shutil, socket, hashlib, threading, subpro
 import urllib.request, urllib.error
 from fractions import Fraction
 
-WORKER_VERSION = '1.0.1'
+WORKER_VERSION = '1.0.2'
 
 IS_MAC = sys.platform == 'darwin'
 OS_NAME = 'Windows' if os.name == 'nt' else ('macOS' if IS_MAC else 'Linux')
@@ -39,6 +39,8 @@ SUBS_ENABLED = CFG.getboolean('worker', 'subs', fallback=True)
 AUTO_UPDATE = CFG.getboolean('worker', 'auto_update', fallback=True)   # take over a new version from the server
 CPU_ENABLED = CFG.getboolean('worker', 'cpu_encode', fallback=True)     # offer a CPU (x265) slot next to the GPU one (dashboard decides per worker)
 CPU_THREADS = CFG.getint('worker', 'cpu_threads', fallback=0)          # threads for x265; 0 = all cores but two (the GPU job keeps those)
+IDLE_ONLY = CFG.getboolean('worker', 'idle_only', fallback=False)      # take new jobs only while nobody is using this PC (Windows/macOS)
+IDLE_MIN = min(120, max(1, CFG.getint('worker', 'idle_min', fallback=10)))   # ... i.e. after this many minutes without keyboard/mouse
 os.makedirs(WORK, exist_ok=True)
 
 for d in (glob.glob(os.path.join(sys.prefix, 'Lib', 'site-packages', 'nvidia', '*', 'bin')) if os.name == 'nt' else []):
@@ -121,6 +123,7 @@ class JobCtx:
 current = {'encode': None, 'subs': None, 'cpu': None}
 LINK = {'ok': None, 'at': 0}           # last contact with the server (for the local status)
 PHASE = {'v': 'starting'}              # starting | waiting_media | connecting | ready
+WAIT = {'pc': False, 'lock': threading.Lock()}     # idle_only: somebody is using this PC, so no new jobs are taken
 _ST_LOCK = threading.Lock()
 
 
@@ -132,7 +135,7 @@ def local_status():
         st = {'version': WORKER_VERSION, 'name': NAME, 'server': SERVER, 'pid': os.getpid(), 'at': int(time.time()), 'phase': PHASE['v'],
               'server_ok': LINK['ok'], 'server_at': LINK['at'], 'draining': DRAIN['on'],
               'encode': ENCODE_ENABLED and CAPS.get('encode', False), 'subs': SUBS_ENABLED and CAPS.get('subs', False),
-              'cpu': CAPS.get('cpu', False), 'jobs': jobs}
+              'cpu': CAPS.get('cpu', False), 'pc_busy': WAIT['pc'], 'jobs': jobs}
         d = os.path.join(LOCAL, 'status'); os.makedirs(d, exist_ok=True)
         with _ST_LOCK:
             tmp = os.path.join(d, f'worker.json.{threading.get_ident()}.tmp')
@@ -260,6 +263,7 @@ def heartbeat_loop():
                     'caps': CAPS, 'roles': [r for r, on in CAPS.items() if on], 'max_height': MAX_HEIGHT,
                     'os': OS_NAME,
                     'jobs': {k: (v.job['id'] if v else None) for k, v in current.items()}}
+            if WAIT['pc']: info['waiting'] = 'pc in use'
             call('/api/worker/heartbeat', {'name': NAME, 'info': info}, tries=3)
             LINK.update(ok=True, at=int(time.time()))
         except Exception as e:
@@ -420,10 +424,11 @@ STAT_TAGS = ('BPS', 'NUMBER_OF_FRAMES', 'NUMBER_OF_BYTES', '_STATISTICS_TAGS', '
              '_STATISTICS_WRITING_DATE_UTC')
 
 
-def stat_tags_off(vi):
+def stat_tags_off(vi, kind='v'):
+    """Clear mkvmerge's per-track statistics tags of a re-encoded stream (they would describe the old track)."""
     out = []
     for t in STAT_TAGS:
-        for k in (t, t + '-eng'): out += [f'-metadata:s:v:{vi}', f'{k}=']
+        for k in (t, t + '-eng'): out += [f'-metadata:s:{kind}:{vi}', f'{k}=']
     return out
 
 
@@ -589,6 +594,76 @@ def video_bytes(pr, size, v=None):
     return max(size - other, size * 0.5)
 
 
+# ISO 639-2 has two codes for some languages (bibliographic/terminology); a filter on 'dut' must match a track tagged 'nld'
+_ISO_BT = {'dut': 'nld', 'ger': 'deu', 'fre': 'fra', 'chi': 'zho', 'cze': 'ces', 'gre': 'ell', 'ice': 'isl', 'per': 'fas', 'rum': 'ron',
+           'slo': 'slk', 'may': 'msa', 'mac': 'mkd', 'arm': 'hye', 'geo': 'kat', 'alb': 'sqi', 'baq': 'eus', 'bur': 'mya', 'tib': 'bod', 'wel': 'cym'}
+_ISO_ALIAS = {**_ISO_BT, **{v: k for k, v in _ISO_BT.items()}}
+LOSSLESS_AUDIO = ('truehd', 'mlp', 'flac', 'alac', 'wavpack', 'tta')
+
+
+def _lossless(s):
+    c = (s.get('codec_name') or '').lower(); p = s.get('profile') or ''
+    return c in LOSSLESS_AUDIO or c.startswith('pcm_') or (c == 'dts' and ('MA' in p or 'DTS:X' in p))
+
+
+def _audio_bytes(s, dur):
+    """Size of one audio track: exact when mkvmerge's statistics tags are there, else from its bit rate, else a guess
+    (lossless tracks have no bit_rate in ffprobe: ~1.5 Mbps for 5.1 TrueHD/DTS-HD/FLAC; lossy without a tag: 640 kbps)."""
+    t = s.get('tags') or {}
+    for k in ('NUMBER_OF_BYTES', 'NUMBER_OF_BYTES-eng'):
+        try: return int(t[k])
+        except (KeyError, ValueError): pass
+    try: bps = float(s.get('bit_rate') or t.get('BPS') or t.get('BPS-eng') or 0)
+    except ValueError: bps = 0
+    if not bps: bps = (1.5e6 if (s.get('channels') or 0) >= 6 else 1.0e6) if _lossless(s) else 640e3
+    return bps * dur / 8
+
+
+def _audio_label(s):
+    c = (s.get('codec_name') or '?').lower(); p = s.get('profile') or ''; ch = s.get('channels') or 0
+    name = p if c == 'dts' and p else 'PCM' if c.startswith('pcm_') else {'truehd': 'TrueHD', 'eac3': 'EAC3', 'ac3': 'AC3', 'aac': 'AAC', 'opus': 'Opus', 'flac': 'FLAC'}.get(c, c.upper())
+    return f"{name} {({1: '1.0', 2: '2.0', 6: '5.1', 8: '7.1'}).get(ch, f'{ch}ch')}"
+
+
+def audio_plan(pr, st):
+    """What happens to the audio tracks, from job['settings']['audio'] = {'mode': 'copy'|'compact', 'langs': [...]}.
+    Default (no setting): every track is copied 1:1, exactly as before. 'langs': tracks in other languages are dropped
+    (tracks without a language or 'und' are always kept; when the filter would drop everything, all stay). 'compact':
+    lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM, ...) become EAC3 640k (5.1) - a 7.1 TrueHD track alone can be 4 GB,
+    more than the whole video saving. Lossy tracks are never touched. Returns a dict:
+      map    - extra '-map -0:a:i' arguments for the dropped tracks (i = index among the source audio tracks)
+      codec  - '-c:a:k eac3 -b:a:k ...' per transcoded track (k = index among the KEPT tracks = output audio index)
+      dropped, saving (estimated bytes), note (short text for the result)."""
+    a = (st or {}).get('audio') or {}
+    mode = (a.get('mode') or 'copy').lower()
+    want = set()
+    for l in a.get('langs') or []:
+        l = str(l).strip().lower()
+        if l: want |= {l, _ISO_ALIAS.get(l, l)}
+    auds = [s for s in pr['streams'] if s.get('codec_type') == 'audio']
+    dur = float(pr['format'].get('duration') or 0)
+    lang = lambda s: ((s.get('tags') or {}).get('language') or 'und').strip().lower()
+    keep = [i for i, s in enumerate(auds) if not want or lang(s) in want or lang(s) in ('und', '')]
+    if not keep: keep = list(range(len(auds)))
+    drop = [i for i in range(len(auds)) if i not in keep]
+    plan = {'map': [x for i in drop for x in ('-map', f'-0:a:{i}')], 'codec': [], 'dropped': len(drop), 'saving': 0.0, 'note': ''}
+    conv = []
+    for i, s in enumerate(auds):
+        if i in drop: plan['saving'] += _audio_bytes(s, dur); continue
+        if mode != 'compact' or not _lossless(s): continue
+        k = keep.index(i); ch = int(s.get('channels') or 2)
+        br = '640k' if ch >= 6 else '384k' if ch >= 3 else '256k' if ch == 2 else '192k'
+        plan['codec'] += [f'-c:a:{k}', 'eac3', f'-b:a:{k}', br]
+        if ch > 6: plan['codec'] += [f'-ac:a:{k}', '6']            # ffmpeg's eac3 encoder does at most 5.1
+        plan['codec'] += stat_tags_off(k, 'a')                      # the BPS/NUMBER_OF_BYTES tags describe the old track
+        plan['saving'] += max(0.0, _audio_bytes(s, dur) - int(br[:-1]) * 1000 * dur / 8)
+        conv.append(f'{_audio_label(s)} -> EAC3 {br}')
+    parts = [', '.join(conv)] if conv else []
+    if drop: parts.append('dropped ' + ', '.join(lang(auds[i]) for i in drop))
+    plan['note'] = '; '.join(parts)
+    return plan
+
+
 # ------------------------------------------------------------------ encode-job
 def _suspect(cm, cp, m, p5):
     """A whole-film score that does not fit the sample scores: almost always frames paired wrongly in the measurement
@@ -661,8 +736,10 @@ def encode_job(job, cpu=False):
         sub_fix = []
         for i, s_ in enumerate(x for x in pr['streams'] if x.get('codec_type') == 'subtitle'):
             if s_.get('codec_name') == 'mov_text': sub_fix += [f'-c:s:{i}', 'srt']
-        try:     # can every stream go into .mkv? Find out now, not after hours of searching and encoding
-            run_ff(['-t', '2', '-i', src, '-map', '0', '-c', 'copy'] + sub_fix + ['-f', 'matroska', os.path.join(jdir, 'trial.mkv')])
+        ap = audio_plan(pr, st)                             # default: audio copied 1:1
+        if ap['note']: log('  audio: ' + ap['note'])
+        try:     # can every stream go into .mkv (and can the audio be encoded)? Find out now, not after hours of searching and encoding
+            run_ff(['-t', '2', '-i', src, '-map', '0'] + ap['map'] + ['-c', 'copy'] + ap['codec'] + sub_fix + ['-f', 'matroska', os.path.join(jdir, 'trial.mkv')])
         except RuntimeError as e:
             raise FinalError(f'a stream cannot be copied into .mkv: {str(e)[-300:]}')
         fps = v.get('avg_frame_rate') if v.get('avg_frame_rate') not in (None, '0/0') else v.get('r_frame_rate')
@@ -679,7 +756,7 @@ def encode_job(job, cpu=False):
                           f'{st.get("min_keep_pct")}% of {src_vbps/1e6:.1f} Mbps = {rel_bps/1e6:.1f})')
         # can the film still reach the minimum saving with that floor? If not: stop right away (saves the whole search)
         if floor_bps:
-            best_case = 100 * (1 - (size - video_bytes(pr, size, v) + floor_bps * dur / 8) / size)
+            best_case = 100 * (1 - (size - video_bytes(pr, size, v) + floor_bps * dur / 8 - ap['saving']) / size)
             if best_case < min_pct:
                 return 'nogain', {'reason': 'too little gain', 'predicted_pct': round(best_case, 1), 'src_size': size,
                                   'floor_kbps': round(floor_bps / 1000)}, f'with the minimum bitrate at most {best_case:.0f}% smaller'
@@ -734,7 +811,7 @@ def encode_job(job, cpu=False):
             return 'nogain', {'reason': 'no setting meets the quality target', 'search': tries, 'src_size': size}, 'quality target not reachable'
         cq, m, p5, bps = best
         vb = video_bytes(pr, size, v)
-        predicted = size - vb + bps * dur / 8
+        predicted = size - vb + bps * dur / 8 - ap['saving']
         pred_pct = 100 * (1 - predicted / size)
         if pred_pct < min_pct:
             return 'nogain', {'reason': 'too little gain', 'predicted_pct': round(pred_pct, 1), 'cq': cq, 'search': tries, 'src_size': size}, \
@@ -746,11 +823,11 @@ def encode_job(job, cpu=False):
             t0 = time.time()
             pre, out_args = venc(cq, v, deint, vi, key)
             p0, p1 = 30 + step * 3, 70
-            run_ff(pre + hwdec() + ['-i', src, '-map', '0', '-map_metadata', '0', '-map_chapters', '0', '-c', 'copy'] + sub_fix + out_args +
+            run_ff(pre + hwdec() + ['-i', src, '-map', '0'] + ap['map'] + ['-map_metadata', '0', '-map_chapters', '0', '-c', 'copy'] + ap['codec'] + sub_fix + out_args +
                    ['-max_muxing_queue_size', '4096', '-metadata', f'MEDIASCAN=hevc cq{cq} vmaf{m}'] + stat_tags_off(vi) + ['-y', out], ctx, dur, p0, p1, f'encoding (cq {cq})', nice=cpu)
             enc_min = round((time.time() - t0) / 60, 1)
             po = probe(out)
-            if abs(float(po['format']['duration']) - dur) > 1.5 or len(po['streams']) != len(pr['streams']):
+            if abs(float(po['format']['duration']) - dur) > 1.5 or len(po['streams']) != len(pr['streams']) - ap['dropped']:
                 raise RuntimeError('check: duration or number of streams differs')
             chk_m, chk_p5, check_pairing = whole_film_check(out, src, model, ctx, dur, vi, fps, deint, m, p5, threads=vt(), nice=cpu)
             log(f'  whole-film check cq {cq}: VMAF {chk_m} (p5 {chk_p5})')
@@ -770,7 +847,8 @@ def encode_job(job, cpu=False):
             ctx.report(30, f're-encoding (cq {cq})', 'whole film just below target', force=True)
         out_size = os.path.getsize(out)
         res = {'cq': cq, 'vmaf_mean': chk_m, 'vmaf_p5': chk_p5, 'check_pairing': check_pairing, 'sample_mean': m, 'sample_p5': p5, 'src_size': size, 'out_size': out_size,
-               'encode_min': enc_min, 'search': tries, 'encoder': key, 'preset': CPU['preset'] if cpu else None}
+               'encode_min': enc_min, 'search': tries, 'encoder': key, 'preset': CPU['preset'] if cpu else None,
+               'audio': ap['note'], 'dropped_streams': ap['dropped']}
         if chk_m < min_mean or chk_p5 < min_p5:
             return 'nogain', {**res, 'reason': 'whole-film check below target'}, f'check VMAF {chk_m}/{chk_p5} too low'
         if 100 * (1 - out_size / size) < min_pct:
@@ -1181,12 +1259,45 @@ def remux_loop():
 
 
 # ------------------------------------------------------------------ loops
+def idle_seconds():
+    """Seconds since the last keyboard/mouse input on this machine, or None when the OS cannot tell (Linux)."""
+    try:
+        if os.name == 'nt':
+            import ctypes
+            class LASTINPUTINFO(ctypes.Structure): _fields_ = [('cbSize', ctypes.c_uint32), ('dwTime', ctypes.c_uint32)]
+            li = LASTINPUTINFO(cbSize=ctypes.sizeof(LASTINPUTINFO))
+            if not ctypes.windll.user32.GetLastInputInfo(ctypes.byref(li)): return None
+            ctypes.windll.kernel32.GetTickCount.restype = ctypes.c_uint32
+            return ((ctypes.windll.kernel32.GetTickCount() - li.dwTime) & 0xFFFFFFFF) / 1000   # both are 32-bit ms counters that wrap every 49 days
+        if IS_MAC:
+            m = re.search(r'"HIDIdleTime"\s*=\s*(\d+)', _sh(['ioreg', '-c', 'IOHIDSystem', '-d', '4']))
+            return int(m.group(1)) / 1e9 if m else None                 # nanoseconds
+    except Exception:
+        return None
+    return None
+
+
+def pc_in_use():
+    """idle_only: True while somebody used this PC in the last IDLE_MIN minutes; the slots then take no new job
+    (a running job is always finished). Logs the switch once, not every 30 s from every slot."""
+    if not IDLE_ONLY: return False
+    idle = idle_seconds()
+    busy = idle is not None and idle < IDLE_MIN * 60
+    with WAIT['lock']:
+        if busy == WAIT['pc']: return busy
+        WAIT['pc'] = busy
+    log(f'PC is in use - no new jobs until it has been idle for {IDLE_MIN} min' if busy else 'PC is idle - taking jobs again')
+    local_status()
+    return busy
+
+
 def slot_loop(kind, fn):
     is_enc = kind in ('encode', 'cpu')
     while True:
         # draining for an update: take no new jobs - except that the GPU/subtitle slots keep going while a CPU encode
         # (hours) still blocks the restart anyway
         if DRAIN['on'] and (kind == 'cpu' or not current['cpu']): time.sleep(15); continue
+        if pc_in_use(): time.sleep(30); continue          # idle_only: somebody is at the keyboard
         try:
             job = call('/api/worker/next', {'name': NAME, 'kind': 'encode' if is_enc else kind, 'max_height': MAX_HEIGHT, 'cpu': kind == 'cpu'})
         except Exception as e:
@@ -1336,6 +1447,9 @@ def main():
     CAPS['subs'] = subs_capable()
     log(f"Can do: {', '.join(k for k, v in CAPS.items() if v) or 'nothing'} (choose what it does in the dashboard)")
     if not any(CAPS.values()): raise SystemExit('This machine cannot run encode or subtitle jobs')
+    if IDLE_ONLY:
+        if os.name == 'nt' or IS_MAC: log(f'idle_only: new jobs start only after {IDLE_MIN} min without keyboard/mouse')
+        else: log('idle_only is ignored on Linux (no way to tell whether the PC is in use)')
     PHASE['v'] = 'connecting'
     r = call('/api/worker/hello', {'name': NAME, 'version': WORKER_VERSION}, tries=1000)
     LINK.update(ok=True, at=int(time.time())); PHASE['v'] = 'ready'

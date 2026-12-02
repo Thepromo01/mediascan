@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Deconectezi Plex?",
   "Plex disconnected": "Plex deconectat",
   "Plex connected": "Plex conectat",
+  "Media server": "Server media",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Funcționează la fel ca Plex: fără înlocuire cât timp cineva vizionează, și o reîmprospătare a bibliotecii după fiecare modificare.",
+  "API key (unchanged)": "cheie API (neschimbată)",
+  "Jellyfin API key": "Cheie API Jellyfin",
+  "Jellyfin connected": "Jellyfin conectat",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin sau Emby? Conectează-le mai târziu din Setări › Server media.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "Cheia API se creează în panoul Jellyfin, la Avansat › Chei API.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "Cheia API se creează în panoul Emby, la Avansat › Chei API.",
+  "Emby API key": "Cheie API Emby",
+  "Enter an Emby API key": "Introdu o cheie API Emby",
+  "Emby connected": "Emby conectat",
+  "Emby disconnected": "Emby deconectat",
+  "Disconnect Emby?": "Deconectezi Emby?",
+  "waiting for Emby": "se așteaptă Emby",
+  "Waiting for Emby: someone is watching this film": "Se așteaptă Emby: cineva urmărește acest film",
+  "Jellyfin disconnected": "Jellyfin deconectat",
+  "Disconnect Jellyfin?": "Deconectezi Jellyfin?",
+  "Enter a Jellyfin API key": "Introdu o cheie API Jellyfin",
+  "waiting for Jellyfin": "se așteaptă Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "Se așteaptă Jellyfin: cineva urmărește acest film",
+  "Invalid address, e.g. http://192.168.1.10:8096": "Adresă invalidă, de ex. http://192.168.1.10:8096",
   "Incorrect password": "Parolă incorectă",
   "Incorrect code": "Cod incorect",
   "Incorrect code from your authenticator app": "Cod incorect din aplicația de autentificare",
@@ -620,7 +641,70 @@
   "Leave": "Ieși",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "O comparație ia 4 cadre din original și din noua versiune (în total circa 1–2 MB). Poate fi făcută cât timp originalul este încă în carantină și rămâne până o ștergi, chiar și după ce originalul a dispărut.",
   "Retry on CPU": "Reîncearcă pe CPU",
-  "Scan": "Scanare"
+  "Scan": "Scanare",
+  "excluded": "exclus",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "O regulă de dosar exclude acest fișier de la codificare; subtitrările sunt totuși tratate",
+  "Excluded by rule": "Exclus prin regulă",
+  "Damaged": "Deteriorat",
+  "damaged": "deteriorat",
+  "Integrity": "Integritate",
+  "OK": "OK",
+  "not checked yet": "încă neverificat",
+  "Check file": "Verifică fișierul",
+  "Checking the file, this takes a moment": "Se verifică fișierul, durează un moment",
+  "File is fine": "Fișierul este în regulă",
+  "What is new": "Noutăți",
+  "1 file looks damaged and was taken out of the queue.": "1 fișier pare deteriorat și a fost scos din coadă.",
+  "All workers are outside their active hours.": "Toți workerii sunt în afara orelor lor active.",
+  "The workers wait until their PC is no longer in use.": "Workerii așteaptă până când PC-ul lor nu mai este folosit.",
+  "outside active hours": "în afara orelor active",
+  "outside active hours now": "acum în afara orelor active",
+  "waiting: PC in use": "în așteptare: PC-ul este folosit",
+  "Active hours": "Ore active",
+  "Only take new jobs between these times (server time). Leave empty for always.": "Preia joburi noi doar între aceste ore (ora serverului). Lasă gol pentru oricând.",
+  "Updates": "Actualizări",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "Verificat o dată pe zi pe GitHub; Prezentarea generală afișează o notă când a apărut o versiune mai nouă.",
+  "Folder rules": "Reguli pentru dosare",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "Altă calitate sau alt bitrate pentru unele dosare, sau lasă un dosar în pace. Câștigă dosarul cel mai specific; tot restul folosește setările de mai sus.",
+  "Add rule": "Adaugă regulă",
+  "Min. bitrate 1080p": "Bitrate min. 1080p",
+  "Leave alone": "Lasă în pace",
+  "Same as above": "Ca mai sus",
+  "Mbps": "Mbps",
+  "Audio tracks": "Piste audio",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "Implicit, fiecare pistă audio este copiată exact așa cum este. Compact convertește pistele fără pierderi (TrueHD, DTS-HD MA, FLAC, PCM) în EAC3 640 kbps, mult mai mic și redabil oriunde; pistele cu pierderi rămân neatinse.",
+  "Copy 1:1 (default)": "Copiere 1:1 (implicit)",
+  "Compact lossless tracks": "Compactează pistele fără pierderi",
+  "Keep only these languages": "Păstrează doar aceste limbi",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "Coduri din trei litere, separate prin virgulă (eng, dut, ger). Pistele în alte limbi sunt lăsate în afara noului fișier; pistele fără etichetă de limbă sunt păstrate mereu. Gol = păstrează toate.",
+  "Integrity check": "Verificarea integrității",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "Decodifică în fundal câteva secunde de la începutul, mijlocul și sfârșitul fiecărui fișier (cele mai noi întâi). Fișierele deteriorate sunt scoase din coadă și marcate în Bibliotecă.",
+  "Notifications": "Notificări",
+  "Where to send": "Unde se trimite",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Un webhook Discord sau Slack, un URL de bot Telegram cu ?chat_id=, un subiect ntfy, un URL Gotify cu ?token= sau orice URL care acceptă JSON. Câte unul pe rând pentru mai multe.",
+  "Detect from the URL": "Detectează din URL",
+  "JSON webhook": "Webhook JSON",
+  "Send test": "Trimite test",
+  "Failed jobs, damaged files and other errors from the activity log.": "Joburi eșuate, fișiere deteriorate și alte erori din jurnalul de activitate.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "Un worker care rămâne offline mai mult de 10 minute, și când revine.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "Când codificarea se oprește pentru că NAS-ul este aproape plin, și când se reia.",
+  "Daily report": "Raport zilnic",
+  "What was done in the last 24 hours, what is left and how much space is free.": "Ce s-a făcut în ultimele 24 de ore, ce a rămas și cât spațiu este liber.",
+  "Enter a notification URL first": "Introdu mai întâi un URL de notificare",
+  "Test message sent": "Mesaj de test trimis",
+  "Database backups": "Copii de siguranță ale bazei de date",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "O copie a bazei de date în fiecare noapte în dosarul de date (backup/); atâtea sunt păstrate, 0 = oprit.",
+  "No backup yet.": "Nicio copie de siguranță încă.",
+  "copies": "copii",
+  "Download backup": "Descarcă copia de siguranță",
+  "(update with docker compose pull && docker compose up -d)": "(actualizează cu docker compose pull && docker compose up -d)",
+  "Redo": "Refă",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "Elimină această subtitrare și caută-o sau creează-o din nou (pentru o sincronizare greșită sau o traducere slabă)",
+  "Queued with priority": "În coadă cu prioritate",
+  "Library & subtitles": "Bibliotecă și subtitrări",
+  "Connections": "Conexiuni",
+  "Storage": "Stocare",
+  "Account": "Cont"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex nu răspunde corect: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin conectat (versiunea $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin nu răspunde corect: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby conectat (versiunea $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby nu răspunde corect: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "eroare: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "Redenumirea folderului de carantină a eșuat (este montată partajarea media?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 este disponibil (folosești $2)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 fișiere par deteriorate și au fost scoase din coadă."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "verificat $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "Deteriorat: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "Nelivrat: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "Folosești versiunea $1."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "Versiunea $1 este disponibilă"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "Ultima copie de siguranță $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 verificate · $2 deteriorate · $3 rămase"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "activ $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "Exclus prin regula de dosar pentru '$1'"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "Elimini subtitrarea $1 creată de MediaScan și o cauți sau o creezi din nou?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "refă $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "în așteptare: Plex inaccesibil"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "în așteptare: vizionat în Jellyfin"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "în așteptare: Jellyfin inaccesibil"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "în așteptare: vizionat în Emby"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "în așteptare: Emby inaccesibil"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "Codificare pe CPU oprit"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "Fișier deteriorat: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - scos din coadă"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "fișier deteriorat - vezi detaliile fișierului"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "exclus printr-o regulă de dosar"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "Notificare nelivrată"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "Copia de siguranță a bazei de date a eșuat"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "Verificarea integrității a eșuat"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " regulă(i) de dosar"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "este disponibil (folosești "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "Refă subtitrarea "
   ]
  ]
 }

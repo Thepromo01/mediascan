@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Putuskan sambungan Plex?",
   "Plex disconnected": "Sambungan Plex diputuskan",
   "Plex connected": "Plex disambungkan",
+  "Media server": "Pelayan media",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Berfungsi sama seperti Plex: tiada penggantian semasa seseorang menonton, dan pustaka dimuat semula selepas setiap perubahan.",
+  "API key (unchanged)": "kunci API (tidak berubah)",
+  "Jellyfin API key": "Kunci API Jellyfin",
+  "Jellyfin connected": "Jellyfin disambungkan",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin atau Emby? Sambungkan kemudian di Tetapan › Pelayan media.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "Kunci API dibuat dalam papan pemuka Jellyfin di bawah Lanjutan › Kunci API.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "Kunci API dibuat dalam papan pemuka Emby di bawah Lanjutan › Kunci API.",
+  "Emby API key": "Kunci API Emby",
+  "Enter an Emby API key": "Masukkan kunci API Emby",
+  "Emby connected": "Emby disambungkan",
+  "Emby disconnected": "Sambungan Emby diputuskan",
+  "Disconnect Emby?": "Putuskan sambungan Emby?",
+  "waiting for Emby": "menunggu Emby",
+  "Waiting for Emby: someone is watching this film": "Menunggu Emby: seseorang sedang menonton filem ini",
+  "Jellyfin disconnected": "Sambungan Jellyfin diputuskan",
+  "Disconnect Jellyfin?": "Putuskan sambungan Jellyfin?",
+  "Enter a Jellyfin API key": "Masukkan kunci API Jellyfin",
+  "waiting for Jellyfin": "menunggu Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "Menunggu Jellyfin: seseorang sedang menonton filem ini",
+  "Invalid address, e.g. http://192.168.1.10:8096": "Alamat tidak sah, cth. http://192.168.1.10:8096",
   "Incorrect password": "Kata laluan salah",
   "Incorrect code": "Kod salah",
   "Incorrect code from your authenticator app": "Kod salah daripada aplikasi pengesah anda",
@@ -620,7 +641,70 @@
   "Leave": "Keluar",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "Perbandingan mengambil 4 bingkai daripada fail asal dan versi baharu (jumlah kira-kira 1–2 MB). Ia boleh dibuat selagi fail asal masih dalam kuarantin, dan kekal sehingga anda memadamkannya, walaupun fail asal sudah tiada.",
   "Retry on CPU": "Cuba semula pada CPU",
-  "Scan": "Imbasan"
+  "Scan": "Imbasan",
+  "excluded": "dikecualikan",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "Peraturan folder mengecualikan fail ini daripada pengekodan; sari kata masih diuruskan",
+  "Excluded by rule": "Dikecualikan oleh peraturan",
+  "Damaged": "Rosak",
+  "damaged": "rosak",
+  "Integrity": "Integriti",
+  "OK": "OK",
+  "not checked yet": "belum disemak",
+  "Check file": "Semak fail",
+  "Checking the file, this takes a moment": "Menyemak fail, ini mengambil sedikit masa",
+  "File is fine": "Fail dalam keadaan baik",
+  "What is new": "Apa yang baharu",
+  "1 file looks damaged and was taken out of the queue.": "1 fail kelihatan rosak dan dikeluarkan dari baris gilir.",
+  "All workers are outside their active hours.": "Semua worker berada di luar waktu aktif mereka.",
+  "The workers wait until their PC is no longer in use.": "Worker menunggu sehingga PC mereka tidak lagi digunakan.",
+  "outside active hours": "di luar waktu aktif",
+  "outside active hours now": "kini di luar waktu aktif",
+  "waiting: PC in use": "menunggu: PC sedang digunakan",
+  "Active hours": "Waktu aktif",
+  "Only take new jobs between these times (server time). Leave empty for always.": "Ambil tugas baharu hanya antara waktu ini (waktu pelayan). Biarkan kosong untuk sentiasa.",
+  "Updates": "Kemas kini",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "Disemak sekali sehari di GitHub; Gambaran keseluruhan menunjukkan nota apabila versi lebih baharu keluar.",
+  "Folder rules": "Peraturan folder",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "Kualiti atau kadar bit lain untuk folder tertentu, atau biarkan folder begitu sahaja. Folder paling khusus menang; selebihnya menggunakan tetapan di atas.",
+  "Add rule": "Tambah peraturan",
+  "Min. bitrate 1080p": "Kadar bit min. 1080p",
+  "Leave alone": "Biarkan",
+  "Same as above": "Sama seperti di atas",
+  "Mbps": "Mbps",
+  "Audio tracks": "Trek audio",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "Secara lalai setiap trek audio disalin sama seperti asal. Padat menukar trek tanpa kehilangan (TrueHD, DTS-HD MA, FLAC, PCM) kepada EAC3 640 kbps, yang jauh lebih kecil dan boleh dimainkan di mana-mana; trek berkehilangan tidak disentuh.",
+  "Copy 1:1 (default)": "Salin 1:1 (lalai)",
+  "Compact lossless tracks": "Padatkan trek tanpa kehilangan",
+  "Keep only these languages": "Simpan bahasa ini sahaja",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "Kod tiga huruf, dipisahkan koma (eng, dut, ger). Trek dalam bahasa lain tidak dimasukkan ke fail baharu; trek tanpa tag bahasa sentiasa disimpan. Kosong = simpan semua.",
+  "Integrity check": "Semakan integriti",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "Menyahkod beberapa saat di awal, tengah dan akhir setiap fail di latar belakang (terbaharu dahulu). Fail rosak dikeluarkan dari baris gilir dan ditanda dalam Pustaka.",
+  "Notifications": "Pemberitahuan",
+  "Where to send": "Hantar ke mana",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Webhook Discord atau Slack, URL bot Telegram dengan ?chat_id=, topik ntfy, URL Gotify dengan ?token=, atau mana-mana URL yang menerima JSON. Satu setiap baris untuk beberapa.",
+  "Detect from the URL": "Kesan daripada URL",
+  "JSON webhook": "Webhook JSON",
+  "Send test": "Hantar ujian",
+  "Failed jobs, damaged files and other errors from the activity log.": "Tugas gagal, fail rosak dan ralat lain daripada log aktiviti.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "Worker yang luar talian lebih 10 minit, dan apabila ia kembali.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "Apabila pengekodan dijeda kerana NAS hampir penuh, dan apabila ia disambung semula.",
+  "Daily report": "Laporan harian",
+  "What was done in the last 24 hours, what is left and how much space is free.": "Apa yang dilakukan dalam 24 jam lepas, apa yang tinggal dan berapa ruang kosong.",
+  "Enter a notification URL first": "Masukkan URL pemberitahuan dahulu",
+  "Test message sent": "Mesej ujian dihantar",
+  "Database backups": "Sandaran pangkalan data",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "Salinan pangkalan data setiap malam dalam folder data (backup/); sebanyak ini disimpan, 0 = mati.",
+  "No backup yet.": "Belum ada sandaran.",
+  "copies": "salinan",
+  "Download backup": "Muat turun sandaran",
+  "(update with docker compose pull && docker compose up -d)": "(kemas kini dengan docker compose pull && docker compose up -d)",
+  "Redo": "Buat semula",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "Buang sari kata ini dan cari atau buat semula (untuk masa yang salah atau terjemahan yang lemah)",
+  "Queued with priority": "Dalam baris gilir dengan keutamaan",
+  "Library & subtitles": "Pustaka & sari kata",
+  "Connections": "Sambungan",
+  "Storage": "Storan",
+  "Account": "Akaun"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex tidak bertindak balas dengan betul: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin disambungkan (versi $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin tidak bertindak balas dengan betul: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby disambungkan (versi $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby tidak bertindak balas dengan betul: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "ralat: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "Menamakan semula folder kuarantin gagal (adakah perkongsian media dilekapkan?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 tersedia (anda menggunakan $2)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 fail kelihatan rosak dan dikeluarkan dari baris gilir."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "disemak $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "Rosak: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "Tidak dihantar: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "Anda menggunakan versi $1."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "Versi $1 tersedia"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "Sandaran terakhir $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 disemak · $2 rosak · $3 lagi"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "aktif $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "Dikecualikan oleh peraturan folder untuk '$1'"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "Buang sari kata $1 yang dibuat MediaScan dan cari atau buat semula?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "buat semula $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "menunggu: Plex tidak dapat dicapai"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "menunggu: sedang ditonton dalam Jellyfin"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "menunggu: Jellyfin tidak dapat dicapai"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "menunggu: sedang ditonton dalam Emby"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "menunggu: Emby tidak dapat dicapai"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "Pengekodan CPU mati"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "Fail rosak: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - dikeluarkan dari baris gilir"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "fail rosak - lihat butiran fail"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "dikecualikan oleh peraturan folder"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "Pemberitahuan tidak dihantar"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "Sandaran pangkalan data gagal"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "Semakan integriti gagal"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " peraturan folder"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "tersedia (anda menggunakan "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "Buat semula sari kata "
   ]
  ]
 }

@@ -41,6 +41,9 @@ CREATE INDEX IF NOT EXISTS ix_quar_state ON quarantine(state, created);
 CREATE INDEX IF NOT EXISTS ix_cmp_status ON compares(status, requested);
 CREATE INDEX IF NOT EXISTS ix_jobs_worker ON jobs(worker, status);
 CREATE INDEX IF NOT EXISTS ix_fail_ip ON login_fail(ip, ts);
+CREATE INDEX IF NOT EXISTS ix_jobs_kind_status_fin ON jobs(kind, status, finished);
+CREATE INDEX IF NOT EXISTS ix_files_cat ON files(gone, category);
+CREATE INDEX IF NOT EXISTS ix_events_level ON events(level, id);
 """
 
 DEFAULTS = {
@@ -51,6 +54,11 @@ DEFAULTS = {
     'anim_dirs': 'Anime,Anime Movies,Animation',
     'cpu_fallback': '0', 'cpu_preset': 'medium',
     'cmp_auto': '0', 'cmp_max_mb': '500',          # picture comparison after every replace; cap on the stored frames (0 = no cap)
+    'rules': '[]',                                  # folder rules: [{folder, min_mean, min_p5, min_vbr, skip}]
+    'audio_mode': 'copy', 'audio_langs': '',        # audio 1:1 (default) or lossless -> EAC3; keep only these languages ('' = all)
+    'notify_url': '', 'notify_kind': 'auto', 'notify_errors': '1', 'notify_workers': '1', 'notify_disk': '1',
+    'notify_daily': '0', 'notify_daily_hour': '8',
+    'update_check': '1', 'backup_keep': '7', 'health_check': '0',
 }
 
 # migrations for older databases
@@ -61,6 +69,8 @@ _MIGRATIONS = [
     'ALTER TABLE workers ADD COLUMN cfg TEXT',
     'ALTER TABLE sessions ADD COLUMN seen REAL',
     'ALTER TABLE jobs ADD COLUMN cpu INTEGER DEFAULT 0',     # 1 = encode on a worker CPU with x265 (grainy films)
+    'ALTER TABLE files ADD COLUMN health TEXT',               # integrity check: 'ok' or 'bad: <reason>'
+    'ALTER TABLE files ADD COLUMN health_at REAL',
 ]
 
 _DISC_COLS = 'folder, kind, size, status, worker, requested, finished, message, result'
@@ -105,6 +115,9 @@ def _open():
     c.execute('PRAGMA journal_mode=WAL')
     c.execute('PRAGMA synchronous=NORMAL')
     c.execute('PRAGMA busy_timeout=30000')
+    c.execute('PRAGMA cache_size=-32768')        # 32 MB page cache per connection: sorts and joins stay in memory on a NAS
+    c.execute('PRAGMA temp_store=MEMORY')
+    c.execute('PRAGMA mmap_size=268435456')
     return c
 
 
@@ -125,6 +138,8 @@ def conn():
                         c.execute('INSERT OR IGNORE INTO settings(key,value) VALUES(?,?)', (k, v))
                     c.commit()
                     _check_old_codes(c)
+                    try: c.execute('ANALYZE')          # statistics for the query planner (a fresh install has none)
+                    except sqlite3.OperationalError: pass
                     _initialized = True
     return c
 
@@ -155,6 +170,27 @@ def xmany(sql, seq):
     c.commit()
 
 
+def backup_to(path):
+    """A consistent copy of the database (SQLite online backup: safe while the server runs)."""
+    dst = sqlite3.connect(path)
+    try: conn().backup(dst)
+    finally: dst.close()
+
+
+def maintain(trim_events=20000):
+    """Housekeeping for a long-running server: fold the WAL back into the database file, refresh planner statistics
+    and keep the activity log at a sane size. Cheap; meant to run from the background loop."""
+    c = conn()
+    try:
+        c.execute('PRAGMA wal_checkpoint(TRUNCATE)')
+        c.execute('PRAGMA optimize')
+        n = c.execute('SELECT COUNT(*) FROM events').fetchone()[0]
+        if n > trim_events:
+            c.execute('DELETE FROM events WHERE id < (SELECT MAX(id) FROM events) - ?', (trim_events,)); c.commit()
+    except sqlite3.OperationalError:
+        pass
+
+
 @contextmanager
 def tx():
     """Several writes in one transaction (much faster than separate commits)."""
@@ -178,10 +214,16 @@ def set_setting(key, value):
 
 
 _ev_count = 0
+hooks = []          # callables (msg, level) run after every event, e.g. notifications; they must never raise
+
+
 def event(msg, level='info'):
     global _ev_count
     x('INSERT INTO events(ts,level,msg) VALUES(?,?,?)', (time.time(), level, msg))
     _ev_count += 1
+    for h in hooks:
+        try: h(msg, level)
+        except Exception: pass
     if _ev_count % 200 == 0:
         x('DELETE FROM events WHERE id < (SELECT MAX(id) - 5000 FROM events)')
 

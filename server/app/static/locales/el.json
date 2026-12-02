@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Αποσύνδεση του Plex;",
   "Plex disconnected": "Το Plex αποσυνδέθηκε",
   "Plex connected": "Το Plex συνδέθηκε",
+  "Media server": "Διακομιστής πολυμέσων",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Λειτουργεί όπως το Plex: καμία αντικατάσταση όσο κάποιος παρακολουθεί, και ανανέωση της βιβλιοθήκης μετά από κάθε αλλαγή.",
+  "API key (unchanged)": "κλειδί API (αμετάβλητο)",
+  "Jellyfin API key": "Κλειδί API Jellyfin",
+  "Jellyfin connected": "Το Jellyfin συνδέθηκε",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin ή Emby; Συνδέστε τα αργότερα στις Ρυθμίσεις › Διακομιστής πολυμέσων.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "Το κλειδί API δημιουργείται στον πίνακα ελέγχου του Jellyfin, στο Για προχωρημένους › Κλειδιά API.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "Το κλειδί API δημιουργείται στον πίνακα ελέγχου του Emby, στο Για προχωρημένους › Κλειδιά API.",
+  "Emby API key": "Κλειδί API Emby",
+  "Enter an Emby API key": "Εισαγάγετε ένα κλειδί API Emby",
+  "Emby connected": "Το Emby συνδέθηκε",
+  "Emby disconnected": "Το Emby αποσυνδέθηκε",
+  "Disconnect Emby?": "Αποσύνδεση του Emby;",
+  "waiting for Emby": "αναμονή για Emby",
+  "Waiting for Emby: someone is watching this film": "Αναμονή για Emby: κάποιος παρακολουθεί αυτή την ταινία",
+  "Jellyfin disconnected": "Το Jellyfin αποσυνδέθηκε",
+  "Disconnect Jellyfin?": "Αποσύνδεση του Jellyfin;",
+  "Enter a Jellyfin API key": "Εισαγάγετε ένα κλειδί API Jellyfin",
+  "waiting for Jellyfin": "αναμονή για Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "Αναμονή για Jellyfin: κάποιος παρακολουθεί αυτή την ταινία",
+  "Invalid address, e.g. http://192.168.1.10:8096": "Μη έγκυρη διεύθυνση, π.χ. http://192.168.1.10:8096",
   "Incorrect password": "Λάθος κωδικός πρόσβασης",
   "Incorrect code": "Λάθος κωδικός",
   "Incorrect code from your authenticator app": "Λάθος κωδικός από την εφαρμογή authenticator",
@@ -620,7 +641,70 @@
   "Leave": "Αποχώρηση",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "Μια σύγκριση παίρνει 4 καρέ από το πρωτότυπο και τη νέα έκδοση (συνολικά περίπου 1–2 MB). Μπορεί να γίνει όσο το πρωτότυπο είναι ακόμη σε καραντίνα και παραμένει μέχρι να τη διαγράψετε, ακόμη κι όταν το πρωτότυπο έχει φύγει.",
   "Retry on CPU": "Επανάληψη σε CPU",
-  "Scan": "Σάρωση"
+  "Scan": "Σάρωση",
+  "excluded": "εξαιρείται",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "Ένας κανόνας φακέλου εξαιρεί αυτό το αρχείο από την κωδικοποίηση· οι υπότιτλοι εξακολουθούν να γίνονται",
+  "Excluded by rule": "Εξαιρείται από κανόνα",
+  "Damaged": "Κατεστραμμένο",
+  "damaged": "κατεστραμμένο",
+  "Integrity": "Ακεραιότητα",
+  "OK": "OK",
+  "not checked yet": "δεν έχει ελεγχθεί ακόμη",
+  "Check file": "Έλεγχος αρχείου",
+  "Checking the file, this takes a moment": "Το αρχείο ελέγχεται, θα πάρει λίγο",
+  "File is fine": "Το αρχείο είναι εντάξει",
+  "What is new": "Τι νέο υπάρχει",
+  "1 file looks damaged and was taken out of the queue.": "1 αρχείο φαίνεται κατεστραμμένο και αφαιρέθηκε από την ουρά.",
+  "All workers are outside their active hours.": "Όλοι οι workers είναι εκτός των ενεργών ωρών τους.",
+  "The workers wait until their PC is no longer in use.": "Οι workers περιμένουν μέχρι το PC τους να μη χρησιμοποιείται πια.",
+  "outside active hours": "εκτός ενεργών ωρών",
+  "outside active hours now": "τώρα εκτός ενεργών ωρών",
+  "waiting: PC in use": "αναμονή: το PC χρησιμοποιείται",
+  "Active hours": "Ενεργές ώρες",
+  "Only take new jobs between these times (server time). Leave empty for always.": "Ανάληψη νέων εργασιών μόνο μεταξύ αυτών των ωρών (ώρα διακομιστή). Αφήστε κενό για πάντα.",
+  "Updates": "Ενημερώσεις",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "Ελέγχεται μία φορά την ημέρα στο GitHub· η Επισκόπηση εμφανίζει σημείωση όταν έχει βγει νεότερη έκδοση.",
+  "Folder rules": "Κανόνες φακέλων",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "Διαφορετική ποιότητα ή bitrate για ορισμένους φακέλους, ή αφήστε έναν φάκελο ανέγγιχτο. Κερδίζει ο πιο συγκεκριμένος φάκελος· όλα τα υπόλοιπα χρησιμοποιούν τις παραπάνω ρυθμίσεις.",
+  "Add rule": "Προσθήκη κανόνα",
+  "Min. bitrate 1080p": "Ελάχ. bitrate 1080p",
+  "Leave alone": "Αφήστε ανέγγιχτο",
+  "Same as above": "Όπως παραπάνω",
+  "Mbps": "Mbps",
+  "Audio tracks": "Κομμάτια ήχου",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "Από προεπιλογή κάθε κομμάτι ήχου αντιγράφεται ακριβώς όπως είναι. Το Συμπαγές μετατρέπει τα κομμάτια χωρίς απώλειες (TrueHD, DTS-HD MA, FLAC, PCM) σε EAC3 640 kbps, που είναι πολύ μικρότερο και παίζει παντού· τα κομμάτια με απώλειες μένουν ανέγγιχτα.",
+  "Copy 1:1 (default)": "Αντιγραφή 1:1 (προεπιλογή)",
+  "Compact lossless tracks": "Συμπίεση κομματιών χωρίς απώλειες",
+  "Keep only these languages": "Διατήρηση μόνο αυτών των γλωσσών",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "Τριγράμματοι κωδικοί, χωρισμένοι με κόμμα (eng, dut, ger). Κομμάτια σε άλλες γλώσσες μένουν έξω από το νέο αρχείο· κομμάτια χωρίς ετικέτα γλώσσας διατηρούνται πάντα. Κενό = διατήρηση όλων.",
+  "Integrity check": "Έλεγχος ακεραιότητας",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "Αποκωδικοποιεί στο παρασκήνιο λίγα δευτερόλεπτα στην αρχή, στη μέση και στο τέλος κάθε αρχείου (τα νεότερα πρώτα). Τα κατεστραμμένα αρχεία αφαιρούνται από την ουρά και σημειώνονται στη Βιβλιοθήκη.",
+  "Notifications": "Ειδοποιήσεις",
+  "Where to send": "Πού να στέλνονται",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Ένα webhook Discord ή Slack, ένα URL bot Telegram με ?chat_id=, ένα θέμα ntfy, ένα URL Gotify με ?token=, ή οποιοδήποτε URL που δέχεται JSON. Ένα ανά γραμμή για περισσότερα.",
+  "Detect from the URL": "Αναγνώριση από το URL",
+  "JSON webhook": "Webhook JSON",
+  "Send test": "Αποστολή δοκιμής",
+  "Failed jobs, damaged files and other errors from the activity log.": "Αποτυχημένες εργασίες, κατεστραμμένα αρχεία και άλλα σφάλματα από το αρχείο δραστηριότητας.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "Ένας worker που μένει εκτός σύνδεσης πάνω από 10 λεπτά, και όταν επιστρέψει.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "Όταν η κωδικοποίηση παύει επειδή το NAS είναι σχεδόν γεμάτο, και όταν συνεχίζει.",
+  "Daily report": "Ημερήσια αναφορά",
+  "What was done in the last 24 hours, what is left and how much space is free.": "Τι έγινε τις τελευταίες 24 ώρες, τι απομένει και πόσος χώρος είναι ελεύθερος.",
+  "Enter a notification URL first": "Εισαγάγετε πρώτα ένα URL ειδοποιήσεων",
+  "Test message sent": "Το δοκιμαστικό μήνυμα στάλθηκε",
+  "Database backups": "Αντίγραφα ασφαλείας βάσης δεδομένων",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "Ένα αντίγραφο της βάσης δεδομένων κάθε νύχτα στον φάκελο δεδομένων (backup/)· διατηρούνται τόσα, 0 = ανενεργό.",
+  "No backup yet.": "Κανένα αντίγραφο ασφαλείας ακόμη.",
+  "copies": "αντίγραφα",
+  "Download backup": "Λήψη αντιγράφου ασφαλείας",
+  "(update with docker compose pull && docker compose up -d)": "(ενημέρωση με docker compose pull && docker compose up -d)",
+  "Redo": "Ξανά",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "Αφαίρεση αυτού του υπότιτλου και νέα αναζήτηση ή δημιουργία (για λάθος συγχρονισμό ή κακή μετάφραση)",
+  "Queued with priority": "Σε ουρά με προτεραιότητα",
+  "Library & subtitles": "Βιβλιοθήκη & υπότιτλοι",
+  "Connections": "Συνδέσεις",
+  "Storage": "Αποθήκευση",
+  "Account": "Λογαριασμός"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Το Plex δεν ανταποκρίνεται σωστά: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Το Jellyfin συνδέθηκε (έκδοση $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Το Jellyfin δεν ανταποκρίνεται σωστά: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Το Emby συνδέθηκε (έκδοση $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Το Emby δεν ανταποκρίνεται σωστά: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "σφάλμα: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "Η μετονομασία του φακέλου καραντίνας απέτυχε (είναι προσαρτημένος ο κοινόχρηστος φάκελος πολυμέσων;): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "Το MediaScan $1 είναι διαθέσιμο (έχετε το $2)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 αρχεία φαίνονται κατεστραμμένα και αφαιρέθηκαν από την ουρά."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "ελέγχθηκε $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "Κατεστραμμένο: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "Δεν παραδόθηκε: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "Έχετε την έκδοση $1."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "Η έκδοση $1 είναι διαθέσιμη"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "Τελευταίο αντίγραφο ασφαλείας $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 ελέγχθηκαν · $2 κατεστραμμένα · $3 απομένουν"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "ενεργό $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "Εξαιρείται από τον κανόνα φακέλου για '$1'"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "Να αφαιρεθεί ο υπότιτλος $1 που δημιούργησε το MediaScan και να αναζητηθεί ή να δημιουργηθεί ξανά;"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "ξανά $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "αναμονή: το Plex δεν είναι προσβάσιμο"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "αναμονή: προβάλλεται στο Jellyfin"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "αναμονή: το Jellyfin δεν είναι προσβάσιμο"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "αναμονή: προβάλλεται στο Emby"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "αναμονή: το Emby δεν είναι προσβάσιμο"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "Κωδικοποίηση CPU ανενεργό"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "Κατεστραμμένο αρχείο: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - αφαιρέθηκε από την ουρά"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "κατεστραμμένο αρχείο - δείτε τις λεπτομέρειες του αρχείου"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "εξαιρείται από κανόνα φακέλου"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "Η ειδοποίηση δεν παραδόθηκε"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "Το αντίγραφο ασφαλείας της βάσης δεδομένων απέτυχε"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "Ο έλεγχος ακεραιότητας απέτυχε"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " κανόνας(ες) φακέλων"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "είναι διαθέσιμο (έχετε το "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "Υπότιτλος ξανά "
   ]
  ]
 }

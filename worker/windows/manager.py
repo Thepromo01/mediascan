@@ -14,7 +14,7 @@ Usage:  pythonw manager.py            run (normally started by the scheduled tas
 """
 import base64, configparser, ctypes, ctypes.wintypes as wt, hashlib, hmac, http.server, json, os, re, secrets, socket, subprocess, sys, threading, time, urllib.error, urllib.parse, urllib.request
 
-VERSION = '1.0.1'
+VERSION = '1.0.2'
 BASE = os.environ.get('MEDIASCAN_HOME') or os.path.join(os.environ.get('LOCALAPPDATA', os.path.expanduser('~')), 'MediaScan')
 LOGS, STATUS, CTL = (os.path.join(BASE, d) for d in ('logs', 'status', 'control'))
 CTL_DONE = os.path.join(CTL, 'done')
@@ -436,6 +436,7 @@ def read_settings():
     return {'url': g('server', 'url'), 'token': g('server', 'worker_token'), 'name': g('worker', 'name') or socket.gethostname(),
             'media': media, 'media_ok': os.path.isdir(media), 'max_height': g('worker', 'max_height') or '0',
             'subs': g('worker', 'subs', 'true').strip().lower() == 'true',
+            'idle_only': g('worker', 'idle_only', 'false').strip().lower() == 'true', 'idle_min': g('worker', 'idle_min') or '10',
             'os_key': g('opensubtitles', 'api_key'), 'os_user': g('opensubtitles', 'username'), 'os_pw_set': bool(g('opensubtitles', 'password')),
             'whisper': g('whisper', 'model') or 'large-v3', 'ollama_url': ourl,
             'ollama_model': g('translation', 'ollama_model') or g('vertaling', 'ollama_model') or 'gemma3:4b',   # [vertaling] = old section name
@@ -451,6 +452,9 @@ def save_settings(d):
     name = re.sub(r'[^A-Za-z0-9._ -]', '-', str(d.get('name', ''))).strip(' ._-')[:64]
     try: maxh = max(0, int(d.get('max_height') or 0))
     except (TypeError, ValueError): return 'invalid resolution'
+    try: idle_min = int(str(d.get('idle_min') or 10).strip())
+    except (TypeError, ValueError): return 'invalid idle minutes'
+    if not 1 <= idle_min <= 120: return 'invalid idle minutes'
     c = configparser.ConfigParser(interpolation=None); c.read(INI, encoding='utf-8')
     def put(sec, key, val):
         if not c.has_section(sec): c.add_section(sec)
@@ -460,6 +464,7 @@ def save_settings(d):
     put('server', 'url', url); put('server', 'worker_token', str(d.get('token', '')).strip())
     put('worker', 'name', name); put('worker', 'media_root', media); put('worker', 'max_height', maxh)
     put('worker', 'subs', 'true' if d.get('subs') else 'false')
+    put('worker', 'idle_only', 'true' if d.get('idle_only') else 'false'); put('worker', 'idle_min', idle_min)
     put('opensubtitles', 'api_key', d.get('os_key')); put('opensubtitles', 'username', d.get('os_user'))
     if str(d.get('os_pw', '')).strip(): put('opensubtitles', 'password', d.get('os_pw'))      # empty = keep the current password
     put('whisper', 'model', d.get('whisper') or 'large-v3')
@@ -2266,6 +2271,8 @@ PAGE = '''<!doctype html>
 <label><span data-t="s_name"></span><input id="f-name" maxlength="64"></label>
 <label><span data-t="s_media"></span><div class="inl"><input id="f-media" placeholder="M:\\ or \\\\NAS\\Media" spellcheck="false"><button id="b-find" type="button" class="sm" data-t="find"></button><button id="b-map" type="button" class="sm" data-t="map" hidden></button></div><span id="m-res" class="small"></span></label>
 <label><span data-t="s_maxh"></span><select id="f-maxh"><option value="0">4K</option><option value="1440">1440p</option><option value="1080">1080p</option><option value="720">720p</option></select></label>
+<label class="chk"><input id="f-idle" type="checkbox"><span data-t="s_idle_only"></span></label>
+<label class="chk idle" id="idle-more"><span data-t="s_idle_after"></span><input id="f-idlemin" type="number" min="1" max="120" step="1" inputmode="numeric"><span data-t="s_idle_min"></span></label>
 </fieldset>
 <fieldset><legend data-t="s_subs"></legend>
 <label class="chk"><input id="f-subs" type="checkbox"><span data-t="s_subs_on"></span></label>
@@ -2342,6 +2349,7 @@ input:focus,select:focus{outline:none;border-color:var(--accent-line)}input[type
 button.sm{padding:4px 10px;font-size:12.5px}
 .banner.info{border-color:var(--accent-line);background:var(--accent-s);color:var(--text)}
 #subs-more.off{opacity:.45;pointer-events:none}
+label.idle{grid-template-columns:auto 72px 1fr;color:var(--muted);margin-left:24px}label.idle input{width:72px;padding:6px 8px}label.idle.off{opacity:.45;pointer-events:none}
 .gone{margin-top:20vh;text-align:center}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;z-index:10}#modal[hidden]{display:none}
 .dlg{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:20px;max-width:440px;width:100%}.dlg h3{font-size:16px;text-transform:none;letter-spacing:0;color:var(--text)}.dlg p{color:var(--muted);margin:0 0 16px}
@@ -2365,6 +2373,7 @@ const T = NL ? {
   s_dash:'Dashboard', s_url:'Adres van het dashboard', s_key:'Worker-key (dashboard > Workers > Add worker)', show:'Tonen', hide:'Verbergen', test:'Verbinding testen', t_ok:'Verbonden · dashboard levert worker ', t_bad:'Mislukt: ',
   s_this:'Deze worker', s_name:'Naam', s_media:'Media-share', find:'Zoeken', map:'Koppelen aan letter', m_found:'Gevonden: de bibliotheek staat op ', m_none:'Niet gevonden. Koppel de share eerst (bijv. net use M: \\\\NAS\\Media) of vul het pad in.', m_ok:'Bereikbaar', m_bad:'Niet bereikbaar op dit moment',
   map_letter:'Welke stationsletter?', map_ok:'Gekoppeld aan ', map_bad:'Koppelen mislukt: ', s_maxh:'Maximale resolutie om te encoden',
+  s_idle_only:'Alleen werken als niemand deze pc gebruikt', s_idle_after:'na', s_idle_min:'minuten zonder toetsenbord/muis', st_pcbusy:'Wacht tot de pc niet gebruikt wordt', s_pcbusy:'Een lopende job wordt altijd afgemaakt; nieuw werk start zodra de pc even niet gebruikt is.',
   s_subs:'Ondertitels', s_subs_on:'Ondertitels maken op deze pc', s_subs_hint:'Zet je dit later aan, draai dan Install-Worker.bat nog een keer: die installeert Whisper en Ollama.',
   s_os_key:'OpenSubtitles API-key (optioneel)', s_os_user:'OpenSubtitles gebruikersnaam', s_os_pw:'OpenSubtitles wachtwoord', unchanged:'(ongewijzigd)', s_os_hint:'Gratis account op opensubtitles.com; API-key onder Profile > API consumers. Leeg = alleen Whisper en vertalen.',
   s_whisper:'Whisper-model', s_ourl:'Ollama-adres', s_omodel:'Vertaalmodel (Ollama)', o_list:'Geïnstalleerd: ', o_none:'Ollama niet bereikbaar of nog geen model gedownload.',
@@ -2384,6 +2393,7 @@ const T = NL ? {
   s_dash:'Dashboard', s_url:'Dashboard address', s_key:'Worker key (dashboard > Workers > Add worker)', show:'Show', hide:'Hide', test:'Test connection', t_ok:'Connected · the dashboard serves worker ', t_bad:'Failed: ',
   s_this:'This worker', s_name:'Name', s_media:'Media share', find:'Find', map:'Map to drive letter', m_found:'Found: the library is on ', m_none:'Not found. Map the share first (e.g. net use M: \\\\NAS\\Media) or enter the path.', m_ok:'Reachable', m_bad:'Not reachable right now',
   map_letter:'Which drive letter?', map_ok:'Mapped to ', map_bad:'Mapping failed: ', s_maxh:'Maximum resolution to encode',
+  s_idle_only:'Only work when nobody is using this PC', s_idle_after:'after', s_idle_min:'minutes without keyboard/mouse', st_pcbusy:'Waiting until the PC is idle', s_pcbusy:'A running job is always finished; new work starts once the PC has not been used for a while.',
   s_subs:'Subtitles', s_subs_on:'Make subtitles on this PC', s_subs_hint:'If you turn this on later, run Install-Worker.bat once more: it installs Whisper and Ollama.',
   s_os_key:'OpenSubtitles API key (optional)', s_os_user:'OpenSubtitles username', s_os_pw:'OpenSubtitles password', unchanged:'(unchanged)', s_os_hint:'Free account at opensubtitles.com; the API key is under Profile > API consumers. Empty = Whisper and translation only.',
   s_whisper:'Whisper model', s_ourl:'Ollama address', s_omodel:'Translation model (Ollama)', o_list:'Installed: ', o_none:'Ollama not reachable, or no model downloaded yet.',
@@ -2427,8 +2437,8 @@ function render(){
   if (j.running && !w) { cls = 'run'; title = T.w_start; pill = T.starting; }
   else if (j.running && w.phase && w.phase !== 'ready') { cls = w.phase === 'waiting_media' ? 'bad' : 'run'; pill = T.running;
     title = w.phase === 'waiting_media' ? T.w_media : T.w_conn; sub = w.phase === 'waiting_media' ? T.s_media : (w.server || ''); }
-  else if (j.running) { cls = jobs.length ? 'run' : 'ok'; title = w.draining ? T.w_drain : jobs.length ? T.w_busy : T.w_idle; pill = T.running;
-    sub = w.server_ok === false ? T.s_server_bad + (w.server||'') : jobs.length ? '' : T.s_idle;
+  else if (j.running) { cls = jobs.length ? 'run' : 'ok'; title = w.draining ? T.w_drain : jobs.length ? T.w_busy : w.pc_busy ? T.st_pcbusy : T.w_idle; pill = T.running;
+    sub = w.server_ok === false ? T.s_server_bad + (w.server||'') : jobs.length ? '' : w.pc_busy ? T.s_pcbusy : T.s_idle;
     const off = [w.encode ? '' : T.enc_off, w.subs ? '' : T.subs_off].filter(Boolean); if (off.length) sub += (sub?' · ':'') + off.join(' · '); }
   else if (j.gave_up) { cls = 'bad'; title = T.w_crash; sub = T.s_crash; pill = T.crashed; }
   else if (j.wanted === 'running') { cls = 'run'; title = T.w_start; pill = T.starting; }
@@ -2463,6 +2473,7 @@ async function loadSettings(){
   F('url').value = SET.url; F('token').value = SET.token; F('name').value = SET.name; F('media').value = SET.media;
   F('maxh').value = String(SET.max_height); if (F('maxh').value !== String(SET.max_height)) F('maxh').value = '0';
   F('subs').checked = SET.subs; $('#subs-more').classList.toggle('off', !SET.subs);
+  F('idle').checked = !!SET.idle_only; F('idlemin').value = SET.idle_min || '10'; $('#idle-more').classList.toggle('off', !SET.idle_only);
   F('oskey').value = SET.os_key; F('osuser').value = SET.os_user; F('ospw').value = ''; F('ospw').placeholder = SET.os_pw_set ? T.unchanged : '';
   const wm = F('whisper'); wm.innerHTML = [...new Set([SET.whisper, 'large-v3', 'large-v3-turbo', 'medium', 'small', 'base'])].map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join(''); wm.value = SET.whisper;
   F('ourl').value = SET.ollama_url; F('omodel').value = SET.ollama_model;
@@ -2473,7 +2484,7 @@ async function loadSettings(){
 }
 function collect(){
   return {url: F('url').value, token: F('token').value, name: F('name').value, media: F('media').value, max_height: F('maxh').value, subs: F('subs').checked,
-    os_key: F('oskey').value, os_user: F('osuser').value, os_pw: F('ospw').value, whisper: F('whisper').value, ollama_url: F('ourl').value, ollama_model: F('omodel').value};
+    idle_only: F('idle').checked, idle_min: F('idlemin').value, os_key: F('oskey').value, os_user: F('osuser').value, os_pw: F('ospw').value, whisper: F('whisper').value, ollama_url: F('ourl').value, ollama_model: F('omodel').value};
 }
 function wireSettings(){
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = T[el.dataset.t] || '');
@@ -2482,6 +2493,7 @@ function wireSettings(){
   $('#b-close').onclick = () => showSettings(false);
   $('#b-show').onclick = () => { const t = F('token'); t.type = t.type === 'password' ? 'text' : 'password'; $('#b-show').textContent = t.type === 'password' ? T.show : T.hide; };
   F('subs').onchange = () => $('#subs-more').classList.toggle('off', !F('subs').checked);
+  F('idle').onchange = () => $('#idle-more').classList.toggle('off', !F('idle').checked);
   F('media').oninput = () => { $('#b-map').hidden = !/^\\\\/.test(F('media').value); };
   F('url').oninput = F('token').oninput = () => note($('#t-res'), '');
   const run = async (btn, fn) => { btn.classList.add('busy'); btn.disabled = true; try { await fn(); } catch (e) { toast(T.failed + ' (' + e.message + ')'); } finally { btn.classList.remove('busy'); btn.disabled = false; } };

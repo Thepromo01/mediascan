@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Leválasztod a Plexet?",
   "Plex disconnected": "Plex leválasztva",
   "Plex connected": "Plex összekapcsolva",
+  "Media server": "Médiaszerver",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Ugyanúgy működik, mint a Plex: nincs csere, amíg valaki néz, és a könyvtár minden módosítás után frissül.",
+  "API key (unchanged)": "API-kulcs (változatlan)",
+  "Jellyfin API key": "Jellyfin API-kulcs",
+  "Jellyfin connected": "Jellyfin összekapcsolva",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin vagy Emby? Kapcsold össze később a Beállítások › Médiaszerver menüpontban.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "Az API-kulcsot a Jellyfin vezérlőpultján, a Speciális › API-kulcsok menüpontban hozhatod létre.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "Az API-kulcsot az Emby vezérlőpultján, a Speciális › API-kulcsok menüpontban hozhatod létre.",
+  "Emby API key": "Emby API-kulcs",
+  "Enter an Emby API key": "Adj meg egy Emby API-kulcsot",
+  "Emby connected": "Emby összekapcsolva",
+  "Emby disconnected": "Emby leválasztva",
+  "Disconnect Emby?": "Leválasztod az Embyt?",
+  "waiting for Emby": "várakozás az Embyre",
+  "Waiting for Emby: someone is watching this film": "Várakozás az Embyre: valaki nézi ezt a filmet",
+  "Jellyfin disconnected": "Jellyfin leválasztva",
+  "Disconnect Jellyfin?": "Leválasztod a Jellyfint?",
+  "Enter a Jellyfin API key": "Adj meg egy Jellyfin API-kulcsot",
+  "waiting for Jellyfin": "várakozás a Jellyfinre",
+  "Waiting for Jellyfin: someone is watching this film": "Várakozás a Jellyfinre: valaki nézi ezt a filmet",
+  "Invalid address, e.g. http://192.168.1.10:8096": "Érvénytelen cím, pl. http://192.168.1.10:8096",
   "Incorrect password": "Helytelen jelszó",
   "Incorrect code": "Helytelen kód",
   "Incorrect code from your authenticator app": "Helytelen kód a hitelesítő alkalmazásból",
@@ -620,7 +641,70 @@
   "Leave": "Kilépés",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "Az összehasonlítás 4 képkockát vesz az eredetiből és az új változatból (összesen kb. 1–2 MB). Addig készíthető, amíg az eredeti még karanténban van, és megmarad, amíg nem törlöd – akkor is, ha az eredeti már eltűnt.",
   "Retry on CPU": "Újra CPU-n",
-  "Scan": "Átvizsgálás"
+  "Scan": "Átvizsgálás",
+  "excluded": "kizárva",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "Egy mappaszabály kizárja ezt a fájlt a kódolásból; a feliratok így is elkészülnek",
+  "Excluded by rule": "Szabály által kizárva",
+  "Damaged": "Sérült",
+  "damaged": "sérült",
+  "Integrity": "Épség",
+  "OK": "OK",
+  "not checked yet": "még nincs ellenőrizve",
+  "Check file": "Fájl ellenőrzése",
+  "Checking the file, this takes a moment": "A fájl ellenőrzése folyik, ez egy pillanatig tart",
+  "File is fine": "A fájl rendben van",
+  "What is new": "Újdonságok",
+  "1 file looks damaged and was taken out of the queue.": "1 fájl sérültnek látszik, és kikerült a sorból.",
+  "All workers are outside their active hours.": "Minden worker az aktív óráin kívül van.",
+  "The workers wait until their PC is no longer in use.": "A workerek megvárják, amíg a PC-jük nincs többé használatban.",
+  "outside active hours": "aktív órákon kívül",
+  "outside active hours now": "most aktív órákon kívül",
+  "waiting: PC in use": "vár: a PC használatban",
+  "Active hours": "Aktív órák",
+  "Only take new jobs between these times (server time). Leave empty for always.": "Új feladatokat csak ezek az időpontok között vegyen fel (szerveridő). Hagyd üresen, ha mindig.",
+  "Updates": "Frissítések",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "Naponta egyszer ellenőrizve a GitHubon; az Áttekintés jelzi, ha újabb verzió jelent meg.",
+  "Folder rules": "Mappaszabályok",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "Más minőség vagy bitráta egyes mappákra, vagy egy mappa békén hagyása. A legpontosabb mappa nyer; minden más a fenti beállításokat használja.",
+  "Add rule": "Szabály hozzáadása",
+  "Min. bitrate 1080p": "Min. bitráta 1080p",
+  "Leave alone": "Békén hagyni",
+  "Same as above": "Mint fent",
+  "Mbps": "Mbps",
+  "Audio tracks": "Hangsávok",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "Alapértelmezés szerint minden hangsáv pontosan úgy másolódik, ahogy van. A Kompakt a veszteségmentes sávokat (TrueHD, DTS-HD MA, FLAC, PCM) EAC3 640 kbps-re alakítja, ami sokkal kisebb és mindenhol lejátszható; a veszteséges sávok érintetlenek maradnak.",
+  "Copy 1:1 (default)": "Másolás 1:1 (alapértelmezett)",
+  "Compact lossless tracks": "Veszteségmentes sávok tömörítése",
+  "Keep only these languages": "Csak ezek a nyelvek maradjanak",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "Hárombetűs kódok vesszővel elválasztva (eng, dut, ger). A más nyelvű sávok kimaradnak az új fájlból; a nyelvi címke nélküli sávok mindig megmaradnak. Üres = mind marad.",
+  "Integrity check": "Épségellenőrzés",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "A háttérben néhány másodpercet dekódol minden fájl elejéből, közepéből és végéből (a legújabbak először). A sérült fájlok kikerülnek a sorból, és megjelölve lesznek a Könyvtárban.",
+  "Notifications": "Értesítések",
+  "Where to send": "Hová küldje",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Discord vagy Slack webhook, Telegram bot URL ?chat_id= paraméterrel, ntfy téma, Gotify URL ?token= paraméterrel, vagy bármilyen URL, ami JSON-t fogad. Több esetén soronként egy.",
+  "Detect from the URL": "Felismerés az URL-ből",
+  "JSON webhook": "JSON webhook",
+  "Send test": "Teszt küldése",
+  "Failed jobs, damaged files and other errors from the activity log.": "Sikertelen feladatok, sérült fájlok és más hibák a tevékenységnaplóból.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "Egy worker, amely több mint 10 percre offline lesz, és amikor visszatér.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "Amikor a kódolás szünetel, mert a NAS majdnem megtelt, és amikor folytatódik.",
+  "Daily report": "Napi jelentés",
+  "What was done in the last 24 hours, what is left and how much space is free.": "Mi történt az utolsó 24 órában, mi van még hátra, és mennyi hely szabad.",
+  "Enter a notification URL first": "Először adj meg egy értesítési URL-t",
+  "Test message sent": "Tesztüzenet elküldve",
+  "Database backups": "Adatbázis-mentések",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "Minden éjjel egy másolat az adatbázisról az adatmappában (backup/); ennyi marad meg, 0 = ki.",
+  "No backup yet.": "Még nincs mentés.",
+  "copies": "másolat",
+  "Download backup": "Mentés letöltése",
+  "(update with docker compose pull && docker compose up -d)": "(frissítés: docker compose pull && docker compose up -d)",
+  "Redo": "Újrakészítés",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "A felirat eltávolítása, majd újbóli keresése vagy elkészítése (rossz időzítés vagy gyenge fordítás esetén)",
+  "Queued with priority": "Sorban, elsőbbséggel",
+  "Library & subtitles": "Könyvtár és feliratok",
+  "Connections": "Kapcsolatok",
+  "Storage": "Tárhely",
+  "Account": "Fiók"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "A Plex nem válaszol megfelelően: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin csatlakoztatva ($1 verzió)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "A Jellyfin nem válaszol megfelelően: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby csatlakoztatva ($1 verzió)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Az Emby nem válaszol megfelelően: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "hiba: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "A karanténmappa átnevezése sikertelen (csatolva van a médiamegosztás?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "Elérhető a MediaScan $1 (nálad $2 fut)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 fájl sérültnek látszik, és kikerültek a sorból."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "ellenőrizve $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "Sérült: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "Nem kézbesítve: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "Nálad a $1 verzió fut."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "Elérhető a $1 verzió"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "Utolsó mentés $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 ellenőrizve · $2 sérült · $3 hátra"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "aktív $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "Kizárva a '$1' mappaszabály miatt"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "Eltávolítod a MediaScan által készített $1 feliratot, és újra megkeresed vagy elkészíted?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "újra $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "vár: a Plex nem érhető el"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "vár: épp nézik a Jellyfinben"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "vár: a Jellyfin nem érhető el"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "vár: épp nézik az Embyben"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "vár: az Emby nem érhető el"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "CPU-kódolás ki"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "Sérült fájl: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - kikerült a sorból"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "sérült fájl - lásd a fájl részleteit"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "mappaszabály zárja ki"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "Az értesítés nem lett kézbesítve"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "Az adatbázis mentése sikertelen"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "Az épségellenőrzés sikertelen"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " mappaszabály"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "elérhető (nálad fut: "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "Felirat újrakészítése "
   ]
  ]
 }

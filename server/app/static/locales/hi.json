@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Plex डिस्कनेक्ट करें?",
   "Plex disconnected": "Plex डिस्कनेक्ट हुआ",
   "Plex connected": "Plex कनेक्ट हुआ",
+  "Media server": "मीडिया सर्वर",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Plex की तरह ही काम करता है: कोई देख रहा हो तो बदला नहीं जाता, और हर बदलाव के बाद लाइब्रेरी रीफ़्रेश होती है।",
+  "API key (unchanged)": "API कुंजी (अपरिवर्तित)",
+  "Jellyfin API key": "Jellyfin API कुंजी",
+  "Jellyfin connected": "Jellyfin कनेक्ट हुआ",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin या Emby? इन्हें बाद में सेटिंग्स › मीडिया सर्वर में कनेक्ट करें।",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "API कुंजी Jellyfin डैशबोर्ड में उन्नत › API कुंजियाँ के अंतर्गत बनाई जाती है।",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "API कुंजी Emby डैशबोर्ड में उन्नत › API कुंजियाँ के अंतर्गत बनाई जाती है।",
+  "Emby API key": "Emby API कुंजी",
+  "Enter an Emby API key": "Emby API कुंजी डालें",
+  "Emby connected": "Emby कनेक्ट हुआ",
+  "Emby disconnected": "Emby डिस्कनेक्ट हुआ",
+  "Disconnect Emby?": "Emby डिस्कनेक्ट करें?",
+  "waiting for Emby": "Emby की प्रतीक्षा",
+  "Waiting for Emby: someone is watching this film": "Emby की प्रतीक्षा: कोई यह फ़िल्म देख रहा है",
+  "Jellyfin disconnected": "Jellyfin डिस्कनेक्ट हुआ",
+  "Disconnect Jellyfin?": "Jellyfin डिस्कनेक्ट करें?",
+  "Enter a Jellyfin API key": "Jellyfin API कुंजी डालें",
+  "waiting for Jellyfin": "Jellyfin की प्रतीक्षा",
+  "Waiting for Jellyfin: someone is watching this film": "Jellyfin की प्रतीक्षा: कोई यह फ़िल्म देख रहा है",
+  "Invalid address, e.g. http://192.168.1.10:8096": "अमान्य पता, जैसे http://192.168.1.10:8096",
   "Incorrect password": "गलत पासवर्ड",
   "Incorrect code": "गलत कोड",
   "Incorrect code from your authenticator app": "ऑथेंटिकेटर ऐप का कोड गलत है",
@@ -620,7 +641,70 @@
   "Leave": "जाएँ",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "एक तुलना मूल और नए संस्करण से 4 फ़्रेम लेती है (कुल लगभग 1–2 MB)। इसे तब तक बनाया जा सकता है जब तक मूल फ़ाइल क्वारंटीन में है, और यह तब तक रहती है जब तक आप इसे हटा नहीं देते, मूल फ़ाइल हटने के बाद भी।",
   "Retry on CPU": "CPU पर पुनः प्रयास",
-  "Scan": "स्कैन"
+  "Scan": "स्कैन",
+  "excluded": "बाहर रखा गया",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "एक फ़ोल्डर नियम इस फ़ाइल को एन्कोडिंग से बाहर रखता है; उपशीर्षक फिर भी संभाले जाते हैं",
+  "Excluded by rule": "नियम से बाहर रखा गया",
+  "Damaged": "क्षतिग्रस्त",
+  "damaged": "क्षतिग्रस्त",
+  "Integrity": "अखंडता",
+  "OK": "ठीक",
+  "not checked yet": "अभी जाँच नहीं हुई",
+  "Check file": "फ़ाइल जाँचें",
+  "Checking the file, this takes a moment": "फ़ाइल की जाँच हो रही है, इसमें थोड़ा समय लगेगा",
+  "File is fine": "फ़ाइल ठीक है",
+  "What is new": "नया क्या है",
+  "1 file looks damaged and was taken out of the queue.": "1 फ़ाइल क्षतिग्रस्त लगती है और उसे कतार से निकाल दिया गया।",
+  "All workers are outside their active hours.": "सभी वर्कर अपने सक्रिय घंटों से बाहर हैं।",
+  "The workers wait until their PC is no longer in use.": "वर्कर तब तक प्रतीक्षा करते हैं जब तक उनका PC उपयोग में न रहे।",
+  "outside active hours": "सक्रिय घंटों से बाहर",
+  "outside active hours now": "अभी सक्रिय घंटों से बाहर",
+  "waiting: PC in use": "प्रतीक्षा: PC उपयोग में",
+  "Active hours": "सक्रिय घंटे",
+  "Only take new jobs between these times (server time). Leave empty for always.": "नए जॉब केवल इन समयों के बीच लें (सर्वर समय)। हमेशा के लिए खाली छोड़ें।",
+  "Updates": "अपडेट",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "दिन में एक बार GitHub पर जाँच होती है; नया संस्करण आने पर अवलोकन में एक सूचना दिखती है।",
+  "Folder rules": "फ़ोल्डर नियम",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "कुछ फ़ोल्डरों के लिए अलग गुणवत्ता या बिटरेट, या किसी फ़ोल्डर को छोड़ दें। सबसे विशिष्ट फ़ोल्डर लागू होता है; बाकी सब ऊपर की सेटिंग्स उपयोग करता है।",
+  "Add rule": "नियम जोड़ें",
+  "Min. bitrate 1080p": "न्यूनतम बिटरेट 1080p",
+  "Leave alone": "छोड़ दें",
+  "Same as above": "ऊपर जैसा",
+  "Mbps": "Mbps",
+  "Audio tracks": "ऑडियो ट्रैक",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "डिफ़ॉल्ट रूप से हर ऑडियो ट्रैक जैसा है वैसा ही कॉपी होता है। कॉम्पैक्ट लॉसलेस ट्रैक (TrueHD, DTS-HD MA, FLAC, PCM) को EAC3 640 kbps में बदलता है, जो बहुत छोटा है और हर जगह चलता है; लॉसी ट्रैक अछूते रहते हैं।",
+  "Copy 1:1 (default)": "1:1 कॉपी (डिफ़ॉल्ट)",
+  "Compact lossless tracks": "लॉसलेस ट्रैक कॉम्पैक्ट करें",
+  "Keep only these languages": "केवल ये भाषाएँ रखें",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "तीन-अक्षर कोड, अल्पविराम से अलग (eng, dut, ger)। अन्य भाषाओं के ट्रैक नई फ़ाइल में नहीं रखे जाते; बिना भाषा टैग वाले ट्रैक हमेशा रखे जाते हैं। खाली = सब रखें।",
+  "Integrity check": "अखंडता जाँच",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "पृष्ठभूमि में हर फ़ाइल के शुरू, मध्य और अंत के कुछ सेकंड डिकोड करता है (नई पहले)। क्षतिग्रस्त फ़ाइलें कतार से निकाली जाती हैं और लाइब्रेरी में चिह्नित होती हैं।",
+  "Notifications": "सूचनाएँ",
+  "Where to send": "कहाँ भेजें",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Discord या Slack वेबहुक, ?chat_id= वाला Telegram बॉट URL, ntfy टॉपिक, ?token= वाला Gotify URL, या JSON स्वीकार करने वाला कोई भी URL। कई के लिए प्रति पंक्ति एक।",
+  "Detect from the URL": "URL से पहचानें",
+  "JSON webhook": "JSON वेबहुक",
+  "Send test": "टेस्ट भेजें",
+  "Failed jobs, damaged files and other errors from the activity log.": "विफल जॉब, क्षतिग्रस्त फ़ाइलें और गतिविधि लॉग की अन्य त्रुटियाँ।",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "10 मिनट से ज़्यादा ऑफ़लाइन रहने वाला वर्कर, और जब वह वापस आए।",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "जब NAS लगभग भर जाने से एन्कोडिंग रुकती है, और जब वह फिर शुरू होती है।",
+  "Daily report": "दैनिक रिपोर्ट",
+  "What was done in the last 24 hours, what is left and how much space is free.": "पिछले 24 घंटों में क्या हुआ, क्या बचा है और कितनी जगह खाली है।",
+  "Enter a notification URL first": "पहले एक सूचना URL डालें",
+  "Test message sent": "टेस्ट संदेश भेजा गया",
+  "Database backups": "डेटाबेस बैकअप",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "हर रात डेटा फ़ोल्डर (backup/) में डेटाबेस की एक कॉपी; इतनी रखी जाती हैं, 0 = बंद।",
+  "No backup yet.": "अभी कोई बैकअप नहीं।",
+  "copies": "कॉपी",
+  "Download backup": "बैकअप डाउनलोड करें",
+  "(update with docker compose pull && docker compose up -d)": "(docker compose pull && docker compose up -d से अपडेट करें)",
+  "Redo": "फिर से करें",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "यह उपशीर्षक हटाएँ और फिर से खोजें या बनाएँ (गलत टाइमिंग या खराब अनुवाद के लिए)",
+  "Queued with priority": "प्राथमिकता के साथ कतार में",
+  "Library & subtitles": "लाइब्रेरी और उपशीर्षक",
+  "Connections": "कनेक्शन",
+  "Storage": "स्टोरेज",
+  "Account": "खाता"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex ठीक से जवाब नहीं दे रहा: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin कनेक्ट हो गया (संस्करण $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin ठीक से जवाब नहीं दे रहा: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby कनेक्ट हो गया (संस्करण $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby ठीक से जवाब नहीं दे रहा: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "त्रुटि: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "क्वारंटाइन फ़ोल्डर का नाम बदलना विफल (क्या मीडिया शेयर माउंट है?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 उपलब्ध है (आप $2 चला रहे हैं)।"
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 फ़ाइलें क्षतिग्रस्त लगती हैं और उन्हें कतार से निकाल दिया गया।"
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "जाँचा गया $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "क्षतिग्रस्त: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "नहीं पहुँचा: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "आप संस्करण $1 चला रहे हैं।"
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "संस्करण $1 उपलब्ध है"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "अंतिम बैकअप $1।"
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 जाँचे गए · $2 क्षतिग्रस्त · $3 बाकी"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "सक्रिय $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "'$1' के फ़ोल्डर नियम से बाहर रखा गया"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "MediaScan द्वारा बनाया गया $1 उपशीर्षक हटाएँ और फिर से खोजें या बनाएँ?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "फिर से $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "प्रतीक्षा: Plex उपलब्ध नहीं"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "प्रतीक्षा: Jellyfin में देखा जा रहा है"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "प्रतीक्षा: Jellyfin उपलब्ध नहीं"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "प्रतीक्षा: Emby में देखा जा रहा है"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "प्रतीक्षा: Emby उपलब्ध नहीं"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "CPU एन्कोडिंग बंद"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "क्षतिग्रस्त फ़ाइल: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - कतार से निकाली गई"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "क्षतिग्रस्त फ़ाइल - फ़ाइल विवरण देखें"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "फ़ोल्डर नियम से बाहर रखा गया"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "सूचना नहीं पहुँची"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "डेटाबेस बैकअप विफल"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "अखंडता जाँच विफल"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " फ़ोल्डर नियम"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "उपलब्ध है (आप चला रहे हैं "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "उपशीर्षक फिर से बनाएँ "
   ]
  ]
 }

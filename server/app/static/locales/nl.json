@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Plex ontkoppelen?",
   "Plex disconnected": "Plex ontkoppeld",
   "Plex connected": "Plex gekoppeld",
+  "Media server": "Mediaserver",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Werkt hetzelfde als Plex: niet vervangen terwijl iemand kijkt, en de bibliotheek verversen na elke wijziging.",
+  "API key (unchanged)": "API-sleutel (ongewijzigd)",
+  "Jellyfin API key": "Jellyfin API-sleutel",
+  "Jellyfin connected": "Jellyfin gekoppeld",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin of Emby? Koppel die later onder Instellingen › Mediaserver.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "De API-sleutel maak je aan in het Jellyfin-dashboard onder Geavanceerd › API-sleutels.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "De API-sleutel maak je aan in het Emby-dashboard onder Geavanceerd › API-sleutels.",
+  "Emby API key": "Emby API-sleutel",
+  "Enter an Emby API key": "Vul een Emby API-sleutel in",
+  "Emby connected": "Emby gekoppeld",
+  "Emby disconnected": "Emby ontkoppeld",
+  "Disconnect Emby?": "Emby ontkoppelen?",
+  "waiting for Emby": "wacht op Emby",
+  "Waiting for Emby: someone is watching this film": "Wacht op Emby: iemand kijkt deze film",
+  "Jellyfin disconnected": "Jellyfin ontkoppeld",
+  "Disconnect Jellyfin?": "Jellyfin ontkoppelen?",
+  "Enter a Jellyfin API key": "Vul een Jellyfin API-sleutel in",
+  "waiting for Jellyfin": "wacht op Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "Wacht op Jellyfin: iemand kijkt deze film",
+  "Invalid address, e.g. http://192.168.1.10:8096": "Ongeldig adres, bv. http://192.168.1.10:8096",
   "Incorrect password": "Onjuist wachtwoord",
   "Incorrect code": "Onjuiste code",
   "Incorrect code from your authenticator app": "Onjuiste code uit je authenticator-app",
@@ -620,7 +641,70 @@
   "Leave": "Weggaan",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "Een vergelijking neemt 4 frames uit het origineel en de nieuwe versie (in totaal ongeveer 1–2 MB). Je kunt hem maken zolang het origineel nog in quarantaine staat, en hij blijft bewaard tot je hem verwijdert, ook als het origineel al weg is.",
   "Retry on CPU": "Opnieuw op CPU",
-  "Scan": "Scan"
+  "Scan": "Scan",
+  "excluded": "uitgesloten",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "Een mapregel sluit dit bestand uit van encoden; ondertitels worden wel verwerkt",
+  "Excluded by rule": "Uitgesloten door regel",
+  "Damaged": "Beschadigd",
+  "damaged": "beschadigd",
+  "Integrity": "Integriteit",
+  "OK": "OK",
+  "not checked yet": "nog niet gecontroleerd",
+  "Check file": "Bestand controleren",
+  "Checking the file, this takes a moment": "Bestand wordt gecontroleerd, dit duurt even",
+  "File is fine": "Bestand is in orde",
+  "What is new": "Wat is nieuw",
+  "1 file looks damaged and was taken out of the queue.": "1 bestand lijkt beschadigd en is uit de wachtrij gehaald.",
+  "All workers are outside their active hours.": "Alle workers zitten buiten hun actieve uren.",
+  "The workers wait until their PC is no longer in use.": "De workers wachten tot hun PC niet meer in gebruik is.",
+  "outside active hours": "buiten actieve uren",
+  "outside active hours now": "nu buiten actieve uren",
+  "waiting: PC in use": "wacht: PC in gebruik",
+  "Active hours": "Actieve uren",
+  "Only take new jobs between these times (server time). Leave empty for always.": "Alleen tussen deze tijden nieuwe jobs oppakken (servertijd). Leeg laten voor altijd.",
+  "Updates": "Updates",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "Eén keer per dag gecontroleerd op GitHub; het Overzicht toont een melding als er een nieuwere versie is.",
+  "Folder rules": "Mapregels",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "Andere kwaliteit of bitrate voor sommige mappen, of een map met rust laten. De meest specifieke map wint; alles daarbuiten gebruikt de instellingen hierboven.",
+  "Add rule": "Regel toevoegen",
+  "Min. bitrate 1080p": "Min. bitrate 1080p",
+  "Leave alone": "Met rust laten",
+  "Same as above": "Zoals hierboven",
+  "Mbps": "Mbps",
+  "Audio tracks": "Audiosporen",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "Standaard wordt elk audiospoor exact gekopieerd. Compact zet lossless sporen (TrueHD, DTS-HD MA, FLAC, PCM) om naar EAC3 640 kbps, wat veel kleiner is en overal afspeelt; lossy sporen blijven onaangeroerd.",
+  "Copy 1:1 (default)": "1:1 kopiëren (standaard)",
+  "Compact lossless tracks": "Lossless sporen compact maken",
+  "Keep only these languages": "Alleen deze talen behouden",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "Drielettercodes, komma-gescheiden (eng, dut, ger). Sporen in andere talen komen niet in het nieuwe bestand; sporen zonder taallabel blijven altijd behouden. Leeg = alles behouden.",
+  "Integrity check": "Integriteitscontrole",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "Decodeert op de achtergrond een paar seconden aan het begin, in het midden en aan het einde van elk bestand (nieuwste eerst). Beschadigde bestanden worden uit de wachtrij gehaald en gemarkeerd in de Bibliotheek.",
+  "Notifications": "Meldingen",
+  "Where to send": "Waarheen sturen",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Een Discord- of Slack-webhook, een Telegram-bot-URL met ?chat_id=, een ntfy-topic, een Gotify-URL met ?token=, of elke URL die JSON accepteert. Eén per regel voor meerdere.",
+  "Detect from the URL": "Herkennen uit de URL",
+  "JSON webhook": "JSON-webhook",
+  "Send test": "Test versturen",
+  "Failed jobs, damaged files and other errors from the activity log.": "Mislukte jobs, beschadigde bestanden en andere fouten uit het activiteitenlog.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "Een worker die langer dan 10 minuten offline is, en wanneer hij terug is.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "Als encoden pauzeert omdat de NAS bijna vol is, en als het weer hervat.",
+  "Daily report": "Dagelijks rapport",
+  "What was done in the last 24 hours, what is left and how much space is free.": "Wat er de afgelopen 24 uur is gedaan, wat er nog rest en hoeveel ruimte vrij is.",
+  "Enter a notification URL first": "Vul eerst een meldings-URL in",
+  "Test message sent": "Testbericht verstuurd",
+  "Database backups": "Databaseback-ups",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "Elke nacht een kopie van de database in de datamap (backup/); zoveel worden er bewaard, 0 = uit.",
+  "No backup yet.": "Nog geen back-up.",
+  "copies": "kopieën",
+  "Download backup": "Back-up downloaden",
+  "(update with docker compose pull && docker compose up -d)": "(bijwerken met docker compose pull && docker compose up -d)",
+  "Redo": "Opnieuw maken",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "Verwijder deze ondertitel en zoek of maak hem opnieuw (bij een verkeerde timing of een slechte vertaling)",
+  "Queued with priority": "In de wachtrij met voorrang",
+  "Library & subtitles": "Bibliotheek & ondertitels",
+  "Connections": "Koppelingen",
+  "Storage": "Opslag",
+  "Account": "Account"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex reageert niet goed: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin verbonden (versie $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin reageert niet goed: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby verbonden (versie $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby reageert niet goed: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "fout: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "Hernoemen van de quarantainemap mislukt (is de mediashare gekoppeld?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 is beschikbaar (je draait $2)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 bestanden lijken beschadigd en zijn uit de wachtrij gehaald."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "gecontroleerd $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "Beschadigd: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "Niet afgeleverd: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "Je draait versie $1."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "Versie $1 is beschikbaar"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "Laatste back-up $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 gecontroleerd · $2 beschadigd · $3 te gaan"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "actief $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "Uitgesloten door de mapregel voor '$1'"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "De $1-ondertitel die MediaScan maakte verwijderen en opnieuw zoeken of maken?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "opnieuw $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "wacht: Plex niet bereikbaar"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "wacht: wordt nu bekeken in Jellyfin"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "wacht: Jellyfin niet bereikbaar"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "wacht: wordt nu bekeken in Emby"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "wacht: Emby niet bereikbaar"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "CPU-encoden uit"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "Beschadigd bestand: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - uit de wachtrij gehaald"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "beschadigd bestand - zie de bestandsdetails"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "uitgesloten door een mapregel"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "Melding niet afgeleverd"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "Databaseback-up mislukt"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "Integriteitscontrole mislukt"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " mapregel(s)"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "is beschikbaar (je draait "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "Ondertitel opnieuw maken "
   ]
  ]
 }

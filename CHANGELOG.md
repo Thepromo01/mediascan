@@ -1,5 +1,48 @@
 # Changelog
 
+## 1.0.2
+
+**Jellyfin and Emby**
+- Settings › Media server connects Jellyfin and Emby next to Plex (address + API key, or
+  `JELLYFIN_URL` / `JELLYFIN_KEY`, `EMBY_URL` / `EMBY_KEY`). A film is not replaced while someone is
+  watching it on any connected server, and every library refreshes after each change.
+
+**New in Settings**
+- Folder rules (Settings › Quality): another quality level or minimum bitrate for some folders, or
+  leave a folder alone. The most specific folder wins; without rules nothing changes.
+- Audio (off by default): compact lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps
+  and/or keep only the audio languages you choose. The default stays an exact 1:1 copy.
+- Notifications: Discord, Slack, Telegram, ntfy, Gotify or any JSON webhook for errors, workers that
+  go offline, the safety brake and an optional daily report. Send test from Settings.
+- Database backups: a nightly copy in `data/backup/` (keep 7 by default) and a Download backup button.
+- Integrity check (off by default): decodes a few seconds at the start, middle and end of every file in
+  the background; damaged files are taken out of the queue and marked in the Library, and a file can be
+  checked on demand from its details.
+- Update notice: once a day the server looks at the GitHub releases; the Overview and Settings show
+  when a newer version is out (can be switched off).
+
+**Subtitles**
+- The timing check is much stricter. A downloaded subtitle for a different cut of the film (an extra or
+  missing scene, a shorter or longer version, a frame-rate drift) used to pass when most of it lined up;
+  now every stretch of speech has to line up, so such a file is rejected or re-synced instead of saved.
+  An embedded English track that only covers part of the film (forced lines) is no longer used as the
+  timing reference. Every subtitle MediaScan made has a *Redo* button in the file details: it removes
+  the file and searches for or makes it again with priority.
+- Settings are split into tabs (General, Quality, Library & subtitles, Connections, Storage, Account).
+
+**Workers**
+- Active hours per worker (Workers page): new jobs are only handed out inside that window.
+- Windows and macOS workers can wait until nobody uses the PC (keyboard/mouse idle for N minutes):
+  `idle_only` / `idle_min` in worker.ini, or the switch in the MediaScan app's settings.
+
+**Faster dashboard on a NAS**
+- The Overview keeps its library totals, savings and daily history for 30 seconds instead of
+  recounting the whole library on every refresh; three new indexes speed up the job lists.
+- SQLite gets a larger page cache and memory-mapped reads; the database statistics are refreshed at
+  start, the write-ahead log is folded back every 30 minutes and the activity log is capped.
+- Requests slower than 1 s are logged (`slow request: ...`) and every API response carries a
+  `Server-Timing` header, so slowness can be traced from `docker compose logs`.
+
 ## 1.0.1
 
 **Simpler worker setup**

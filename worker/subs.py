@@ -5,7 +5,7 @@ Subtitle pipeline of the MediaScan worker (loaded by worker.py).
 - Fallback: Whisper (English from the audio, or translated from another language) and translation with a local Ollama model
 - Writes <video>.<lang>.srt (UTF-8) next to the video. Never modifies the video itself.
 """
-import os, sys, re, glob, json, time, struct, shutil, subprocess, tempfile, wave, datetime
+import os, sys, re, glob, json, time, struct, shutil, subprocess, tempfile, wave, datetime, math
 import urllib.request, urllib.error, urllib.parse
 
 IS_WIN = os.name == 'nt'
@@ -344,7 +344,9 @@ def _mask(iv, n):
 
 def evaluate(subs, ref):
     """Returns (overlap, global offset, [(local offset, confidence), ...]).
-    Offsets in seconds (+ = subtitle too late). Based on the start/end of sentences."""
+    Offsets in seconds (+ = subtitle too late). Based on the start/end of sentences. Every window with speech in the
+    reference gets an entry: one where the subtitle has (almost) no lines gets confidence 0, so a subtitle for a shorter
+    cut, or with a missing part, shows up as a mismatch instead of being skipped."""
     import numpy as np
     sv = [(s.start.total_seconds(), s.end.total_seconds()) for s in subs]
     end = max([b for _, b in ref] + [b for _, b in sv]) + 130
@@ -364,18 +366,30 @@ def evaluate(subs, ref):
     local = []
     for w0 in range(0, n - win // 2, win):
         hi = min(w0 + win, n)
-        if R[w0:hi].sum() < 20 or S[w0:hi].sum() < 20: continue
+        if R[w0:hi].sum() < 20: continue                    # hardly any speech here (music, credits): nothing to compare
+        if S[w0:hi].sum() < 0.2 * R[w0:hi].sum(): local.append((0.0, 0.0)); continue   # speech, but (almost) no subtitle: a gap or a shorter cut
         o, c = best(w0, hi, int(30 / RES))
         local.append((round(o, 1), round(c, 2)))
     return overlap, round(glob_off, 1), local
 
 
+CONF = 1.35          # a window counts as measured when its best alignment peak is this much above the median
+
+
 def timing_ok(subs, ref):
+    """Does this subtitle fit the speech of this video? (ok, overlap, global offset, local offsets with None for the
+    windows that do not line up). Every window with speech counts: a part that is missing, extra or drifting fails the
+    whole subtitle, however well the rest fits - that is exactly the 'different cut' case that used to slip through."""
     ov, go, loc = evaluate(subs, ref)
-    conf = [o for o, c in loc if c >= 1.35]          # only windows with a clear peak
+    conf = [o for o, c in loc if c >= CONF]
     good = [o for o in conf if abs(o) <= 0.5]
-    ok = ov >= 0.55 and len(conf) >= max(2, int(0.5 * len(loc))) and len(good) >= 0.85 * len(conf)
-    return ok, ov, go, [o for o, _ in loc]
+    n = len(loc)
+    weak_ok = max(1, math.floor(0.15 * n))                     # one unclear window (music, a song) is normal; more is not
+    ok = (ov >= 0.55 and n >= 1 and len(conf) >= max(min(2, n), n - weak_ok)
+          and len(good) >= 0.9 * len(conf) and (max(conf) - min(conf) <= 1.0 if conf else False))   # no drift
+    if ok and ref and subs:                                     # lines long after the last speech: a longer cut
+        if max(s.end.total_seconds() for s in subs) > max(b for _, b in ref) + 180: ok = False
+    return ok, ov, go, [o if c >= CONF else None for o, c in loc]
 
 
 def shift(subs, sec):
@@ -709,7 +723,11 @@ def process(video, cfg, osub, out_dir, want, report, rel=None):
                     if r.returncode == 0:
                         try:
                             subs = load_srt(open(p, encoding='utf-8').read())
-                            if len(subs) >= 50: ref_cache['emb'] = (subs, p)
+                            dur = float((info.get('format') or {}).get('duration') or 0)
+                            span = (subs[-1].end - subs[0].start).total_seconds() if subs else 0
+                            # a forced or partial track (only the foreign lines) would make every real subtitle look wrong
+                            if len(subs) >= 50 and len(subs) >= dur / 60 * 2 and (not dur or span >= 0.6 * dur): ref_cache['emb'] = (subs, p)
+                            elif subs: log(f'  embedded EN subtitle too sparse ({len(subs)} lines, forced or partial?) - using the speech instead')
                         except Exception as e:
                             log(f'  embedded EN unreadable: {e}')
             return ref_cache['emb']
@@ -770,7 +788,8 @@ def process(video, cfg, osub, out_dir, want, report, rel=None):
                     ref = get_ref()
                     how = 'OpenSubtitles' + (' (hash)' if c['attributes'].get('moviehash_match') else '')
                     ok, ov, go, loc = timing_ok(subs, ref)
-                    log(f'  candidate {lang.upper()}: overlap {ov:.2f}, offset {go:+.1f}s, local {loc}')
+                    log(f'  candidate {lang.upper()}: overlap {ov:.2f}, offset {go:+.1f}s, local {loc}'
+                        + ('' if ok else f' -> {sum(o is None for o in loc)} of {len(loc)} windows do not line up'))
                     best = subs
                     if not ok:
                         a = os.path.join(tmp, 'in.srt'); b = os.path.join(tmp, 'out.srt')
@@ -780,8 +799,9 @@ def process(video, cfg, osub, out_dir, want, report, rel=None):
                             ok, ov, go, loc = timing_ok(s2, ref)
                             log(f'    after ffsubsync: overlap {ov:.2f}, offset {go:+.1f}s, local {loc}')
                             if ok: best, how = s2, how + ' + synced'
-                        if not ok and loc and max(loc) - min(loc) <= 0.8 and abs(sorted(loc)[len(loc)//2]) > 0.6:
-                            s3 = shift(subs, sorted(loc)[len(loc)//2])
+                        vals = sorted(o for o in loc if o is not None)
+                        if not ok and len(vals) >= max(2, math.ceil(0.75 * len(loc))) and max(vals) - min(vals) <= 0.8 and abs(vals[len(vals)//2]) > 0.6:
+                            s3 = shift(subs, vals[len(vals)//2])
                             ok, ov, go, loc = timing_ok(s3, ref)
                             log(f'    after shifting: overlap {ov:.2f}, local {loc}')
                             if ok: best, how = s3, how + ' + shifted'

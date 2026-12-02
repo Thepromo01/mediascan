@@ -93,6 +93,8 @@ subs = true                          ; take subtitle jobs
 auto_update = true                   ; update automatically from the dashboard
 cpu_encode = true                    ; offer a CPU (x265) slot next to the GPU one; the dashboard decides per worker
 cpu_threads = 0                      ; threads for x265; 0 = all cores but two (the GPU job keeps those)
+idle_only = false                    ; Windows/macOS: only start new jobs when nobody has used the PC for a while
+idle_min = 10                        ; ... this many minutes without keyboard or mouse
 
 [opensubtitles]                      ; optional, free account at opensubtitles.com
 api_key = …
@@ -110,8 +112,11 @@ ollama_model = gemma4:12b
 The translation section used to be called `[vertaling]`; that name still works, so an existing `worker.ini`
 needs no change.
 
-You can also switch encoding and subtitles per worker, and set its maximum resolution, from the
-dashboard (Workers page). Those switches take effect without a restart.
+You can also switch encoding and subtitles per worker, set its maximum resolution and give it **active hours**
+(for example 23:00 to 07:00, server time: outside that window it takes no new jobs) from the dashboard (Workers page).
+Those switches take effect without a restart. On Windows and macOS a worker can also wait until nobody is using the
+PC (`idle_only` above, or the switch in the MediaScan app's settings): it starts a new job only after `idle_min`
+minutes without keyboard or mouse; a running job is always finished.
 
 ## Updates
 

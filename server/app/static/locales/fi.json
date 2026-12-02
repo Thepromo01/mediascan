@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Katkaistaanko yhteys Plexiin?",
   "Plex disconnected": "Plex-yhteys katkaistu",
   "Plex connected": "Plex yhdistetty",
+  "Media server": "Mediapalvelin",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Toimii samalla tavalla kuin Plex: ei korvausta, kun joku katsoo, ja kirjaston päivitys jokaisen muutoksen jälkeen.",
+  "API key (unchanged)": "API-avain (ennallaan)",
+  "Jellyfin API key": "Jellyfin-API-avain",
+  "Jellyfin connected": "Jellyfin yhdistetty",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin tai Emby? Yhdistä ne myöhemmin kohdassa Asetukset › Mediapalvelin.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "API-avain luodaan Jellyfinin hallintapaneelissa kohdassa Lisäasetukset › API-avaimet.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "API-avain luodaan Embyn hallintapaneelissa kohdassa Lisäasetukset › API-avaimet.",
+  "Emby API key": "Emby-API-avain",
+  "Enter an Emby API key": "Anna Emby-API-avain",
+  "Emby connected": "Emby yhdistetty",
+  "Emby disconnected": "Emby-yhteys katkaistu",
+  "Disconnect Emby?": "Katkaistaanko yhteys Embyyn?",
+  "waiting for Emby": "odottaa Embyä",
+  "Waiting for Emby: someone is watching this film": "Odottaa Embyä: joku katsoo tätä elokuvaa",
+  "Jellyfin disconnected": "Jellyfin-yhteys katkaistu",
+  "Disconnect Jellyfin?": "Katkaistaanko yhteys Jellyfiniin?",
+  "Enter a Jellyfin API key": "Anna Jellyfin-API-avain",
+  "waiting for Jellyfin": "odottaa Jellyfiniä",
+  "Waiting for Jellyfin: someone is watching this film": "Odottaa Jellyfiniä: joku katsoo tätä elokuvaa",
+  "Invalid address, e.g. http://192.168.1.10:8096": "Virheellinen osoite, esim. http://192.168.1.10:8096",
   "Incorrect password": "Väärä salasana",
   "Incorrect code": "Väärä koodi",
   "Incorrect code from your authenticator app": "Väärä koodi todennussovelluksesta",
@@ -620,7 +641,70 @@
   "Leave": "Poistu",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "Vertailu ottaa 4 kuvaa alkuperäisestä ja uudesta versiosta (yhteensä noin 1–2 Mt). Sen voi tehdä niin kauan kuin alkuperäinen on vielä karanteenissa, ja se säilyy kunnes poistat sen, myös alkuperäisen poistuttua.",
   "Retry on CPU": "Yritä uudelleen CPU:lla",
-  "Scan": "Skannaus"
+  "Scan": "Skannaus",
+  "excluded": "ohitettu",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "Kansiosääntö jättää tämän tiedoston koodauksen ulkopuolelle; tekstitykset käsitellään silti",
+  "Excluded by rule": "Säännön ohittama",
+  "Damaged": "Vioittunut",
+  "damaged": "vioittunut",
+  "Integrity": "Eheys",
+  "OK": "OK",
+  "not checked yet": "ei vielä tarkistettu",
+  "Check file": "Tarkista tiedosto",
+  "Checking the file, this takes a moment": "Tiedostoa tarkistetaan, tämä kestää hetken",
+  "File is fine": "Tiedosto on kunnossa",
+  "What is new": "Mitä uutta",
+  "1 file looks damaged and was taken out of the queue.": "1 tiedosto näyttää vioittuneelta ja poistettiin jonosta.",
+  "All workers are outside their active hours.": "Kaikki työkoneet ovat aktiivisten tuntiensa ulkopuolella.",
+  "The workers wait until their PC is no longer in use.": "Työkoneet odottavat, kunnes niiden PC ei ole enää käytössä.",
+  "outside active hours": "aktiivisten tuntien ulkopuolella",
+  "outside active hours now": "nyt aktiivisten tuntien ulkopuolella",
+  "waiting: PC in use": "odottaa: PC käytössä",
+  "Active hours": "Aktiiviset tunnit",
+  "Only take new jobs between these times (server time). Leave empty for always.": "Ota uusia töitä vain näiden aikojen välillä (palvelimen aika). Jätä tyhjäksi, jos aina.",
+  "Updates": "Päivitykset",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "Tarkistetaan kerran päivässä GitHubista; Yleiskatsaus näyttää huomautuksen, kun uudempi versio on julkaistu.",
+  "Folder rules": "Kansiosäännöt",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "Eri laatu tai bittinopeus joillekin kansioille, tai jätä kansio rauhaan. Tarkin kansio voittaa; kaikki muu käyttää yllä olevia asetuksia.",
+  "Add rule": "Lisää sääntö",
+  "Min. bitrate 1080p": "Bittinopeuden minimi 1080p",
+  "Leave alone": "Jätä rauhaan",
+  "Same as above": "Kuten yllä",
+  "Mbps": "Mbps",
+  "Audio tracks": "Ääniraidat",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "Oletuksena jokainen ääniraita kopioidaan täsmälleen sellaisenaan. Tiivis muuntaa häviöttömät raidat (TrueHD, DTS-HD MA, FLAC, PCM) EAC3 640 kbps -muotoon, joka on paljon pienempi ja toistuu kaikkialla; häviölliset raidat jätetään koskematta.",
+  "Copy 1:1 (default)": "Kopioi 1:1 (oletus)",
+  "Compact lossless tracks": "Tiivistä häviöttömät raidat",
+  "Keep only these languages": "Säilytä vain nämä kielet",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "Kolmikirjaimiset koodit pilkuilla erotettuina (eng, dut, ger). Muunkieliset raidat jätetään pois uudesta tiedostosta; raidat ilman kielimerkintää säilytetään aina. Tyhjä = säilytä kaikki.",
+  "Integrity check": "Eheystarkistus",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "Dekoodaa taustalla muutaman sekunnin jokaisen tiedoston alusta, keskeltä ja lopusta (uusimmat ensin). Vioittuneet tiedostot poistetaan jonosta ja merkitään Kirjastoon.",
+  "Notifications": "Ilmoitukset",
+  "Where to send": "Minne lähetetään",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Discord- tai Slack-webhook, Telegram-botin URL ja ?chat_id=, ntfy-aihe, Gotify-URL ja ?token=, tai mikä tahansa JSONia vastaanottava URL. Useita: yksi per rivi.",
+  "Detect from the URL": "Tunnista URL:sta",
+  "JSON webhook": "JSON-webhook",
+  "Send test": "Lähetä testi",
+  "Failed jobs, damaged files and other errors from the activity log.": "Epäonnistuneet työt, vioittuneet tiedostot ja muut virheet toimintalokista.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "Työkone, joka on poissa yhteydestä yli 10 minuuttia, ja kun se palaa.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "Kun koodaus keskeytyy, koska NAS on lähes täynnä, ja kun se jatkuu.",
+  "Daily report": "Päiväraportti",
+  "What was done in the last 24 hours, what is left and how much space is free.": "Mitä tehtiin viimeisten 24 tunnin aikana, mitä on jäljellä ja paljonko tilaa on vapaana.",
+  "Enter a notification URL first": "Anna ensin ilmoitus-URL",
+  "Test message sent": "Testiviesti lähetetty",
+  "Database backups": "Tietokannan varmuuskopiot",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "Kopio tietokannasta joka yö datakansioon (backup/); näin monta säilytetään, 0 = pois.",
+  "No backup yet.": "Ei vielä varmuuskopiota.",
+  "copies": "kopiota",
+  "Download backup": "Lataa varmuuskopio",
+  "(update with docker compose pull && docker compose up -d)": "(päivitä komennolla docker compose pull && docker compose up -d)",
+  "Redo": "Tee uudelleen",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "Poista tämä tekstitys ja hae tai luo se uudelleen (väärä ajoitus tai huono käännös)",
+  "Queued with priority": "Jonossa etusijalla",
+  "Library & subtitles": "Kirjasto ja tekstitykset",
+  "Connections": "Yhteydet",
+  "Storage": "Tallennus",
+  "Account": "Tili"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex ei vastaa oikein: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin yhdistetty (versio $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin ei vastaa oikein: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby yhdistetty (versio $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby ei vastaa oikein: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "virhe: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "Karanteenikansion uudelleennimeäminen epäonnistui (onko mediajako liitetty?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 on saatavilla (käytössä $2)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 tiedostoa näyttää vioittuneelta ja poistettiin jonosta."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "tarkistettu $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "Vioittunut: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "Ei toimitettu: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "Käytössä on versio $1."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "Versio $1 on saatavilla"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "Viimeisin varmuuskopio $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 tarkistettu · $2 vioittunut · $3 jäljellä"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "aktiivinen $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "Kansion '$1' sääntö ohittaa tämän"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "Poistetaanko MediaScanin luoma $1-tekstitys ja haetaan tai luodaan se uudelleen?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "uudelleen $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "odottaa: Plex ei tavoitettavissa"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "odottaa: katsotaan parhaillaan Jellyfinissä"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "odottaa: Jellyfin ei tavoitettavissa"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "odottaa: katsotaan parhaillaan Embyssä"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "odottaa: Emby ei tavoitettavissa"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "CPU-koodaus pois"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "Vioittunut tiedosto: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - poistettu jonosta"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "vioittunut tiedosto - katso tiedoston tiedot"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "kansiosäännön ohittama"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "Ilmoitusta ei toimitettu"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "Tietokannan varmuuskopiointi epäonnistui"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "Eheystarkistus epäonnistui"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " kansiosääntö(ä)"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "on saatavilla (käytössä "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "Tee tekstitys uudelleen "
   ]
  ]
 }

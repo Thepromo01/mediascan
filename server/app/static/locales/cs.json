@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Odpojit Plex?",
   "Plex disconnected": "Plex odpojen",
   "Plex connected": "Plex připojen",
+  "Media server": "Mediální server",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Funguje stejně jako Plex: žádné nahrazování, když někdo sleduje, a obnovení knihovny po každé změně.",
+  "API key (unchanged)": "API klíč (beze změny)",
+  "Jellyfin API key": "Jellyfin API klíč",
+  "Jellyfin connected": "Jellyfin připojen",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin nebo Emby? Připojte je později v Nastavení › Mediální server.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "API klíč se vytváří v nástěnce Jellyfin v části Pokročilé › API klíče.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "API klíč se vytváří v nástěnce Emby v části Pokročilé › API klíče.",
+  "Emby API key": "Emby API klíč",
+  "Enter an Emby API key": "Zadejte Emby API klíč",
+  "Emby connected": "Emby připojen",
+  "Emby disconnected": "Emby odpojen",
+  "Disconnect Emby?": "Odpojit Emby?",
+  "waiting for Emby": "čeká na Emby",
+  "Waiting for Emby: someone is watching this film": "Čeká na Emby: někdo tento film sleduje",
+  "Jellyfin disconnected": "Jellyfin odpojen",
+  "Disconnect Jellyfin?": "Odpojit Jellyfin?",
+  "Enter a Jellyfin API key": "Zadejte Jellyfin API klíč",
+  "waiting for Jellyfin": "čeká na Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "Čeká na Jellyfin: někdo tento film sleduje",
+  "Invalid address, e.g. http://192.168.1.10:8096": "Neplatná adresa, např. http://192.168.1.10:8096",
   "Incorrect password": "Nesprávné heslo",
   "Incorrect code": "Nesprávný kód",
   "Incorrect code from your authenticator app": "Nesprávný kód z ověřovací aplikace",
@@ -620,7 +641,70 @@
   "Leave": "Odejít",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "Porovnání vezme 4 snímky z originálu a nové verze (celkem asi 1–2 MB). Lze ho vytvořit, dokud je originál ještě v karanténě, a zůstane, dokud ho nesmažeš – i poté, co originál zmizí.",
   "Retry on CPU": "Zkusit znovu na CPU",
-  "Scan": "Skenování"
+  "Scan": "Skenování",
+  "excluded": "vyloučeno",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "Pravidlo složky vylučuje tento soubor z kódování; titulky se přesto zpracují",
+  "Excluded by rule": "Vyloučeno pravidlem",
+  "Damaged": "Poškozeno",
+  "damaged": "poškozeno",
+  "Integrity": "Integrita",
+  "OK": "OK",
+  "not checked yet": "zatím nezkontrolováno",
+  "Check file": "Zkontrolovat soubor",
+  "Checking the file, this takes a moment": "Soubor se kontroluje, chvíli to potrvá",
+  "File is fine": "Soubor je v pořádku",
+  "What is new": "Co je nového",
+  "1 file looks damaged and was taken out of the queue.": "1 soubor vypadá poškozený a byl vyřazen z fronty.",
+  "All workers are outside their active hours.": "Všechny workery jsou mimo své aktivní hodiny.",
+  "The workers wait until their PC is no longer in use.": "Workery čekají, dokud se jejich PC přestane používat.",
+  "outside active hours": "mimo aktivní hodiny",
+  "outside active hours now": "teď mimo aktivní hodiny",
+  "waiting: PC in use": "čeká: PC se používá",
+  "Active hours": "Aktivní hodiny",
+  "Only take new jobs between these times (server time). Leave empty for always.": "Brát nové úlohy jen mezi těmito časy (čas serveru). Prázdné = vždy.",
+  "Updates": "Aktualizace",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "Kontroluje se jednou denně na GitHubu; Přehled zobrazí poznámku, když vyjde novější verze.",
+  "Folder rules": "Pravidla složek",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "Jiná kvalita nebo datový tok pro některé složky, nebo nechat složku na pokoji. Vyhrává nejkonkrétnější složka; vše ostatní používá nastavení výše.",
+  "Add rule": "Přidat pravidlo",
+  "Min. bitrate 1080p": "Min. datový tok 1080p",
+  "Leave alone": "Nechat na pokoji",
+  "Same as above": "Jako výše",
+  "Mbps": "Mbps",
+  "Audio tracks": "Zvukové stopy",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "Ve výchozím stavu se každá zvuková stopa kopíruje přesně tak, jak je. Kompaktní převede bezeztrátové stopy (TrueHD, DTS-HD MA, FLAC, PCM) na EAC3 640 kbps, který je mnohem menší a přehraje se všude; ztrátové stopy zůstanou nedotčené.",
+  "Copy 1:1 (default)": "Kopírovat 1:1 (výchozí)",
+  "Compact lossless tracks": "Zkompaktnit bezeztrátové stopy",
+  "Keep only these languages": "Ponechat jen tyto jazyky",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "Třípísmenné kódy oddělené čárkou (eng, dut, ger). Stopy v jiných jazycích se do nového souboru nedostanou; stopy bez jazykového štítku se vždy ponechají. Prázdné = ponechat vše.",
+  "Integrity check": "Kontrola integrity",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "Na pozadí dekóduje několik sekund na začátku, uprostřed a na konci každého souboru (nejnovější první). Poškozené soubory se vyřadí z fronty a označí v Knihovně.",
+  "Notifications": "Oznámení",
+  "Where to send": "Kam posílat",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Webhook Discordu nebo Slacku, URL Telegram bota s ?chat_id=, téma ntfy, URL Gotify s ?token= nebo jakákoli URL přijímající JSON. Více: jedna na řádek.",
+  "Detect from the URL": "Rozpoznat z URL",
+  "JSON webhook": "JSON webhook",
+  "Send test": "Odeslat test",
+  "Failed jobs, damaged files and other errors from the activity log.": "Selhané úlohy, poškozené soubory a další chyby z protokolu aktivit.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "Worker, který je offline déle než 10 minut, a když je zase zpět.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "Když se kódování pozastaví, protože je NAS skoro plný, a když se obnoví.",
+  "Daily report": "Denní přehled",
+  "What was done in the last 24 hours, what is left and how much space is free.": "Co se udělalo za posledních 24 hodin, co zbývá a kolik místa je volné.",
+  "Enter a notification URL first": "Nejdřív zadejte URL pro oznámení",
+  "Test message sent": "Testovací zpráva odeslána",
+  "Database backups": "Zálohy databáze",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "Kopie databáze každou noc ve složce dat (backup/); tolik se jich uchová, 0 = vypnuto.",
+  "No backup yet.": "Zatím žádná záloha.",
+  "copies": "kopií",
+  "Download backup": "Stáhnout zálohu",
+  "(update with docker compose pull && docker compose up -d)": "(aktualizujte pomocí docker compose pull && docker compose up -d)",
+  "Redo": "Znovu",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "Odebrat tyto titulky a znovu je vyhledat nebo vytvořit (při špatném načasování nebo slabém překladu)",
+  "Queued with priority": "Ve frontě s prioritou",
+  "Library & subtitles": "Knihovna a titulky",
+  "Connections": "Připojení",
+  "Storage": "Úložiště",
+  "Account": "Účet"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex neodpovídá správně: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin připojen (verze $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin neodpovídá správně: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby připojen (verze $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby neodpovídá správně: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "chyba: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "Přejmenování složky karantény selhalo (je sdílení médií připojeno?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 je k dispozici (používáte $2)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 souborů vypadá poškozeně a byly vyřazeny z fronty."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "zkontrolováno $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "Poškozeno: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "Nedoručeno: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "Používáte verzi $1."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "Verze $1 je k dispozici"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "Poslední záloha $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 zkontrolováno · $2 poškozeno · $3 zbývá"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "aktivní $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "Vyloučeno pravidlem složky pro '$1'"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "Odebrat titulky $1, které MediaScan vytvořil, a znovu je vyhledat nebo vytvořit?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "znovu $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "čeká: Plex nedostupný"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "čeká: přehrává se v Jellyfinu"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "čeká: Jellyfin nedostupný"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "čeká: přehrává se v Emby"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "čeká: Emby nedostupný"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "Kódování na CPU vyp."
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "Poškozený soubor: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - vyřazen z fronty"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "poškozený soubor - viz podrobnosti souboru"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "vyloučeno pravidlem složky"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "Oznámení nedoručeno"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "Záloha databáze selhala"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "Kontrola integrity selhala"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " pravidel(la) složek"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "je k dispozici (používáte "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "Titulky znovu "
   ]
  ]
 }

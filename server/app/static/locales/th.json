@@ -78,6 +78,27 @@
   "Disconnect Plex?": "ยกเลิกการเชื่อมต่อ Plex?",
   "Plex disconnected": "ยกเลิกการเชื่อมต่อ Plex แล้ว",
   "Plex connected": "เชื่อมต่อ Plex แล้ว",
+  "Media server": "เซิร์ฟเวอร์สื่อ",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "ทำงานเหมือนกับ Plex: ไม่แทนที่ขณะที่มีคนกำลังดู และรีเฟรชคลังหลังทุกการเปลี่ยนแปลง",
+  "API key (unchanged)": "คีย์ API (ไม่เปลี่ยน)",
+  "Jellyfin API key": "คีย์ API ของ Jellyfin",
+  "Jellyfin connected": "เชื่อมต่อ Jellyfin แล้ว",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "ใช้ Jellyfin หรือ Emby? เชื่อมต่อภายหลังได้ที่ การตั้งค่า › เซิร์ฟเวอร์สื่อ",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "สร้างคีย์ API ได้ในแดชบอร์ดของ Jellyfin ที่ ขั้นสูง › คีย์ API",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "สร้างคีย์ API ได้ในแดชบอร์ดของ Emby ที่ ขั้นสูง › คีย์ API",
+  "Emby API key": "คีย์ API ของ Emby",
+  "Enter an Emby API key": "ป้อนคีย์ API ของ Emby",
+  "Emby connected": "เชื่อมต่อ Emby แล้ว",
+  "Emby disconnected": "ยกเลิกการเชื่อมต่อ Emby แล้ว",
+  "Disconnect Emby?": "ยกเลิกการเชื่อมต่อ Emby?",
+  "waiting for Emby": "รอ Emby",
+  "Waiting for Emby: someone is watching this film": "รอ Emby: มีคนกำลังดูภาพยนตร์นี้",
+  "Jellyfin disconnected": "ยกเลิกการเชื่อมต่อ Jellyfin แล้ว",
+  "Disconnect Jellyfin?": "ยกเลิกการเชื่อมต่อ Jellyfin?",
+  "Enter a Jellyfin API key": "ป้อนคีย์ API ของ Jellyfin",
+  "waiting for Jellyfin": "รอ Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "รอ Jellyfin: มีคนกำลังดูภาพยนตร์นี้",
+  "Invalid address, e.g. http://192.168.1.10:8096": "ที่อยู่ไม่ถูกต้อง เช่น http://192.168.1.10:8096",
   "Incorrect password": "รหัสผ่านไม่ถูกต้อง",
   "Incorrect code": "รหัสไม่ถูกต้อง",
   "Incorrect code from your authenticator app": "รหัสจากแอปยืนยันตัวตนไม่ถูกต้อง",
@@ -620,7 +641,70 @@
   "Leave": "ออก",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "การเปรียบเทียบจะดึง 4 เฟรมจากไฟล์ต้นฉบับและเวอร์ชันใหม่ (รวมประมาณ 1–2 MB) สร้างได้ตราบใดที่ต้นฉบับยังอยู่ในกักกัน และจะคงอยู่จนกว่าคุณจะลบ แม้ต้นฉบับจะหายไปแล้วก็ตาม",
   "Retry on CPU": "ลองใหม่บน CPU",
-  "Scan": "การสแกน"
+  "Scan": "การสแกน",
+  "excluded": "ถูกยกเว้น",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "กฎโฟลเดอร์ยกเว้นไฟล์นี้จากการเข้ารหัส แต่คำบรรยายยังถูกจัดการ",
+  "Excluded by rule": "ยกเว้นตามกฎ",
+  "Damaged": "เสียหาย",
+  "damaged": "เสียหาย",
+  "Integrity": "ความสมบูรณ์",
+  "OK": "ตกลง",
+  "not checked yet": "ยังไม่ได้ตรวจสอบ",
+  "Check file": "ตรวจสอบไฟล์",
+  "Checking the file, this takes a moment": "กำลังตรวจสอบไฟล์ ใช้เวลาสักครู่",
+  "File is fine": "ไฟล์ปกติดี",
+  "What is new": "มีอะไรใหม่",
+  "1 file looks damaged and was taken out of the queue.": "1 ไฟล์ดูเหมือนเสียหายและถูกนำออกจากคิว",
+  "All workers are outside their active hours.": "worker ทั้งหมดอยู่นอกช่วงเวลาทำงาน",
+  "The workers wait until their PC is no longer in use.": "worker จะรอจนกว่า PC ของมันจะไม่ถูกใช้งาน",
+  "outside active hours": "นอกช่วงเวลาทำงาน",
+  "outside active hours now": "ตอนนี้อยู่นอกช่วงเวลาทำงาน",
+  "waiting: PC in use": "กำลังรอ: PC ถูกใช้งาน",
+  "Active hours": "ช่วงเวลาทำงาน",
+  "Only take new jobs between these times (server time). Leave empty for always.": "รับงานใหม่เฉพาะในช่วงเวลานี้ (เวลาเซิร์ฟเวอร์) เว้นว่างไว้เพื่อทำงานตลอดเวลา",
+  "Updates": "อัปเดต",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "ตรวจสอบบน GitHub วันละครั้ง ภาพรวมจะแสดงข้อความเมื่อมีเวอร์ชันใหม่",
+  "Folder rules": "กฎโฟลเดอร์",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "คุณภาพหรือบิตเรตที่ต่างกันสำหรับบางโฟลเดอร์ หรือไม่แตะต้องโฟลเดอร์ โฟลเดอร์ที่เฉพาะเจาะจงที่สุดจะมีผล ส่วนที่เหลือใช้การตั้งค่าด้านบน",
+  "Add rule": "เพิ่มกฎ",
+  "Min. bitrate 1080p": "บิตเรตขั้นต่ำ 1080p",
+  "Leave alone": "ไม่แตะต้อง",
+  "Same as above": "เหมือนด้านบน",
+  "Mbps": "Mbps",
+  "Audio tracks": "แทร็กเสียง",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "โดยค่าเริ่มต้น แทร็กเสียงทุกแทร็กจะถูกคัดลอกตามเดิม แบบกระทัดรัดจะแปลงแทร็กแบบไม่สูญเสีย (TrueHD, DTS-HD MA, FLAC, PCM) เป็น EAC3 640 kbps ซึ่งเล็กกว่ามากและเล่นได้ทุกที่ ส่วนแทร็กแบบสูญเสียจะไม่ถูกแตะต้อง",
+  "Copy 1:1 (default)": "คัดลอก 1:1 (ค่าเริ่มต้น)",
+  "Compact lossless tracks": "ย่อแทร็กแบบไม่สูญเสีย",
+  "Keep only these languages": "เก็บเฉพาะภาษาเหล่านี้",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "รหัสสามตัวอักษร คั่นด้วยจุลภาค (eng, dut, ger) แทร็กภาษาอื่นจะไม่อยู่ในไฟล์ใหม่ แทร็กที่ไม่มีแท็กภาษาจะถูกเก็บไว้เสมอ ว่าง = เก็บทั้งหมด",
+  "Integrity check": "การตรวจสอบความสมบูรณ์",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "ถอดรหัสไม่กี่วินาทีที่ต้น กลาง และท้ายของทุกไฟล์ในพื้นหลัง (ไฟล์ใหม่ก่อน) ไฟล์ที่เสียหายจะถูกนำออกจากคิวและทำเครื่องหมายในคลัง",
+  "Notifications": "การแจ้งเตือน",
+  "Where to send": "ส่งไปที่",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "webhook ของ Discord หรือ Slack, URL บอต Telegram พร้อม ?chat_id=, หัวข้อ ntfy, URL Gotify พร้อม ?token= หรือ URL ใดก็ได้ที่รับ JSON หลายรายการให้ใส่บรรทัดละหนึ่ง",
+  "Detect from the URL": "ตรวจจับจาก URL",
+  "JSON webhook": "webhook JSON",
+  "Send test": "ส่งทดสอบ",
+  "Failed jobs, damaged files and other errors from the activity log.": "งานที่ล้มเหลว ไฟล์ที่เสียหาย และข้อผิดพลาดอื่นจากบันทึกกิจกรรม",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "worker ที่ออฟไลน์เกิน 10 นาที และเมื่อกลับมา",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "เมื่อการเข้ารหัสหยุดชั่วคราวเพราะ NAS ใกล้เต็ม และเมื่อกลับมาทำงานต่อ",
+  "Daily report": "รายงานประจำวัน",
+  "What was done in the last 24 hours, what is left and how much space is free.": "สิ่งที่ทำใน 24 ชั่วโมงที่ผ่านมา สิ่งที่เหลือ และพื้นที่ว่างเท่าใด",
+  "Enter a notification URL first": "กรุณาป้อน URL การแจ้งเตือนก่อน",
+  "Test message sent": "ส่งข้อความทดสอบแล้ว",
+  "Database backups": "สำรองฐานข้อมูล",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "สำเนาฐานข้อมูลทุกคืนในโฟลเดอร์ข้อมูล (backup/) เก็บไว้จำนวนนี้ 0 = ปิด",
+  "No backup yet.": "ยังไม่มีการสำรองข้อมูล",
+  "copies": "ชุด",
+  "Download backup": "ดาวน์โหลดข้อมูลสำรอง",
+  "(update with docker compose pull && docker compose up -d)": "(อัปเดตด้วย docker compose pull && docker compose up -d)",
+  "Redo": "ทำใหม่",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "ลบคำบรรยายนี้แล้วค้นหาหรือสร้างใหม่ (สำหรับเวลาที่ไม่ตรงหรือการแปลที่ไม่ดี)",
+  "Queued with priority": "อยู่ในคิวแบบมีลำดับความสำคัญ",
+  "Library & subtitles": "คลังและคำบรรยาย",
+  "Connections": "การเชื่อมต่อ",
+  "Storage": "พื้นที่จัดเก็บ",
+  "Account": "บัญชี"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex ตอบสนองไม่ถูกต้อง: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "เชื่อมต่อ Jellyfin แล้ว (เวอร์ชัน $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin ตอบสนองไม่ถูกต้อง: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "เชื่อมต่อ Emby แล้ว (เวอร์ชัน $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby ตอบสนองไม่ถูกต้อง: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "ข้อผิดพลาด: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "เปลี่ยนชื่อโฟลเดอร์กักกันไม่สำเร็จ (เมานต์แชร์สื่อแล้วหรือยัง?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 พร้อมใช้งาน (คุณใช้ $2)"
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 ไฟล์ดูเหมือนเสียหายและถูกนำออกจากคิว"
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "ตรวจสอบ $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "เสียหาย: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "ส่งไม่สำเร็จ: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "คุณใช้เวอร์ชัน $1"
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "เวอร์ชัน $1 พร้อมใช้งาน"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "สำรองล่าสุด $1"
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "ตรวจสอบแล้ว $1 · เสียหาย $2 · เหลือ $3"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "ทำงาน $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "ยกเว้นตามกฎโฟลเดอร์สำหรับ '$1'"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "ลบคำบรรยาย $1 ที่ MediaScan สร้างแล้วค้นหาหรือสร้างใหม่หรือไม่?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "ทำใหม่ $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "กำลังรอ: เชื่อมต่อ Plex ไม่ได้"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "กำลังรอ: มีคนกำลังดูใน Jellyfin"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "กำลังรอ: เชื่อมต่อ Jellyfin ไม่ได้"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "กำลังรอ: มีคนกำลังดูใน Emby"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "กำลังรอ: เชื่อมต่อ Emby ไม่ได้"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "การเข้ารหัสด้วย CPU ปิด"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "ไฟล์เสียหาย: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - นำออกจากคิวแล้ว"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "ไฟล์เสียหาย - ดูรายละเอียดไฟล์"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "ยกเว้นตามกฎโฟลเดอร์"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "การแจ้งเตือนส่งไม่สำเร็จ"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "สำรองฐานข้อมูลล้มเหลว"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "การตรวจสอบความสมบูรณ์ล้มเหลว"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " กฎโฟลเดอร์"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "พร้อมใช้งาน (คุณใช้ "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "ทำคำบรรยายใหม่ "
   ]
  ]
 }

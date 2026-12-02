@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Ngắt kết nối Plex?",
   "Plex disconnected": "Đã ngắt kết nối Plex",
   "Plex connected": "Đã kết nối Plex",
+  "Media server": "Máy chủ phương tiện",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Hoạt động giống Plex: không thay thế khi có người đang xem, và làm mới thư viện sau mỗi thay đổi.",
+  "API key (unchanged)": "khóa API (không đổi)",
+  "Jellyfin API key": "Khóa API Jellyfin",
+  "Jellyfin connected": "Đã kết nối Jellyfin",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Dùng Jellyfin hoặc Emby? Kết nối sau trong Cài đặt › Máy chủ phương tiện.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "Khóa API được tạo trong bảng điều khiển Jellyfin, mục Nâng cao › Khóa API.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "Khóa API được tạo trong bảng điều khiển Emby, mục Nâng cao › Khóa API.",
+  "Emby API key": "Khóa API Emby",
+  "Enter an Emby API key": "Nhập khóa API Emby",
+  "Emby connected": "Đã kết nối Emby",
+  "Emby disconnected": "Đã ngắt kết nối Emby",
+  "Disconnect Emby?": "Ngắt kết nối Emby?",
+  "waiting for Emby": "đang chờ Emby",
+  "Waiting for Emby: someone is watching this film": "Đang chờ Emby: có người đang xem phim này",
+  "Jellyfin disconnected": "Đã ngắt kết nối Jellyfin",
+  "Disconnect Jellyfin?": "Ngắt kết nối Jellyfin?",
+  "Enter a Jellyfin API key": "Nhập khóa API Jellyfin",
+  "waiting for Jellyfin": "đang chờ Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "Đang chờ Jellyfin: có người đang xem phim này",
+  "Invalid address, e.g. http://192.168.1.10:8096": "Địa chỉ không hợp lệ, ví dụ http://192.168.1.10:8096",
   "Incorrect password": "Mật khẩu không đúng",
   "Incorrect code": "Mã không đúng",
   "Incorrect code from your authenticator app": "Mã từ ứng dụng xác thực không đúng",
@@ -620,7 +641,70 @@
   "Leave": "Rời đi",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "Một so sánh lấy 4 khung hình từ bản gốc và bản mới (tổng cộng khoảng 1–2 MB). Có thể tạo khi bản gốc vẫn còn trong khu cách ly, và được giữ lại cho đến khi bạn xóa, kể cả khi bản gốc đã không còn.",
   "Retry on CPU": "Thử lại trên CPU",
-  "Scan": "Quét"
+  "Scan": "Quét",
+  "excluded": "bị loại trừ",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "Một quy tắc thư mục loại tệp này khỏi mã hóa; phụ đề vẫn được xử lý",
+  "Excluded by rule": "Bị loại trừ theo quy tắc",
+  "Damaged": "Hỏng",
+  "damaged": "hỏng",
+  "Integrity": "Toàn vẹn",
+  "OK": "OK",
+  "not checked yet": "chưa kiểm tra",
+  "Check file": "Kiểm tra tệp",
+  "Checking the file, this takes a moment": "Đang kiểm tra tệp, việc này mất một lát",
+  "File is fine": "Tệp bình thường",
+  "What is new": "Có gì mới",
+  "1 file looks damaged and was taken out of the queue.": "1 tệp có vẻ bị hỏng và đã được đưa ra khỏi hàng đợi.",
+  "All workers are outside their active hours.": "Tất cả worker đang ngoài giờ hoạt động.",
+  "The workers wait until their PC is no longer in use.": "Các worker chờ đến khi PC của chúng không còn được sử dụng.",
+  "outside active hours": "ngoài giờ hoạt động",
+  "outside active hours now": "hiện đang ngoài giờ hoạt động",
+  "waiting: PC in use": "đang chờ: PC đang được sử dụng",
+  "Active hours": "Giờ hoạt động",
+  "Only take new jobs between these times (server time). Leave empty for always.": "Chỉ nhận tác vụ mới trong khoảng thời gian này (giờ máy chủ). Để trống nếu luôn luôn.",
+  "Updates": "Cập nhật",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "Kiểm tra trên GitHub mỗi ngày một lần; Tổng quan sẽ hiện thông báo khi có phiên bản mới hơn.",
+  "Folder rules": "Quy tắc thư mục",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "Chất lượng hoặc bitrate khác cho một số thư mục, hoặc để yên một thư mục. Thư mục cụ thể nhất được ưu tiên; phần còn lại dùng các cài đặt ở trên.",
+  "Add rule": "Thêm quy tắc",
+  "Min. bitrate 1080p": "Bitrate tối thiểu 1080p",
+  "Leave alone": "Để yên",
+  "Same as above": "Như trên",
+  "Mbps": "Mbps",
+  "Audio tracks": "Track âm thanh",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "Theo mặc định, mọi track âm thanh được sao chép nguyên trạng. Gọn chuyển các track không mất dữ liệu (TrueHD, DTS-HD MA, FLAC, PCM) sang EAC3 640 kbps, nhỏ hơn nhiều và phát được ở mọi nơi; các track có mất dữ liệu được giữ nguyên.",
+  "Copy 1:1 (default)": "Sao chép 1:1 (mặc định)",
+  "Compact lossless tracks": "Làm gọn track không mất dữ liệu",
+  "Keep only these languages": "Chỉ giữ các ngôn ngữ này",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "Mã ba chữ cái, phân tách bằng dấu phẩy (eng, dut, ger). Track ở ngôn ngữ khác sẽ không có trong tệp mới; track không có nhãn ngôn ngữ luôn được giữ. Trống = giữ tất cả.",
+  "Integrity check": "Kiểm tra toàn vẹn",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "Giải mã vài giây ở đầu, giữa và cuối mỗi tệp trong nền (mới nhất trước). Tệp hỏng được đưa ra khỏi hàng đợi và đánh dấu trong Thư viện.",
+  "Notifications": "Thông báo",
+  "Where to send": "Gửi đến đâu",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Webhook Discord hoặc Slack, URL bot Telegram có ?chat_id=, chủ đề ntfy, URL Gotify có ?token=, hoặc bất kỳ URL nào nhận JSON. Nhiều địa chỉ thì mỗi dòng một.",
+  "Detect from the URL": "Nhận diện từ URL",
+  "JSON webhook": "Webhook JSON",
+  "Send test": "Gửi thử",
+  "Failed jobs, damaged files and other errors from the activity log.": "Tác vụ thất bại, tệp hỏng và các lỗi khác từ nhật ký hoạt động.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "Worker ngoại tuyến hơn 10 phút, và khi nó trở lại.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "Khi mã hóa tạm dừng vì NAS gần đầy, và khi tiếp tục.",
+  "Daily report": "Báo cáo hằng ngày",
+  "What was done in the last 24 hours, what is left and how much space is free.": "Đã làm gì trong 24 giờ qua, còn lại gì và còn trống bao nhiêu dung lượng.",
+  "Enter a notification URL first": "Hãy nhập URL thông báo trước",
+  "Test message sent": "Đã gửi tin nhắn thử",
+  "Database backups": "Sao lưu cơ sở dữ liệu",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "Một bản sao cơ sở dữ liệu mỗi đêm trong thư mục dữ liệu (backup/); giữ lại số lượng này, 0 = tắt.",
+  "No backup yet.": "Chưa có bản sao lưu.",
+  "copies": "bản",
+  "Download backup": "Tải bản sao lưu",
+  "(update with docker compose pull && docker compose up -d)": "(cập nhật bằng docker compose pull && docker compose up -d)",
+  "Redo": "Làm lại",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "Xóa phụ đề này và tìm hoặc tạo lại (khi lệch thời gian hoặc dịch kém)",
+  "Queued with priority": "Trong hàng đợi với ưu tiên",
+  "Library & subtitles": "Thư viện & phụ đề",
+  "Connections": "Kết nối",
+  "Storage": "Lưu trữ",
+  "Account": "Tài khoản"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex phản hồi không đúng: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Đã kết nối Jellyfin (phiên bản $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin phản hồi không đúng: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Đã kết nối Emby (phiên bản $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby phản hồi không đúng: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "lỗi: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "Đổi tên thư mục cách ly thất bại (thư mục chia sẻ media đã được gắn chưa?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "Đã có MediaScan $1 (bạn đang dùng $2)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 tệp có vẻ bị hỏng và đã được đưa ra khỏi hàng đợi."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "đã kiểm tra $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "Hỏng: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "Không gửi được: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "Bạn đang dùng phiên bản $1."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "Đã có phiên bản $1"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "Sao lưu gần nhất $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 đã kiểm tra · $2 hỏng · $3 còn lại"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "hoạt động $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "Bị loại trừ theo quy tắc thư mục cho '$1'"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "Xóa phụ đề $1 do MediaScan tạo và tìm hoặc tạo lại?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "làm lại $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "đang chờ: không kết nối được Plex"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "đang chờ: đang được xem trên Jellyfin"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "đang chờ: không kết nối được Jellyfin"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "đang chờ: đang được xem trên Emby"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "đang chờ: không kết nối được Emby"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "Mã hóa bằng CPU tắt"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "Tệp hỏng: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - đã đưa ra khỏi hàng đợi"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "tệp hỏng - xem chi tiết tệp"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "bị loại trừ theo quy tắc thư mục"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "Thông báo không gửi được"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "Sao lưu cơ sở dữ liệu thất bại"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "Kiểm tra toàn vẹn thất bại"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " quy tắc thư mục"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "đã có (bạn đang dùng "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "Làm lại phụ đề "
   ]
  ]
 }

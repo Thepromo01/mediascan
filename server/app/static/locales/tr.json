@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Plex bağlantısı kesilsin mi?",
   "Plex disconnected": "Plex bağlantısı kesildi",
   "Plex connected": "Plex bağlandı",
+  "Media server": "Medya sunucusu",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Plex ile aynı şekilde çalışır: biri izlerken değiştirme yapılmaz ve her değişiklikten sonra kitaplık yenilenir.",
+  "API key (unchanged)": "API anahtarı (değişmedi)",
+  "Jellyfin API key": "Jellyfin API anahtarı",
+  "Jellyfin connected": "Jellyfin bağlandı",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin veya Emby mi? Daha sonra Ayarlar › Medya sunucusu altından bağlayın.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "API anahtarı Jellyfin panosunda Gelişmiş › API Anahtarları altında oluşturulur.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "API anahtarı Emby panosunda Gelişmiş › API Anahtarları altında oluşturulur.",
+  "Emby API key": "Emby API anahtarı",
+  "Enter an Emby API key": "Bir Emby API anahtarı girin",
+  "Emby connected": "Emby bağlandı",
+  "Emby disconnected": "Emby bağlantısı kesildi",
+  "Disconnect Emby?": "Emby bağlantısı kesilsin mi?",
+  "waiting for Emby": "Emby bekleniyor",
+  "Waiting for Emby: someone is watching this film": "Emby bekleniyor: biri bu filmi izliyor",
+  "Jellyfin disconnected": "Jellyfin bağlantısı kesildi",
+  "Disconnect Jellyfin?": "Jellyfin bağlantısı kesilsin mi?",
+  "Enter a Jellyfin API key": "Bir Jellyfin API anahtarı girin",
+  "waiting for Jellyfin": "Jellyfin bekleniyor",
+  "Waiting for Jellyfin: someone is watching this film": "Jellyfin bekleniyor: biri bu filmi izliyor",
+  "Invalid address, e.g. http://192.168.1.10:8096": "Geçersiz adres, örn. http://192.168.1.10:8096",
   "Incorrect password": "Yanlış parola",
   "Incorrect code": "Yanlış kod",
   "Incorrect code from your authenticator app": "Doğrulayıcı uygulamasından gelen kod yanlış",
@@ -620,7 +641,70 @@
   "Leave": "Çık",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "Bir karşılaştırma, orijinal ve yeni sürümden 4 kare alır (toplam yaklaşık 1–2 MB). Orijinal hâlâ karantinadayken oluşturulabilir ve siz silene kadar kalır; orijinal kaldırılmış olsa bile.",
   "Retry on CPU": "CPU'da yeniden dene",
-  "Scan": "Tarama"
+  "Scan": "Tarama",
+  "excluded": "hariç tutuldu",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "Bir klasör kuralı bu dosyayı kodlamanın dışında tutuyor; altyazılar yine de işlenir",
+  "Excluded by rule": "Kuralla hariç tutuldu",
+  "Damaged": "Hasarlı",
+  "damaged": "hasarlı",
+  "Integrity": "Bütünlük",
+  "OK": "Tamam",
+  "not checked yet": "henüz kontrol edilmedi",
+  "Check file": "Dosyayı kontrol et",
+  "Checking the file, this takes a moment": "Dosya kontrol ediliyor, bu biraz sürer",
+  "File is fine": "Dosya sağlam",
+  "What is new": "Yenilikler",
+  "1 file looks damaged and was taken out of the queue.": "1 dosya hasarlı görünüyor ve kuyruktan çıkarıldı.",
+  "All workers are outside their active hours.": "Tüm worker'lar aktif saatlerinin dışında.",
+  "The workers wait until their PC is no longer in use.": "Worker'lar PC'leri artık kullanılmayana kadar bekler.",
+  "outside active hours": "aktif saatler dışında",
+  "outside active hours now": "şu an aktif saatler dışında",
+  "waiting: PC in use": "bekliyor: PC kullanımda",
+  "Active hours": "Aktif saatler",
+  "Only take new jobs between these times (server time). Leave empty for always.": "Yeni işleri yalnızca bu saatler arasında al (sunucu saati). Her zaman için boş bırakın.",
+  "Updates": "Güncellemeler",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "Günde bir kez GitHub'da kontrol edilir; daha yeni bir sürüm çıktığında Genel bakış bir not gösterir.",
+  "Folder rules": "Klasör kuralları",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "Bazı klasörler için farklı kalite veya bit hızı, ya da bir klasöre dokunmama. En özel klasör kazanır; geri kalan her şey yukarıdaki ayarları kullanır.",
+  "Add rule": "Kural ekle",
+  "Min. bitrate 1080p": "Min. bit hızı 1080p",
+  "Leave alone": "Dokunma",
+  "Same as above": "Yukarıdaki gibi",
+  "Mbps": "Mbps",
+  "Audio tracks": "Ses parçaları",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "Varsayılan olarak her ses parçası olduğu gibi kopyalanır. Kompakt, kayıpsız parçaları (TrueHD, DTS-HD MA, FLAC, PCM) çok daha küçük olan ve her yerde oynatılan EAC3 640 kbps'ye dönüştürür; kayıplı parçalara dokunulmaz.",
+  "Copy 1:1 (default)": "1:1 kopyala (varsayılan)",
+  "Compact lossless tracks": "Kayıpsız parçaları kompaktlaştır",
+  "Keep only these languages": "Yalnızca bu dilleri tut",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "Virgülle ayrılmış üç harfli kodlar (eng, dut, ger). Diğer dillerdeki parçalar yeni dosyaya alınmaz; dil etiketi olmayan parçalar her zaman tutulur. Boş = hepsini tut.",
+  "Integrity check": "Bütünlük kontrolü",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "Arka planda her dosyanın başından, ortasından ve sonundan birkaç saniye kodunu çözer (en yeniler önce). Hasarlı dosyalar kuyruktan çıkarılır ve Kitaplık'ta işaretlenir.",
+  "Notifications": "Bildirimler",
+  "Where to send": "Nereye gönderilecek",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Bir Discord veya Slack webhook'u, ?chat_id= içeren bir Telegram bot URL'si, bir ntfy konusu, ?token= içeren bir Gotify URL'si veya JSON kabul eden herhangi bir URL. Birden fazlası için satır başına bir tane.",
+  "Detect from the URL": "URL'den algıla",
+  "JSON webhook": "JSON webhook",
+  "Send test": "Test gönder",
+  "Failed jobs, damaged files and other errors from the activity log.": "Başarısız işler, hasarlı dosyalar ve etkinlik günlüğündeki diğer hatalar.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "10 dakikadan uzun süre çevrimdışı kalan bir worker ve geri geldiği an.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "NAS neredeyse dolu olduğu için kodlama duraklatıldığında ve yeniden sürdüğünde.",
+  "Daily report": "Günlük rapor",
+  "What was done in the last 24 hours, what is left and how much space is free.": "Son 24 saatte ne yapıldı, ne kaldı ve ne kadar alan boş.",
+  "Enter a notification URL first": "Önce bir bildirim URL'si girin",
+  "Test message sent": "Test mesajı gönderildi",
+  "Database backups": "Veritabanı yedekleri",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "Her gece veri klasörüne (backup/) bir veritabanı kopyası; bu kadarı saklanır, 0 = kapalı.",
+  "No backup yet.": "Henüz yedek yok.",
+  "copies": "kopya",
+  "Download backup": "Yedeği indir",
+  "(update with docker compose pull && docker compose up -d)": "(docker compose pull && docker compose up -d ile güncelleyin)",
+  "Redo": "Yeniden yap",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "Bu altyazıyı kaldır ve yeniden ara ya da oluştur (yanlış zamanlama veya kötü çeviri için)",
+  "Queued with priority": "Öncelikli olarak kuyrukta",
+  "Library & subtitles": "Kitaplık ve altyazılar",
+  "Connections": "Bağlantılar",
+  "Storage": "Depolama",
+  "Account": "Hesap"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex düzgün yanıt vermiyor: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin bağlandı (sürüm $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin düzgün yanıt vermiyor: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby bağlandı (sürüm $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby düzgün yanıt vermiyor: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "hata: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "Karantina klasörü yeniden adlandırılamadı (medya paylaşımı bağlı mı?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 mevcut (sizde $2 var)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 dosya hasarlı görünüyor ve kuyruktan çıkarıldı."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "kontrol edildi $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "Hasarlı: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "Teslim edilmedi: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "Sizde $1 sürümü var."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "Sürüm $1 mevcut"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "Son yedek $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 kontrol edildi · $2 hasarlı · $3 kaldı"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "aktif $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "'$1' klasör kuralıyla hariç tutuldu"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "MediaScan'in oluşturduğu $1 altyazısı kaldırılıp yeniden aransın ya da oluşturulsun mu?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "yeniden $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "bekliyor: Plex'e ulaşılamıyor"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "bekliyor: Jellyfin'de izleniyor"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "bekliyor: Jellyfin'e ulaşılamıyor"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "bekliyor: Emby'de izleniyor"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "bekliyor: Emby'ye ulaşılamıyor"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "CPU kodlama kapalı"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "Hasarlı dosya: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - kuyruktan çıkarıldı"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "hasarlı dosya - dosya ayrıntılarına bakın"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "bir klasör kuralıyla hariç tutuldu"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "Bildirim teslim edilmedi"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "Veritabanı yedeği başarısız"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "Bütünlük kontrolü başarısız"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " klasör kuralı"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "mevcut (sizde "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "Altyazıyı yeniden yap "
   ]
  ]
 }

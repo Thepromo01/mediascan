@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Plex を切断しますか？",
   "Plex disconnected": "Plex を切断しました",
   "Plex connected": "Plex に接続しました",
+  "Media server": "メディアサーバー",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Plex と同じように動作します：誰かが視聴中は置き換えを行わず、変更のたびにライブラリを更新します。",
+  "API key (unchanged)": "API キー（変更なし）",
+  "Jellyfin API key": "Jellyfin API キー",
+  "Jellyfin connected": "Jellyfin に接続しました",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin または Emby をお使いですか？後で「設定 › メディアサーバー」から接続できます。",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "API キーは Jellyfin のダッシュボードの「詳細 › API キー」で作成します。",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "API キーは Emby のダッシュボードの「詳細 › API キー」で作成します。",
+  "Emby API key": "Emby API キー",
+  "Enter an Emby API key": "Emby API キーを入力してください",
+  "Emby connected": "Emby に接続しました",
+  "Emby disconnected": "Emby を切断しました",
+  "Disconnect Emby?": "Emby を切断しますか？",
+  "waiting for Emby": "Emby を待機中",
+  "Waiting for Emby: someone is watching this film": "Emby を待機中: 誰かがこの映画を視聴しています",
+  "Jellyfin disconnected": "Jellyfin を切断しました",
+  "Disconnect Jellyfin?": "Jellyfin を切断しますか？",
+  "Enter a Jellyfin API key": "Jellyfin API キーを入力してください",
+  "waiting for Jellyfin": "Jellyfin を待機中",
+  "Waiting for Jellyfin: someone is watching this film": "Jellyfin を待機中: 誰かがこの映画を視聴しています",
+  "Invalid address, e.g. http://192.168.1.10:8096": "無効なアドレスです。例：http://192.168.1.10:8096",
   "Incorrect password": "パスワードが違います",
   "Incorrect code": "コードが違います",
   "Incorrect code from your authenticator app": "認証アプリのコードが違います",
@@ -620,7 +641,70 @@
   "Leave": "移動する",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "比較では元のファイルと新しいバージョンから4フレームを取り出します（合計約1〜2 MB）。元のファイルがまだ隔離フォルダーにある間に作成でき、元のファイルがなくなった後も削除するまで残ります。",
   "Retry on CPU": "CPU で再試行",
-  "Scan": "スキャン"
+  "Scan": "スキャン",
+  "excluded": "除外",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "フォルダールールによりこのファイルはエンコードから除外されています。字幕は引き続き処理されます",
+  "Excluded by rule": "ルールにより除外",
+  "Damaged": "破損",
+  "damaged": "破損",
+  "Integrity": "整合性",
+  "OK": "OK",
+  "not checked yet": "まだ未確認",
+  "Check file": "ファイルを確認",
+  "Checking the file, this takes a moment": "ファイルを確認しています。少しお待ちください",
+  "File is fine": "ファイルは正常です",
+  "What is new": "新機能",
+  "1 file looks damaged and was taken out of the queue.": "1 件のファイルが破損しているようで、キューから除外されました。",
+  "All workers are outside their active hours.": "すべての Worker が稼働時間外です。",
+  "The workers wait until their PC is no longer in use.": "Worker は PC が使用されなくなるまで待機します。",
+  "outside active hours": "稼働時間外",
+  "outside active hours now": "現在は稼働時間外",
+  "waiting: PC in use": "待機：PC 使用中",
+  "Active hours": "稼働時間",
+  "Only take new jobs between these times (server time). Leave empty for always.": "この時間帯だけ新しいジョブを受け付けます（サーバー時刻）。常時の場合は空のままにします。",
+  "Updates": "更新",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "1 日 1 回 GitHub で確認します。新しいバージョンが出ると概要にお知らせが表示されます。",
+  "Folder rules": "フォルダールール",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "一部のフォルダーに別の品質やビットレートを設定したり、フォルダーをそのままにしたりできます。最も具体的なフォルダーが優先され、それ以外は上の設定を使います。",
+  "Add rule": "ルールを追加",
+  "Min. bitrate 1080p": "最低ビットレート 1080p",
+  "Leave alone": "そのままにする",
+  "Same as above": "上と同じ",
+  "Mbps": "Mbps",
+  "Audio tracks": "音声トラック",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "既定ではすべての音声トラックをそのままコピーします。コンパクトはロスレストラック（TrueHD、DTS-HD MA、FLAC、PCM）を EAC3 640 kbps に変換します。はるかに小さく、どこでも再生できます。ロッシートラックはそのままです。",
+  "Copy 1:1 (default)": "1:1 コピー（既定）",
+  "Compact lossless tracks": "ロスレストラックをコンパクトに",
+  "Keep only these languages": "これらの言語のみ残す",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "3 文字コードをカンマ区切りで（eng, dut, ger）。他の言語のトラックは新しいファイルに含めません。言語タグのないトラックは常に残します。空 = すべて残す。",
+  "Integrity check": "整合性チェック",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "バックグラウンドで各ファイルの先頭・中間・末尾を数秒ずつデコードします（新しいものから）。破損ファイルはキューから除外され、ライブラリに印が付きます。",
+  "Notifications": "通知",
+  "Where to send": "送信先",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Discord または Slack の webhook、?chat_id= 付きの Telegram ボット URL、ntfy トピック、?token= 付きの Gotify URL、または JSON を受け付ける任意の URL。複数ある場合は 1 行に 1 つ。",
+  "Detect from the URL": "URL から検出",
+  "JSON webhook": "JSON webhook",
+  "Send test": "テスト送信",
+  "Failed jobs, damaged files and other errors from the activity log.": "失敗したジョブ、破損ファイル、アクティビティログのその他のエラー。",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "10 分以上オフラインになった Worker と、その復帰。",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "NAS がほぼ満杯でエンコードが一時停止したとき、および再開したとき。",
+  "Daily report": "日次レポート",
+  "What was done in the last 24 hours, what is left and how much space is free.": "過去 24 時間に行われたこと、残っているもの、空き容量。",
+  "Enter a notification URL first": "まず通知 URL を入力してください",
+  "Test message sent": "テストメッセージを送信しました",
+  "Database backups": "データベースのバックアップ",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "毎晩データフォルダー（backup/）にデータベースのコピーを保存します。この数だけ保持、0 = オフ。",
+  "No backup yet.": "バックアップはまだありません。",
+  "copies": "件",
+  "Download backup": "バックアップをダウンロード",
+  "(update with docker compose pull && docker compose up -d)": "（docker compose pull && docker compose up -d で更新）",
+  "Redo": "やり直す",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "この字幕を削除して、再度検索または作成します（タイミングのずれや翻訳の質が悪い場合）",
+  "Queued with priority": "優先でキュー内",
+  "Library & subtitles": "ライブラリと字幕",
+  "Connections": "接続",
+  "Storage": "ストレージ",
+  "Account": "アカウント"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex の応答が不正です：$1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin に接続しました（バージョン $1）"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin の応答が不正です：$1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby に接続しました（バージョン $1）"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby の応答が不正です：$1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "エラー：$1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "隔離フォルダの名前変更に失敗（メディア共有はマウントされていますか？）：$1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 が利用可能です（現在は $2）。"
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 件のファイルが破損しているようで、キューから除外されました。"
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "確認 $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "破損：$1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "未配信：$1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "現在のバージョンは $1 です。"
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "バージョン $1 が利用可能"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "最終バックアップ $1。"
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 件確認 · $2 件破損 · 残り $3 件"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "稼働 $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "'$1' のフォルダールールにより除外"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "MediaScan が作成した $1 字幕を削除して、再度検索または作成しますか？"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "やり直し $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "待機：Plex に接続できません"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "待機：Jellyfin で視聴中"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "待機：Jellyfin に接続できません"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "待機：Emby で視聴中"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "待機：Emby に接続できません"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "CPU エンコード オフ"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "破損ファイル："
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - キューから除外"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "破損ファイル - ファイルの詳細を参照"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "フォルダールールにより除外"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "通知が配信されませんでした"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "データベースのバックアップに失敗"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "整合性チェックに失敗"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " 件のフォルダールール"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "が利用可能です（現在は "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "字幕をやり直す "
   ]
  ]
 }

@@ -78,6 +78,27 @@
   "Disconnect Plex?": "قطع الاتصال بـ Plex؟",
   "Plex disconnected": "تم قطع الاتصال بـ Plex",
   "Plex connected": "تم الاتصال بـ Plex",
+  "Media server": "خادم الوسائط",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "يعمل بنفس طريقة Plex: لا استبدال أثناء مشاهدة شخص ما، وتحديث للمكتبة بعد كل تغيير.",
+  "API key (unchanged)": "مفتاح API (بدون تغيير)",
+  "Jellyfin API key": "مفتاح API الخاص بـ Jellyfin",
+  "Jellyfin connected": "تم الاتصال بـ Jellyfin",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin أو Emby؟ اربطهما لاحقًا من الإعدادات › خادم الوسائط.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "يتم إنشاء مفتاح API في لوحة تحكم Jellyfin ضمن متقدم › مفاتيح API.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "يتم إنشاء مفتاح API في لوحة تحكم Emby ضمن متقدم › مفاتيح API.",
+  "Emby API key": "مفتاح API الخاص بـ Emby",
+  "Enter an Emby API key": "أدخل مفتاح API الخاص بـ Emby",
+  "Emby connected": "تم الاتصال بـ Emby",
+  "Emby disconnected": "تم قطع الاتصال بـ Emby",
+  "Disconnect Emby?": "قطع الاتصال بـ Emby؟",
+  "waiting for Emby": "في انتظار Emby",
+  "Waiting for Emby: someone is watching this film": "في انتظار Emby: شخص ما يشاهد هذا الفيلم",
+  "Jellyfin disconnected": "تم قطع الاتصال بـ Jellyfin",
+  "Disconnect Jellyfin?": "قطع الاتصال بـ Jellyfin؟",
+  "Enter a Jellyfin API key": "أدخل مفتاح API الخاص بـ Jellyfin",
+  "waiting for Jellyfin": "في انتظار Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "في انتظار Jellyfin: شخص ما يشاهد هذا الفيلم",
+  "Invalid address, e.g. http://192.168.1.10:8096": "عنوان غير صالح، مثل http://192.168.1.10:8096",
   "Incorrect password": "كلمة مرور غير صحيحة",
   "Incorrect code": "رمز غير صحيح",
   "Incorrect code from your authenticator app": "رمز غير صحيح من تطبيق المصادقة",
@@ -620,7 +641,70 @@
   "Leave": "مغادرة",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "تأخذ المقارنة 4 إطارات من الأصل ومن النسخة الجديدة (نحو 1–2 ميغابايت إجمالاً). يمكن إنشاؤها ما دام الأصل في الحجر، وتبقى حتى تحذفها، حتى بعد زوال الأصل.",
   "Retry on CPU": "إعادة المحاولة على المعالج",
-  "Scan": "الفحص"
+  "Scan": "الفحص",
+  "excluded": "مستثنى",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "قاعدة مجلد تستثني هذا الملف من الترميز؛ تُعالَج الترجمات رغم ذلك",
+  "Excluded by rule": "مستثنى بقاعدة",
+  "Damaged": "متضرر",
+  "damaged": "متضرر",
+  "Integrity": "السلامة",
+  "OK": "موافق",
+  "not checked yet": "لم يُفحص بعد",
+  "Check file": "فحص الملف",
+  "Checking the file, this takes a moment": "يتم فحص الملف، يستغرق هذا لحظة",
+  "File is fine": "الملف سليم",
+  "What is new": "ما الجديد",
+  "1 file looks damaged and was taken out of the queue.": "ملف واحد يبدو متضررًا وأُخرج من قائمة الانتظار.",
+  "All workers are outside their active hours.": "جميع أجهزة Worker خارج ساعات نشاطها.",
+  "The workers wait until their PC is no longer in use.": "تنتظر أجهزة Worker حتى يتوقف استخدام الـ PC الخاص بها.",
+  "outside active hours": "خارج ساعات النشاط",
+  "outside active hours now": "خارج ساعات النشاط الآن",
+  "waiting: PC in use": "انتظار: PC قيد الاستخدام",
+  "Active hours": "ساعات النشاط",
+  "Only take new jobs between these times (server time). Leave empty for always.": "استلام مهام جديدة بين هذين الوقتين فقط (وقت الخادم). اتركه فارغًا للعمل دائمًا.",
+  "Updates": "التحديثات",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "يُفحص مرة يوميًا على GitHub؛ تعرض نظرة عامة ملاحظة عند صدور إصدار أحدث.",
+  "Folder rules": "قواعد المجلدات",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "جودة أو معدل بت مختلف لبعض المجلدات، أو ترك مجلد دون مساس. المجلد الأكثر تحديدًا يفوز؛ وكل ما عداه يستخدم الإعدادات أعلاه.",
+  "Add rule": "إضافة قاعدة",
+  "Min. bitrate 1080p": "الحد الأدنى لمعدل البت 1080p",
+  "Leave alone": "عدم المساس",
+  "Same as above": "كما هو أعلاه",
+  "Mbps": "Mbps",
+  "Audio tracks": "مسارات الصوت",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "افتراضيًا يُنسخ كل مسار صوتي كما هو تمامًا. يحوّل الوضع المدمج المسارات غير المفقودة (TrueHD، DTS-HD MA، FLAC، PCM) إلى EAC3 640 kbps، وهو أصغر بكثير ويعمل في كل مكان؛ تبقى المسارات المفقودة كما هي.",
+  "Copy 1:1 (default)": "نسخ 1:1 (الافتراضي)",
+  "Compact lossless tracks": "دمج المسارات غير المفقودة",
+  "Keep only these languages": "الاحتفاظ بهذه اللغات فقط",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "رموز من ثلاثة أحرف مفصولة بفواصل (eng, dut, ger). تُستبعد المسارات بلغات أخرى من الملف الجديد؛ ويُحتفظ دائمًا بالمسارات بدون وسم لغة. فارغ = الاحتفاظ بالكل.",
+  "Integrity check": "فحص السلامة",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "يفكّ ترميز بضع ثوانٍ من بداية ووسط ونهاية كل ملف في الخلفية (الأحدث أولًا). تُخرج الملفات المتضررة من قائمة الانتظار وتُعلَّم في المكتبة.",
+  "Notifications": "الإشعارات",
+  "Where to send": "وجهة الإرسال",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Webhook من Discord أو Slack، أو عنوان URL لبوت Telegram مع ?chat_id=، أو موضوع ntfy، أو عنوان Gotify مع ?token=، أو أي URL يقبل JSON. واحد في كل سطر للعدة.",
+  "Detect from the URL": "التعرف من عنوان URL",
+  "JSON webhook": "Webhook JSON",
+  "Send test": "إرسال اختبار",
+  "Failed jobs, damaged files and other errors from the activity log.": "المهام الفاشلة والملفات المتضررة والأخطاء الأخرى من سجل النشاط.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "Worker يبقى غير متصل أكثر من 10 دقائق، وعند عودته.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "عند توقف الترميز مؤقتًا لأن NAS شبه ممتلئ، وعند استئنافه.",
+  "Daily report": "التقرير اليومي",
+  "What was done in the last 24 hours, what is left and how much space is free.": "ما أُنجز في آخر 24 ساعة، وما تبقى، وكم المساحة الحرة.",
+  "Enter a notification URL first": "أدخل عنوان URL للإشعارات أولًا",
+  "Test message sent": "تم إرسال رسالة الاختبار",
+  "Database backups": "النسخ الاحتياطية لقاعدة البيانات",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "نسخة من قاعدة البيانات كل ليلة في مجلد البيانات (backup/)؛ يُحتفظ بهذا العدد، 0 = إيقاف.",
+  "No backup yet.": "لا نسخة احتياطية بعد.",
+  "copies": "نسخ",
+  "Download backup": "تنزيل النسخة الاحتياطية",
+  "(update with docker compose pull && docker compose up -d)": "(حدّث باستخدام docker compose pull && docker compose up -d)",
+  "Redo": "إعادة الإنشاء",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "أزل هذه الترجمة وابحث عنها أو أنشئها مجددًا (عند خطأ في التوقيت أو ترجمة سيئة)",
+  "Queued with priority": "في الانتظار مع أولوية",
+  "Library & subtitles": "المكتبة والترجمات",
+  "Connections": "الاتصالات",
+  "Storage": "التخزين",
+  "Account": "الحساب"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex لا يستجيب بشكل صحيح: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "تم الاتصال بـ Jellyfin (الإصدار $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin لا يستجيب بشكل صحيح: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "تم الاتصال بـ Emby (الإصدار $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby لا يستجيب بشكل صحيح: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "خطأ: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "فشلت إعادة تسمية مجلد الحجر (هل مشاركة الوسائط مُركَّبة؟): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 متاح (أنت تستخدم $2)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 ملفات تبدو متضررة وأُخرجت من قائمة الانتظار."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "فُحص $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "متضرر: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "لم يُسلَّم: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "أنت تستخدم الإصدار $1."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "الإصدار $1 متاح"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "آخر نسخة احتياطية $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 مفحوصة · $2 متضررة · $3 متبقية"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "نشط $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "مستثنى بقاعدة المجلد '$1'"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "إزالة الترجمة $1 التي أنشأها MediaScan والبحث عنها أو إنشاؤها مجددًا؟"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "إعادة $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "انتظار: Plex غير متاح"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "انتظار: تتم المشاهدة الآن في Jellyfin"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "انتظار: Jellyfin غير متاح"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "انتظار: تتم المشاهدة الآن في Emby"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "انتظار: Emby غير متاح"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "الترميز بالمعالج إيقاف"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "ملف متضرر: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - أُخرج من قائمة الانتظار"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "ملف متضرر - راجع تفاصيل الملف"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "مستثنى بقاعدة مجلد"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "لم يُسلَّم الإشعار"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "فشل النسخ الاحتياطي لقاعدة البيانات"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "فشل فحص السلامة"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " قاعدة/قواعد مجلدات"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "متاح (أنت تستخدم "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "إعادة إنشاء الترجمة "
   ]
  ]
 }

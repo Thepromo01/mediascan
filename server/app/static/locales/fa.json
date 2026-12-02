@@ -78,6 +78,27 @@
   "Disconnect Plex?": "اتصال Plex قطع شود؟",
   "Plex disconnected": "اتصال Plex قطع شد",
   "Plex connected": "Plex متصل شد",
+  "Media server": "سرور رسانه",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "مانند Plex کار می‌کند: تا وقتی کسی تماشا می‌کند جایگزینی انجام نمی‌شود و کتابخانه پس از هر تغییر تازه‌سازی می‌شود.",
+  "API key (unchanged)": "کلید API (بدون تغییر)",
+  "Jellyfin API key": "کلید API Jellyfin",
+  "Jellyfin connected": "Jellyfin متصل شد",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin یا Emby؟ بعداً آن‌ها را در تنظیمات › سرور رسانه متصل کنید.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "کلید API در داشبورد Jellyfin در بخش پیشرفته › کلیدهای API ساخته می‌شود.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "کلید API در داشبورد Emby در بخش پیشرفته › کلیدهای API ساخته می‌شود.",
+  "Emby API key": "کلید API Emby",
+  "Enter an Emby API key": "یک کلید API Emby وارد کنید",
+  "Emby connected": "Emby متصل شد",
+  "Emby disconnected": "اتصال Emby قطع شد",
+  "Disconnect Emby?": "اتصال Emby قطع شود؟",
+  "waiting for Emby": "در انتظار Emby",
+  "Waiting for Emby: someone is watching this film": "در انتظار Emby: کسی این فیلم را تماشا می‌کند",
+  "Jellyfin disconnected": "اتصال Jellyfin قطع شد",
+  "Disconnect Jellyfin?": "اتصال Jellyfin قطع شود؟",
+  "Enter a Jellyfin API key": "یک کلید API Jellyfin وارد کنید",
+  "waiting for Jellyfin": "در انتظار Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "در انتظار Jellyfin: کسی این فیلم را تماشا می‌کند",
+  "Invalid address, e.g. http://192.168.1.10:8096": "نشانی نامعتبر، مثلاً http://192.168.1.10:8096",
   "Incorrect password": "رمز عبور نادرست",
   "Incorrect code": "کد نادرست",
   "Incorrect code from your authenticator app": "کد نادرست از برنامه احراز هویت",
@@ -620,7 +641,70 @@
   "Leave": "خروج",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "یک مقایسه ۴ فریم از نسخهٔ اصلی و نسخهٔ جدید می‌گیرد (در مجموع حدود ۱–۲ مگابایت). تا زمانی که نسخهٔ اصلی هنوز در قرنطینه است می‌توان آن را ساخت و تا وقتی حذفش نکنید باقی می‌ماند، حتی پس از حذف نسخهٔ اصلی.",
   "Retry on CPU": "تلاش دوباره روی CPU",
-  "Scan": "اسکن"
+  "Scan": "اسکن",
+  "excluded": "مستثنا",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "یک قانون پوشه این فایل را از کدگذاری مستثنا می‌کند؛ زیرنویس‌ها همچنان پردازش می‌شوند",
+  "Excluded by rule": "مستثنا با قانون",
+  "Damaged": "خراب",
+  "damaged": "خراب",
+  "Integrity": "سلامت",
+  "OK": "تأیید",
+  "not checked yet": "هنوز بررسی نشده",
+  "Check file": "بررسی فایل",
+  "Checking the file, this takes a moment": "فایل بررسی می‌شود، کمی طول می‌کشد",
+  "File is fine": "فایل سالم است",
+  "What is new": "تازه‌ها",
+  "1 file looks damaged and was taken out of the queue.": "۱ فایل خراب به نظر می‌رسد و از صف خارج شد.",
+  "All workers are outside their active hours.": "همه ورکرها خارج از ساعات فعال خود هستند.",
+  "The workers wait until their PC is no longer in use.": "ورکرها منتظر می‌مانند تا رایانه‌شان دیگر در حال استفاده نباشد.",
+  "outside active hours": "خارج از ساعات فعال",
+  "outside active hours now": "اکنون خارج از ساعات فعال",
+  "waiting: PC in use": "در انتظار: رایانه در حال استفاده",
+  "Active hours": "ساعات فعال",
+  "Only take new jobs between these times (server time). Leave empty for always.": "کارهای جدید را فقط بین این ساعات بگیر (زمان سرور). برای همیشه خالی بگذارید.",
+  "Updates": "به‌روزرسانی‌ها",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "یک بار در روز در GitHub بررسی می‌شود؛ وقتی نسخه جدیدتری منتشر شود، نمای کلی یادداشتی نشان می‌دهد.",
+  "Folder rules": "قوانین پوشه",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "کیفیت یا بیت‌ریت دیگر برای برخی پوشه‌ها، یا دست نزدن به یک پوشه. دقیق‌ترین پوشه برنده است؛ بقیه از تنظیمات بالا استفاده می‌کنند.",
+  "Add rule": "افزودن قانون",
+  "Min. bitrate 1080p": "حداقل بیت‌ریت 1080p",
+  "Leave alone": "دست نزدن",
+  "Same as above": "مانند بالا",
+  "Mbps": "Mbps",
+  "Audio tracks": "ترک‌های صدا",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "به طور پیش‌فرض هر ترک صدا دقیقاً همان‌طور که هست کپی می‌شود. فشرده، ترک‌های بی‌افت (TrueHD، DTS-HD MA، FLAC، PCM) را به EAC3 640 kbps تبدیل می‌کند که بسیار کوچک‌تر است و همه‌جا پخش می‌شود؛ ترک‌های با افت دست‌نخورده می‌مانند.",
+  "Copy 1:1 (default)": "کپی ۱:۱ (پیش‌فرض)",
+  "Compact lossless tracks": "فشرده‌سازی ترک‌های بی‌افت",
+  "Keep only these languages": "فقط این زبان‌ها را نگه دار",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "کدهای سه‌حرفی، جداشده با کاما (eng, dut, ger). ترک‌های زبان‌های دیگر در فایل جدید نمی‌آیند؛ ترک‌های بدون برچسب زبان همیشه نگه داشته می‌شوند. خالی = همه را نگه دار.",
+  "Integrity check": "بررسی سلامت",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "در پس‌زمینه چند ثانیه از ابتدا، وسط و انتهای هر فایل را رمزگشایی می‌کند (جدیدترین‌ها اول). فایل‌های خراب از صف خارج و در کتابخانه علامت‌گذاری می‌شوند.",
+  "Notifications": "اعلان‌ها",
+  "Where to send": "محل ارسال",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "یک وبهوک Discord یا Slack، یک URL بات Telegram با ?chat_id=، یک موضوع ntfy، یک URL Gotify با ?token=، یا هر URL که JSON بپذیرد. برای چند مورد، هر کدام در یک خط.",
+  "Detect from the URL": "تشخیص از URL",
+  "JSON webhook": "وبهوک JSON",
+  "Send test": "ارسال آزمایشی",
+  "Failed jobs, damaged files and other errors from the activity log.": "کارهای ناموفق، فایل‌های خراب و خطاهای دیگر از گزارش فعالیت.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "ورکری که بیش از ۱۰ دقیقه آفلاین می‌شود، و وقتی برمی‌گردد.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "وقتی کدگذاری به دلیل پر بودن تقریبی NAS متوقف می‌شود، و وقتی ادامه می‌یابد.",
+  "Daily report": "گزارش روزانه",
+  "What was done in the last 24 hours, what is left and how much space is free.": "چه کارهایی در ۲۴ ساعت گذشته انجام شد، چه مانده و چقدر فضا آزاد است.",
+  "Enter a notification URL first": "ابتدا یک URL اعلان وارد کنید",
+  "Test message sent": "پیام آزمایشی ارسال شد",
+  "Database backups": "پشتیبان‌های پایگاه داده",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "هر شب یک نسخه از پایگاه داده در پوشه داده (backup/)؛ این تعداد نگه داشته می‌شود، ۰ = خاموش.",
+  "No backup yet.": "هنوز پشتیبانی وجود ندارد.",
+  "copies": "نسخه",
+  "Download backup": "دانلود پشتیبان",
+  "(update with docker compose pull && docker compose up -d)": "(به‌روزرسانی با docker compose pull && docker compose up -d)",
+  "Redo": "دوباره بساز",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "این زیرنویس را حذف کن و دوباره جستجو یا بساز (برای زمان‌بندی نادرست یا ترجمه ضعیف)",
+  "Queued with priority": "در صف با اولویت",
+  "Library & subtitles": "کتابخانه و زیرنویس‌ها",
+  "Connections": "اتصال‌ها",
+  "Storage": "ذخیره‌سازی",
+  "Account": "حساب"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex درست پاسخ نمی‌دهد: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin متصل شد (نسخه $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin درست پاسخ نمی‌دهد: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby متصل شد (نسخه $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby درست پاسخ نمی‌دهد: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "خطا: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "تغییر نام پوشه قرنطینه ناموفق بود (اشتراک مدیا سوار شده است؟): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 در دسترس است (شما $2 را اجرا می‌کنید)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 فایل خراب به نظر می‌رسند و از صف خارج شدند."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "بررسی‌شده $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "خراب: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "تحویل نشد: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "شما نسخه $1 را اجرا می‌کنید."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "نسخه $1 در دسترس است"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "آخرین پشتیبان $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 بررسی‌شده · $2 خراب · $3 باقی‌مانده"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "فعال $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "مستثنا با قانون پوشه برای '$1'"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "زیرنویس $1 که MediaScan ساخته حذف شود و دوباره جستجو یا ساخته شود؟"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "دوباره $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "در انتظار: Plex در دسترس نیست"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "در انتظار: در حال تماشا در Jellyfin"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "در انتظار: Jellyfin در دسترس نیست"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "در انتظار: در حال تماشا در Emby"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "در انتظار: Emby در دسترس نیست"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "کدگذاری با CPU خاموش"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "فایل خراب: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - از صف خارج شد"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "فایل خراب - جزئیات فایل را ببینید"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "مستثنا با یک قانون پوشه"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "اعلان تحویل نشد"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "پشتیبان‌گیری پایگاه داده ناموفق بود"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "بررسی سلامت ناموفق بود"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " قانون پوشه"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "در دسترس است (شما اجرا می‌کنید: "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "ساخت دوباره زیرنویس "
   ]
  ]
 }

@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Plex منقطع کریں؟",
   "Plex disconnected": "Plex منقطع ہو گیا",
   "Plex connected": "Plex منسلک ہو گیا",
+  "Media server": "میڈیا سرور",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Plex کی طرح کام کرتا ہے: جب کوئی دیکھ رہا ہو تو تبدیلی نہیں ہوتی، اور ہر تبدیلی کے بعد لائبریری ریفریش ہوتی ہے۔",
+  "API key (unchanged)": "API کلید (غیر تبدیل شدہ)",
+  "Jellyfin API key": "Jellyfin API کلید",
+  "Jellyfin connected": "Jellyfin منسلک ہو گیا",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin یا Emby؟ انہیں بعد میں ترتیبات › میڈیا سرور میں منسلک کریں۔",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "API کلید Jellyfin ڈیش بورڈ میں اعلیٰ درجے › API کلیدیں کے تحت بنائی جاتی ہے۔",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "API کلید Emby ڈیش بورڈ میں اعلیٰ درجے › API کلیدیں کے تحت بنائی جاتی ہے۔",
+  "Emby API key": "Emby API کلید",
+  "Enter an Emby API key": "Emby API کلید درج کریں",
+  "Emby connected": "Emby منسلک ہو گیا",
+  "Emby disconnected": "Emby منقطع ہو گیا",
+  "Disconnect Emby?": "Emby منقطع کریں؟",
+  "waiting for Emby": "Emby کا انتظار",
+  "Waiting for Emby: someone is watching this film": "Emby کا انتظار: کوئی یہ فلم دیکھ رہا ہے",
+  "Jellyfin disconnected": "Jellyfin منقطع ہو گیا",
+  "Disconnect Jellyfin?": "Jellyfin منقطع کریں؟",
+  "Enter a Jellyfin API key": "Jellyfin API کلید درج کریں",
+  "waiting for Jellyfin": "Jellyfin کا انتظار",
+  "Waiting for Jellyfin: someone is watching this film": "Jellyfin کا انتظار: کوئی یہ فلم دیکھ رہا ہے",
+  "Invalid address, e.g. http://192.168.1.10:8096": "غلط پتہ، مثلاً http://192.168.1.10:8096",
   "Incorrect password": "غلط پاس ورڈ",
   "Incorrect code": "غلط کوڈ",
   "Incorrect code from your authenticator app": "تصدیقی ایپ کا کوڈ غلط ہے",
@@ -620,7 +641,70 @@
   "Leave": "جائیں",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "ایک موازنہ اصل اور نئے ورژن سے 4 فریم لیتا ہے (کل تقریباً 1–2 MB)۔ یہ اس وقت تک بنایا جا سکتا ہے جب تک اصل فائل قرنطینہ میں ہے، اور جب تک آپ اسے حذف نہ کریں یہ موجود رہتا ہے، اصل فائل ختم ہونے کے بعد بھی۔",
   "Retry on CPU": "CPU پر دوبارہ کوشش",
-  "Scan": "اسکین"
+  "Scan": "اسکین",
+  "excluded": "خارج",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "ایک فولڈر قاعدہ اس فائل کو انکوڈنگ سے خارج کرتا ہے؛ سب ٹائٹلز پھر بھی بنائے جاتے ہیں",
+  "Excluded by rule": "قاعدے سے خارج",
+  "Damaged": "خراب",
+  "damaged": "خراب",
+  "Integrity": "سالمیت",
+  "OK": "ٹھیک ہے",
+  "not checked yet": "ابھی جانچ نہیں ہوئی",
+  "Check file": "فائل جانچیں",
+  "Checking the file, this takes a moment": "فائل کی جانچ ہو رہی ہے، اس میں تھوڑا وقت لگے گا",
+  "File is fine": "فائل ٹھیک ہے",
+  "What is new": "نیا کیا ہے",
+  "1 file looks damaged and was taken out of the queue.": "1 فائل خراب لگتی ہے اور قطار سے نکال دی گئی۔",
+  "All workers are outside their active hours.": "تمام ورکرز اپنے فعال اوقات سے باہر ہیں۔",
+  "The workers wait until their PC is no longer in use.": "ورکرز انتظار کرتے ہیں جب تک ان کا PC استعمال میں نہ رہے۔",
+  "outside active hours": "فعال اوقات سے باہر",
+  "outside active hours now": "ابھی فعال اوقات سے باہر",
+  "waiting: PC in use": "انتظار: PC استعمال میں",
+  "Active hours": "فعال اوقات",
+  "Only take new jobs between these times (server time). Leave empty for always.": "نئی جابز صرف ان اوقات کے درمیان لیں (سرور کا وقت)۔ ہمیشہ کے لیے خالی چھوڑیں۔",
+  "Updates": "اپ ڈیٹس",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "دن میں ایک بار GitHub پر جانچ ہوتی ہے؛ نیا ورژن آنے پر جائزہ میں ایک نوٹ دکھتا ہے۔",
+  "Folder rules": "فولڈر قواعد",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "کچھ فولڈرز کے لیے مختلف معیار یا بٹ ریٹ، یا کسی فولڈر کو چھوڑ دیں۔ سب سے مخصوص فولڈر لاگو ہوتا ہے؛ باقی سب اوپر کی ترتیبات استعمال کرتا ہے۔",
+  "Add rule": "قاعدہ شامل کریں",
+  "Min. bitrate 1080p": "کم از کم بٹ ریٹ 1080p",
+  "Leave alone": "چھوڑ دیں",
+  "Same as above": "اوپر جیسا",
+  "Mbps": "Mbps",
+  "Audio tracks": "آڈیو ٹریکس",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "طے شدہ طور پر ہر آڈیو ٹریک بالکل ویسے ہی کاپی ہوتا ہے۔ کمپیکٹ لاس لیس ٹریکس (TrueHD, DTS-HD MA, FLAC, PCM) کو EAC3 640 kbps میں بدلتا ہے، جو بہت چھوٹا ہے اور ہر جگہ چلتا ہے؛ لاسی ٹریکس جوں کے توں رہتے ہیں۔",
+  "Copy 1:1 (default)": "1:1 کاپی (طے شدہ)",
+  "Compact lossless tracks": "لاس لیس ٹریکس کمپیکٹ کریں",
+  "Keep only these languages": "صرف یہ زبانیں رکھیں",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "تین حرفی کوڈ، کوما سے الگ (eng, dut, ger)۔ دوسری زبانوں کے ٹریکس نئی فائل میں نہیں رکھے جاتے؛ بغیر زبان ٹیگ والے ٹریکس ہمیشہ رکھے جاتے ہیں۔ خالی = سب رکھیں۔",
+  "Integrity check": "سالمیت کی جانچ",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "پس منظر میں ہر فائل کے شروع، درمیان اور آخر کے چند سیکنڈ ڈی کوڈ کرتا ہے (نئی پہلے)۔ خراب فائلیں قطار سے نکال کر لائبریری میں نشان زد کی جاتی ہیں۔",
+  "Notifications": "اطلاعات",
+  "Where to send": "کہاں بھیجیں",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Discord یا Slack ویب ہُک، ?chat_id= والا Telegram بوٹ URL، ntfy ٹاپک، ?token= والا Gotify URL، یا کوئی بھی URL جو JSON قبول کرے۔ کئی کے لیے ہر لائن میں ایک۔",
+  "Detect from the URL": "URL سے پہچانیں",
+  "JSON webhook": "JSON ویب ہُک",
+  "Send test": "ٹیسٹ بھیجیں",
+  "Failed jobs, damaged files and other errors from the activity log.": "ناکام جابز، خراب فائلیں اور سرگرمی لاگ کی دیگر خرابیاں۔",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "ایسا ورکر جو 10 منٹ سے زیادہ آف لائن رہے، اور جب وہ واپس آئے۔",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "جب NAS تقریباً بھر جانے پر انکوڈنگ رکتی ہے، اور جب دوبارہ شروع ہوتی ہے۔",
+  "Daily report": "روزانہ رپورٹ",
+  "What was done in the last 24 hours, what is left and how much space is free.": "پچھلے 24 گھنٹوں میں کیا ہوا، کیا باقی ہے اور کتنی جگہ خالی ہے۔",
+  "Enter a notification URL first": "پہلے اطلاع کا URL درج کریں",
+  "Test message sent": "ٹیسٹ پیغام بھیج دیا گیا",
+  "Database backups": "ڈیٹابیس بیک اپ",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "ہر رات ڈیٹا فولڈر (backup/) میں ڈیٹابیس کی ایک کاپی؛ اتنی رکھی جاتی ہیں، 0 = بند۔",
+  "No backup yet.": "ابھی کوئی بیک اپ نہیں۔",
+  "copies": "کاپیاں",
+  "Download backup": "بیک اپ ڈاؤن لوڈ کریں",
+  "(update with docker compose pull && docker compose up -d)": "(docker compose pull && docker compose up -d سے اپ ڈیٹ کریں)",
+  "Redo": "دوبارہ کریں",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "یہ سب ٹائٹل ہٹائیں اور دوبارہ تلاش کریں یا بنائیں (غلط ٹائمنگ یا خراب ترجمے کے لیے)",
+  "Queued with priority": "ترجیح کے ساتھ قطار میں",
+  "Library & subtitles": "لائبریری اور سب ٹائٹلز",
+  "Connections": "کنکشنز",
+  "Storage": "اسٹوریج",
+  "Account": "اکاؤنٹ"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex درست جواب نہیں دے رہا: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin جڑ گیا (ورژن $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin درست جواب نہیں دے رہا: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby جڑ گیا (ورژن $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby درست جواب نہیں دے رہا: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "خرابی: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "قرنطینہ فولڈر کا نام بدلنا ناکام (کیا میڈیا شیئر ماؤنٹ ہے؟): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 دستیاب ہے (آپ $2 چلا رہے ہیں)۔"
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 فائلیں خراب لگتی ہیں اور قطار سے نکال دی گئیں۔"
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "جانچا گیا $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "خراب: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "نہیں پہنچا: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "آپ ورژن $1 چلا رہے ہیں۔"
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "ورژن $1 دستیاب ہے"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "آخری بیک اپ $1۔"
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 جانچے گئے · $2 خراب · $3 باقی"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "فعال $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "'$1' کے فولڈر قاعدے سے خارج"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "MediaScan کا بنایا ہوا $1 سب ٹائٹل ہٹا کر دوبارہ تلاش کریں یا بنائیں؟"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "دوبارہ $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "انتظار: Plex دستیاب نہیں"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "انتظار: Jellyfin میں دیکھی جا رہی ہے"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "انتظار: Jellyfin دستیاب نہیں"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "انتظار: Emby میں دیکھی جا رہی ہے"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "انتظار: Emby دستیاب نہیں"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "CPU انکوڈنگ آف"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "خراب فائل: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - قطار سے نکال دی گئی"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "خراب فائل - فائل کی تفصیلات دیکھیں"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "فولڈر قاعدے سے خارج"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "اطلاع نہیں پہنچی"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "ڈیٹابیس بیک اپ ناکام"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "سالمیت کی جانچ ناکام"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " فولڈر قاعدے"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "دستیاب ہے (آپ چلا رہے ہیں "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "سب ٹائٹل دوبارہ بنائیں "
   ]
  ]
 }

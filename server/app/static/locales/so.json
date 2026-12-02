@@ -78,6 +78,27 @@
   "Disconnect Plex?": "Ka jar Plex?",
   "Plex disconnected": "Plex waa la jaray",
   "Plex connected": "Plex waa la xiray",
+  "Media server": "Serfarka warbaahinta",
+  "Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change.": "Si la mid ah Plex u shaqeeyaa: lama beddelo marka qof daawanayo, maktabaddana waa la cusboonaysiiyaa isbeddel kasta kadib.",
+  "API key (unchanged)": "furaha API (aan la beddelin)",
+  "Jellyfin API key": "Furaha API ee Jellyfin",
+  "Jellyfin connected": "Jellyfin waa la xiray",
+  "Jellyfin or Emby? Connect them later under Settings › Media server.": "Jellyfin ama Emby? Hadhow ku xir Dejinta › Serfarka warbaahinta.",
+  "The API key is made in the Jellyfin dashboard under Advanced › API Keys.": "Furaha API waxaa laga sameeyaa dashboard-ka Jellyfin hoosta Horumarsan › Furayaasha API.",
+  "The API key is made in the Emby dashboard under Advanced › API Keys.": "Furaha API waxaa laga sameeyaa dashboard-ka Emby hoosta Horumarsan › Furayaasha API.",
+  "Emby API key": "Furaha API ee Emby",
+  "Enter an Emby API key": "Geli furaha API ee Emby",
+  "Emby connected": "Emby waa la xiray",
+  "Emby disconnected": "Emby waa la jaray",
+  "Disconnect Emby?": "Ka jar Emby?",
+  "waiting for Emby": "sugaya Emby",
+  "Waiting for Emby: someone is watching this film": "Sugaya Emby: qof ayaa daawanaya filimkan",
+  "Jellyfin disconnected": "Jellyfin waa la jaray",
+  "Disconnect Jellyfin?": "Ka jar Jellyfin?",
+  "Enter a Jellyfin API key": "Geli furaha API ee Jellyfin",
+  "waiting for Jellyfin": "sugaya Jellyfin",
+  "Waiting for Jellyfin: someone is watching this film": "Sugaya Jellyfin: qof ayaa daawanaya filimkan",
+  "Invalid address, e.g. http://192.168.1.10:8096": "Cinwaan aan sax ahayn, tusaale http://192.168.1.10:8096",
   "Incorrect password": "Eray sir khaldan",
   "Incorrect code": "Kood khaldan",
   "Incorrect code from your authenticator app": "Kood khaldan oo ka yimid app-ka authenticator",
@@ -620,7 +641,70 @@
   "Leave": "Ka bax",
   "A comparison takes 4 frames from the original and the new version (about 1–2 MB in total). It can be made while the original is still in quarantine, and stays until you delete it, even after the original is gone.": "Isbarbardhig wuxuu ka qaadaa 4 sawir faylka asalka ah iyo nooca cusub (wadar ahaan ilaa 1–2 MB). Waa la samayn karaa inta faylka asalka ahi karantiil ku jiro, wuxuuna sii jiraa ilaa aad tirtirto, xitaa ka dib markii asalku baxo.",
   "Retry on CPU": "Dib u isku day CPU-ga",
-  "Scan": "Iskaan"
+  "Scan": "Iskaan",
+  "excluded": "la reebay",
+  "A folder rule excludes this file from encoding; subtitles are still handled": "Xeer gal ayaa faylkan ka reebaya encode-garaynta; qoraal-hoosaadka wali waa la qabanqaabinayaa",
+  "Excluded by rule": "Xeer ayaa reebay",
+  "Damaged": "Dhaawacmay",
+  "damaged": "dhaawacmay",
+  "Integrity": "Dhammaystirnaan",
+  "OK": "Hagaag",
+  "not checked yet": "weli lama hubin",
+  "Check file": "Hubi faylka",
+  "Checking the file, this takes a moment": "Faylka waa la hubinayaa, in yar ayay qaadataa",
+  "File is fine": "Faylka waa hagaagsan yahay",
+  "What is new": "Maxaa cusub",
+  "1 file looks damaged and was taken out of the queue.": "1 fayl ayaa u muuqda mid dhaawacmay waxaana safka laga saaray.",
+  "All workers are outside their active hours.": "Dhammaan worker-yada waxay ka baxsan yihiin saacadahooda firfircoon.",
+  "The workers wait until their PC is no longer in use.": "Worker-yadu waxay sugayaan ilaa PC-gooda aan la isticmaalayn.",
+  "outside active hours": "ka baxsan saacadaha firfircoon",
+  "outside active hours now": "hadda ka baxsan saacadaha firfircoon",
+  "waiting: PC in use": "sugaya: PC-ga waa la isticmaalayaa",
+  "Active hours": "Saacadaha firfircoon",
+  "Only take new jobs between these times (server time). Leave empty for always.": "Shaqooyin cusub kaliya qaado inta u dhaxaysa waqtiyadan (waqtiga serfarka). Bannaan u daa marwalba.",
+  "Updates": "Cusboonaysiinta",
+  "Checked once a day on GitHub; the Overview shows a note when a newer version is out.": "Maalintii hal mar GitHub ayaa laga hubiyaa; Guudmarka wuxuu muujiyaa fiiro marka nooc cusub soo baxo.",
+  "Folder rules": "Xeerarka galalka",
+  "Other quality or bitrate for some folders, or leave a folder alone. The most specific folder wins; everything else uses the settings above.": "Tayo ama bitrate kale galal qaarkood, ama gal daa sidiisa. Galka ugu gaarka ah ayaa guuleysta; wax kasta oo kale waxay isticmaalaan dejinta kore.",
+  "Add rule": "Ku dar xeer",
+  "Min. bitrate 1080p": "Bitrate-ka ugu yar 1080p",
+  "Leave alone": "Sidiisa u daa",
+  "Same as above": "Sida kore",
+  "Mbps": "Mbps",
+  "Audio tracks": "Raadadka codka",
+  "By default every audio track is copied exactly as it is. Compact converts lossless tracks (TrueHD, DTS-HD MA, FLAC, PCM) to EAC3 640 kbps, which is far smaller and plays everywhere; lossy tracks stay untouched.": "Caadi ahaan raad cod kasta sidiisa oo kale ayaa loo koobiyeeyaa. Isku-dhafan wuxuu raadadka aan lumin lahayn (TrueHD, DTS-HD MA, FLAC, PCM) u beddelaa EAC3 640 kbps, kaas oo aad u yar oo meel walba ka ciyaara; raadadka luminta leh lama taabto.",
+  "Copy 1:1 (default)": "Koobiyee 1:1 (caadi)",
+  "Compact lossless tracks": "Isku-dhaf raadadka aan lumin lahayn",
+  "Keep only these languages": "Kaliya hay luqadahan",
+  "Three-letter codes, comma-separated (eng, dut, ger). Tracks in other languages are left out of the new file; tracks without a language tag are always kept. Empty = keep all.": "Koodh saddex xaraf, hakad lagu kala saaray (eng, dut, ger). Raadadka luqadaha kale faylka cusub lagama darayo; raadadka aan calaamad luqad lahayn had iyo jeer waa la hayaa. Bannaan = dhammaan hay.",
+  "Integrity check": "Hubinta dhammaystirnaanta",
+  "Decodes a few seconds at the start, middle and end of every file in the background (newest first). Damaged files are taken out of the queue and marked in the Library.": "Gadaal ayay ku dekodaysaa dhowr ilbiriqsi bilowga, dhexda iyo dhammaadka fayl kasta (kuwa ugu cusub marka hore). Faylasha dhaawacmay safka ayaa laga saaraa waxaana lagu calaamadeeyaa Maktabadda.",
+  "Notifications": "Ogeysiisyada",
+  "Where to send": "Halka loo diro",
+  "A Discord or Slack webhook, a Telegram bot URL with ?chat_id=, an ntfy topic, a Gotify URL with ?token=, or any URL that accepts JSON. One per line for several.": "Webhook Discord ama Slack, URL bot Telegram oo leh ?chat_id=, mowduuc ntfy, URL Gotify oo leh ?token=, ama URL kasta oo aqbala JSON. Mid kasta sadar ha ku jiro haddii ay badan yihiin.",
+  "Detect from the URL": "Ka garo URL-ka",
+  "JSON webhook": "Webhook JSON",
+  "Send test": "Dir tijaabo",
+  "Failed jobs, damaged files and other errors from the activity log.": "Shaqooyinka fashilmay, faylasha dhaawacmay iyo khaladaadka kale ee diiwaanka dhaqdhaqaaqa.",
+  "A worker that goes offline for more than 10 minutes, and when it is back.": "Worker in ka badan 10 daqiiqo offline ah, iyo marka uu soo noqdo.",
+  "When encoding pauses because the NAS is almost full, and when it resumes.": "Marka encode-garaynta la hakiyo sababtoo ah NAS-ku wuu buuxsamay, iyo marka la sii wado.",
+  "Daily report": "Warbixin maalinle",
+  "What was done in the last 24 hours, what is left and how much space is free.": "Waxa la qabtay 24-ka saac ee la soo dhaafay, waxa haray iyo inta meel bannaan.",
+  "Enter a notification URL first": "Marka hore geli URL ogeysiis",
+  "Test message sent": "Fariinta tijaabada waa la diray",
+  "Database backups": "Kaydadka xogta",
+  "A copy of the database every night in the data folder (backup/); this many are kept, 0 = off.": "Habeen kasta koobi kaydka xogta galka xogta (backup/); intaas ayaa la hayaa, 0 = dansan.",
+  "No backup yet.": "Weli kayd ma jiro.",
+  "copies": "koobi",
+  "Download backup": "Soo dejiso kaydka",
+  "(update with docker compose pull && docker compose up -d)": "(ku cusboonaysii docker compose pull && docker compose up -d)",
+  "Redo": "Mar kale samee",
+  "Remove this subtitle and search for or make it again (for a wrong timing or a poor translation)": "Saar qoraal-hoosaadkan oo mar kale raadi ama samee (haddii waqtigu khaldan yahay ama turjumaadda liidato)",
+  "Queued with priority": "Safka ku jira iyadoo mudnaan leh",
+  "Library & subtitles": "Maktabadda & qoraal-hoosaad",
+  "Connections": "Xiriirro",
+  "Storage": "Kaydin",
+  "Account": "Akoon"
  },
  "rx": [
   [
@@ -1114,6 +1198,26 @@
    "Plex si sax ah uma jawaabayo: $1"
   ],
   [
+   "^Jellyfin connected \\(version (.+)\\)$",
+   "",
+   "Jellyfin waa ku xirmay (nooca $1)"
+  ],
+  [
+   "^Jellyfin is not responding properly: (.+)$",
+   "",
+   "Jellyfin si sax ah uma jawaabayo: $1"
+  ],
+  [
+   "^Emby connected \\(version (.+)\\)$",
+   "",
+   "Emby waa ku xirmay (nooca $1)"
+  ],
+  [
+   "^Emby is not responding properly: (.+)$",
+   "",
+   "Emby si sax ah uma jawaabayo: $1"
+  ],
+  [
    "^error: (.+)$",
    "",
    "khalad: $1"
@@ -1292,6 +1396,76 @@
    "^Renaming the quarantine folder failed \\(is the media share mounted\\?\\): (.+)$",
    "",
    "Beddelidda magaca folderka karantiilka waa fashilantay (share-ka media-ga ma xiran yahay?): $1"
+  ],
+  [
+   "^MediaScan (.+) is available \\(you run (.+)\\)\\.$",
+   "",
+   "MediaScan $1 waa la heli karaa (adigu $2 ayaad isticmaashaa)."
+  ],
+  [
+   "^(\\d+) files look damaged and were taken out of the queue\\.$",
+   "",
+   "$1 fayl ayaa u muuqda kuwo dhaawacmay waxaana safka laga saaray."
+  ],
+  [
+   "^checked (.+)$",
+   "",
+   "la hubiyay $1"
+  ],
+  [
+   "^Damaged: (.+)$",
+   "",
+   "Dhaawacmay: $1"
+  ],
+  [
+   "^Not delivered: (.+)$",
+   "",
+   "Lama gaarsiin: $1"
+  ],
+  [
+   "^You run version (.+)\\.$",
+   "",
+   "Adigu nooca $1 ayaad isticmaashaa."
+  ],
+  [
+   "^Version (.+) is available$",
+   "",
+   "Nooca $1 waa la heli karaa"
+  ],
+  [
+   "^Last backup (.+)\\.$",
+   "",
+   "Kaydka ugu dambeeyay $1."
+  ],
+  [
+   "^(\\d+) checked · (\\d+) damaged · (\\d+) to go$",
+   "",
+   "$1 la hubiyay · $2 dhaawacmay · $3 haray"
+  ],
+  [
+   "^active (\\d{2}:\\d{2} – \\d{2}:\\d{2})$",
+   "",
+   "firfircoon $1"
+  ],
+  [
+   "^(Standard|High|Maximum) \\((\\d[\\d./]*)\\)$",
+   "",
+   "{t:$1} ($2)"
+  ],
+  [
+   "^Excluded by the folder rule for '(.+)'$",
+   "",
+   "Xeerka galka '$1' ayaa reebay"
+  ],
+  [
+   "^Remove the ([A-Z]{2}) subtitle MediaScan made and search for or make it again\\?$",
+   "",
+   "Saar qoraal-hoosaadka $1 ee MediaScan sameeyay oo mar kale raadi ama samee?"
+  ],
+  [
+   "^redo ([a-z]{2})$",
+   "",
+   "mar kale $1"
   ]
  ],
  "w": [
@@ -1639,6 +1813,26 @@
    "waiting: Plex unreachable",
    "g",
    "sugaya: Plex lama gaari karo"
+  ],
+  [
+   "waiting: being watched in Jellyfin",
+   "g",
+   "sugaya: hadda Jellyfin-ka lagu daawanayo"
+  ],
+  [
+   "waiting: Jellyfin unreachable",
+   "g",
+   "sugaya: Jellyfin lama gaari karo"
+  ],
+  [
+   "waiting: being watched in Emby",
+   "g",
+   "sugaya: hadda Emby-ga lagu daawanayo"
+  ],
+  [
+   "waiting: Emby unreachable",
+   "g",
+   "sugaya: Emby lama gaari karo"
   ],
   [
    "working on (\\S+) of (\\d+)",
@@ -2054,6 +2248,56 @@
    "CPU encodes off",
    "g",
    "Encode-garaynta CPU dansan"
+  ],
+  [
+   "Damaged file: ",
+   "g",
+   "Fayl dhaawacmay: "
+  ],
+  [
+   " - taken out of the queue",
+   "g",
+   " - safka laga saaray"
+  ],
+  [
+   "damaged file - see the file details",
+   "g",
+   "fayl dhaawacmay - eeg faahfaahinta faylka"
+  ],
+  [
+   "excluded by a folder rule",
+   "g",
+   "xeer gal ayaa reebay"
+  ],
+  [
+   "Notification not delivered",
+   "g",
+   "Ogeysiiska lama gaarsiin"
+  ],
+  [
+   "Database backup failed",
+   "g",
+   "Kaydinta xogta waa fashilantay"
+  ],
+  [
+   "Integrity check failed",
+   "g",
+   "Hubinta dhammaystirnaanta waa fashilantay"
+  ],
+  [
+   " folder rule\\(s\\)",
+   "g",
+   " xeer(ar) gal"
+  ],
+  [
+   "is available \\(you run ",
+   "g",
+   "waa la heli karaa (adigu isticmaashaa "
+  ],
+  [
+   "Redo subtitle ",
+   "g",
+   "Mar kale samee qoraal-hoosaad "
   ]
  ]
 }
