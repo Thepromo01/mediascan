@@ -466,11 +466,18 @@ class OllamaServerError(RuntimeError):
     Ollama usually recovers by itself within minutes, so the same block is retried after a wait; splitting it does not help."""
 
 
+class OllamaAnswerError(ValueError):
+    """Ollama refused this one request because of its content (the model kept repeating itself, or the block does not
+    fit the context). The server itself is fine: retry or split the block at once instead of waiting."""
+
+
 def _http_error(e):
     """Turns an HTTPError from Ollama into a readable error (the body is {"error": "..."})."""
     try: msg = json.loads(e.read().decode('utf-8', 'replace')).get('error') or ''
     except Exception: msg = ''
     msg = (msg or e.reason or '').strip()[:300]
+    low = msg.lower()
+    if 'repeat limit' in low or 'context length' in low: return OllamaAnswerError(f'Ollama HTTP {e.code}: {msg}')
     if e.code >= 500: return OllamaServerError(f'Ollama HTTP {e.code}: {msg or "server error"}')
     hint = ' - pull the model (ollama pull <model>) or fix ollama_model in worker.ini' if e.code == 404 else ''
     return RuntimeError(f'Ollama HTTP {e.code}: {msg or e.reason}{hint}')
@@ -486,7 +493,8 @@ def _chat(url, body, timeout):
             return json.loads(urllib.request.urlopen(urllib.request.Request(url, data=json.dumps(d).encode(),
                               headers={'Content-Type': 'application/json'}), timeout=timeout).read())
         except urllib.error.HTTPError as e:
-            if e.code != 400: raise _http_error(e) from None
+            err = _http_error(e)
+            if e.code != 400 or 'think' not in str(err).lower(): raise err from None   # only "does not support thinking"
             _NO_THINK.add(model)
     try:
         return json.loads(urllib.request.urlopen(urllib.request.Request(url, data=body, headers={'Content-Type': 'application/json'}), timeout=timeout).read())
@@ -529,14 +537,20 @@ def _json_lenient(text):
         raise first from None
 
 
-def _answer(url, model, sysmsg, user, timeout, want):
+def _answer(url, model, sysmsg, user, timeout, want, nlang=1):
     """One model call; returns {line number: value}. Tolerates a cut-off answer and a few wrong shapes
     (keys like "1." or 1, the answer wrapped in an extra object, or languages outside instead of inside)."""
+    # room for about 3x a normal answer: a model that starts repeating itself is stopped early instead of filling the context
+    limit = min(6000, 200 + nlang * (sum(len(str(v)) for v in want.values()) + 12 * len(want)))
     body = json.dumps({'model': model, 'stream': False, 'format': 'json', 'keep_alive': '10m',
-                       'options': {'temperature': 0.2, 'num_ctx': 8192, 'num_predict': -1},
+                       'options': {'temperature': 0.2, 'num_ctx': 8192, 'num_predict': limit},
                        'messages': [{'role': 'system', 'content': sysmsg}, {'role': 'user', 'content': user}]}).encode()
     r = _chat(url, body, timeout)
-    d, cut = _json_lenient(r['message']['content'])
+    msg = r.get('message') or {}
+    if not (msg.get('content') or '').strip():
+        raise ValueError(f'empty answer (done_reason={r.get("done_reason")}, {r.get("eval_count")} tokens'
+                         f'{", the model was thinking" if msg.get("thinking") else ""})')
+    d, cut = _json_lenient(msg['content'])
     if cut:
         log(f'    answer was cut off (done_reason={r.get("done_reason")}, {r.get("eval_count")} tokens): kept {len(d)} of {len(want)} lines')
     if not isinstance(d, dict): return {}
@@ -646,7 +660,7 @@ def _ollama_multi_chunk(url, model, langs, chunk, context):
         todo = {k: v for k, v in src.items() if not complete(k)}
         if not todo: break
         user = _ctx_text(context) + 'Translate:\n' + json.dumps(todo, ensure_ascii=False)
-        for k, v in _answer(url, model, sysmsg, user, 900, todo).items():
+        for k, v in _answer(url, model, sysmsg, user, 900, todo, len(langs)).items():
             if isinstance(v, dict):
                 for l in langs:
                     if isinstance(v.get(l), str) and v[l].strip(): done.setdefault(k, {})[l] = v[l].strip()
