@@ -207,6 +207,32 @@ def load_srt(text):
     return [s for s in subs if s.content.strip()]
 
 
+_ASS_TAG = re.compile(r'\{\\[^}]*\}|</?font[^>]*>', re.I)
+_DRAWING = re.compile(r'^\s*m(\s+-?\d+(\.\d+)?){2}(\s+([mnlbspc]|-?\d+(\.\d+)?))*\s*$', re.I)
+
+
+def tidy_source(subs):
+    """Cleans a subtitle that came from a styled (ASS) track before it is translated: styling codes and vector drawings
+    go, and a text that is repeated back to back (one sign per frame, karaoke layers) becomes one line.
+    Returns (lines, what was removed)."""
+    out, last, cut = [], {}, 0
+    for s in sorted(subs, key=lambda x: x.start):
+        text = '\n'.join(l.strip() for l in _ASS_TAG.sub('', s.content).split('\n') if l.strip())
+        if not text or _DRAWING.match(text.replace('\n', ' ')) or len(text) > 400: cut += 1; continue
+        prev = last.get(text)
+        if prev is not None and (s.start - prev.end).total_seconds() <= 0.25:
+            if s.end > prev.end: prev.end = s.end
+            cut += 1; continue
+        n = srt.Subtitle(len(out) + 1, s.start, s.end, text); out.append(n); last[text] = n
+    return out, cut
+
+
+def too_dense(subs):
+    """More than 40 lines a minute over the whole track is not dialogue (typesetting, karaoke, one line per frame)."""
+    if len(subs) < 1500: return False
+    return len(subs) > 40 * max(1.0, (subs[-1].end - subs[0].start).total_seconds() / 60)
+
+
 def extract_audio(video, out_wav, stream_idx):
     r = run([FFMPEG, '-hide_banner', '-loglevel', 'error', '-y', '-i', video, '-map', f'0:{stream_idx}', '-vn',
              '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', out_wav])
@@ -541,7 +567,7 @@ def _answer(url, model, sysmsg, user, timeout, want, nlang=1):
     """One model call; returns {line number: value}. Tolerates a cut-off answer and a few wrong shapes
     (keys like "1." or 1, the answer wrapped in an extra object, or languages outside instead of inside)."""
     # room for about 3x a normal answer: a model that starts repeating itself is stopped early instead of filling the context
-    limit = min(6000, 200 + nlang * (sum(len(str(v)) for v in want.values()) + 12 * len(want)))
+    limit = min(6000, 300 + nlang * (sum(len(str(v)) for v in want.values()) + 20 * len(want)))
     body = json.dumps({'model': model, 'stream': False, 'format': 'json', 'keep_alive': '10m',
                        'options': {'temperature': 0.2, 'num_ctx': 8192, 'num_predict': limit},
                        'messages': [{'role': 'system', 'content': sysmsg}, {'role': 'user', 'content': user}]}).encode()
@@ -736,7 +762,10 @@ def process(video, cfg, osub, out_dir, want, report, rel=None):
                     r = run([FFMPEG, '-hide_banner', '-loglevel', 'error', '-y', '-i', video, '-map', f'0:s:{emb_text["en"]}', '-c:s', 'srt', p])
                     if r.returncode == 0:
                         try:
-                            subs = load_srt(open(p, encoding='utf-8').read())
+                            subs, cut = tidy_source(load_srt(open(p, encoding='utf-8').read()))
+                            if cut: log(f'  embedded EN subtitle: {cut} styling/duplicate lines removed, {len(subs)} left')
+                            if too_dense(subs):
+                                log(f'  embedded EN subtitle is not usable ({len(subs)} lines: typesetting or karaoke track) - using the speech instead'); subs = []
                             dur = float((info.get('format') or {}).get('duration') or 0)
                             span = (subs[-1].end - subs[0].start).total_seconds() if subs else 0
                             # a forced or partial track (only the foreign lines) would make every real subtitle look wrong
@@ -839,6 +868,10 @@ def process(video, cfg, osub, out_dir, want, report, rel=None):
             ok, ov, go, loc = timing_ok(en, get_ref())
             log(f'  existing EN subtitle as source: overlap {ov:.2f}, local {loc}' + ('' if ok else ' -> timing does not match, Whisper becomes the source'))
             if not ok: en = None
+        if en:
+            en, cut = tidy_source(en)
+            if too_dense(en):
+                log(f'  English source is not usable ({len(en)} lines: typesetting or karaoke track) - Whisper becomes the source'); en = None
         if 'en' in still or not en:
             CHECK()
             if aud is None: raise RuntimeError('no audio stream to transcribe')
