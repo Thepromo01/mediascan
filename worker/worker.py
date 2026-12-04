@@ -1277,6 +1277,24 @@ def idle_seconds():
     return None
 
 
+SHARE = {'ok': True, 'at': 0.0, 'lock': threading.Lock()}
+
+
+def media_ok(fresh=False):
+    """Is the media share there? When the NAS restarts or the network drops, every job would fail within a second and the
+    whole queue would end up as failed. So the slots take no job while the share is gone, and a job that broke because
+    of it goes back to the queue. Checked at most every 20 s; the switch is logged once."""
+    with SHARE['lock']:
+        if not fresh and time.time() - SHARE['at'] < 20: return SHARE['ok']
+        try: ok = os.path.isdir(MEDIA) and any(True for _ in os.scandir(MEDIA))      # an empty mount point is not the share
+        except OSError: ok = False
+        was = SHARE['ok']; SHARE.update(ok=ok, at=time.time())
+    if ok != was:
+        log(f'media share is back ({MEDIA}) - taking jobs again' if ok else
+            f'media share not reachable ({MEDIA}) - no new jobs until it is back (is the NAS on and the drive connected?)')
+    return ok
+
+
 def pc_in_use():
     """idle_only: True while somebody used this PC in the last IDLE_MIN minutes; the slots then take no new job
     (a running job is always finished). Logs the switch once, not every 30 s from every slot."""
@@ -1298,6 +1316,7 @@ def slot_loop(kind, fn):
         # (hours) still blocks the restart anyway
         if DRAIN['on'] and (kind == 'cpu' or not current['cpu']): time.sleep(15); continue
         if pc_in_use(): time.sleep(30); continue          # idle_only: somebody is at the keyboard
+        if not media_ok(): time.sleep(30); continue       # NAS or network down: wait instead of failing the whole queue
         try:
             job = call('/api/worker/next', {'name': NAME, 'kind': 'encode' if is_enc else kind, 'max_height': MAX_HEIGHT, 'cpu': kind == 'cpu'})
         except Exception as e:
@@ -1329,6 +1348,11 @@ def slot_loop(kind, fn):
         except Cancelled:
             log(f'{kind} cancelled from the dashboard: {job["rel"]}')
         except Exception as e:
+            if not media_ok(fresh=True):       # the share went away under the job: not the job's fault, back to the queue
+                log(f'{kind} interrupted (media share not reachable): {job.get("rel", "?")}')
+                try: call('/api/worker/fail', {'name': NAME, 'job_id': job['id'], 'message': 'media share not reachable from the worker', 'retry_after': 300}, tries=FINAL_TRIES)
+                except Exception: pass
+                continue
             log(f'{kind} ERROR: {e}\n{traceback.format_exc()[-1500:]}')
             try: call('/api/worker/fail', {'name': NAME, 'job_id': job['id'], 'message': str(e)[:900], 'final': isinstance(e, FinalError)}, tries=FINAL_TRIES)
             except Exception: pass
