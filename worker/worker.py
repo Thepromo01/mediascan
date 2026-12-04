@@ -340,7 +340,26 @@ def ts(x): return f'{x:.3f}'
 STALL_SEC = 30 * 60        # ffmpeg without any progress for this long (share dropped, NAS rebooting): give up on the step
 
 
+class FFCrash(RuntimeError):
+    """ffmpeg itself crashed (stack corruption, access violation, killed by a signal) instead of reporting an error."""
+
+
+_CRASH_CODES = {0xC0000409, 0xC0000005, 0xC00000FD, 0xC0000374}     # Windows: stack buffer overrun, access violation, stack overflow, heap corruption
+
+
 def run_ff(args, ctx=None, dur=None, p0=0, p1=0, label=None, cwd=None, nice=False):
+    """ffmpeg, with a crash of the program itself retried: such a crash is random (the same command succeeds the next
+    time), and failing the job would throw away everything measured so far."""
+    for attempt in range(3):
+        try:
+            return _run_ff(args, ctx, dur, p0, p1, label, cwd, nice)
+        except FFCrash as e:
+            if attempt == 2: raise
+            log(f'    ffmpeg crashed ({e}) - running this step again ({attempt + 2}/3)')
+            time.sleep(5)
+
+
+def _run_ff(args, ctx=None, dur=None, p0=0, p1=0, label=None, cwd=None, nice=False):
     """ffmpeg with progress via -progress. A run that makes no progress for STALL_SEC is killed (a stalled SMB read
     otherwise blocks the slot forever while the heartbeat keeps saying everything is fine)."""
     cmd = [FFMPEG, '-hide_banner', '-nostats', '-loglevel', 'error', '-y', '-progress', 'pipe:1'] + args
@@ -373,7 +392,10 @@ def run_ff(args, ctx=None, dur=None, p0=0, p1=0, label=None, cwd=None, nice=Fals
     if last.get('stalled'):
         raise RuntimeError(f'ffmpeg made no progress for {STALL_SEC // 60} minutes (share unreachable?) - stopped')
     if p.returncode != 0:
-        raise RuntimeError('ffmpeg: ' + ''.join(err_lines)[-600:])
+        err = ''.join(err_lines)[-600:]; rc = p.returncode
+        if rc < 0 or (rc & 0xFFFFFFFF) in _CRASH_CODES or 'stack smashing' in err or 'Segmentation fault' in err:
+            raise FFCrash(f'exit code {rc if rc < 0 else hex(rc & 0xFFFFFFFF)}: {err.strip()[-200:] or "no message"}')
+        raise RuntimeError('ffmpeg: ' + err)
 
 
 # ------------------------------------------------------------------ encoders
