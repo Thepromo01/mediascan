@@ -704,9 +704,26 @@
   "Library & subtitles": "Kirjasto ja tekstitykset",
   "Connections": "Yhteydet",
   "Storage": "Tallennus",
-  "Account": "Tili"
+  "Account": "Tili",
+  "Delete all": "Poista kaikki",
+  "Delete permanently": "Poista pysyvästi"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Poistetaanko $1 alkuperäistä pysyvästi? Tätä ei voi perua. Uudet versiot säilyvät ennallaan."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 alkuperäistä poistettu · $2 vapautettu{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Karanteeni: $1 alkuperäistä poistettu käsin ($2 Gt vapautettu)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

@@ -704,9 +704,26 @@
   "Library & subtitles": "Бібліотека та субтитри",
   "Connections": "Підключення",
   "Storage": "Сховище",
-  "Account": "Обліковий запис"
+  "Account": "Обліковий запис",
+  "Delete all": "Видалити все",
+  "Delete permanently": "Видалити назавжди"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Видалити оригінали ($1) назавжди? Це не можна скасувати. Нові версії залишаться як є."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "Видалено оригіналів: $1 · звільнено $2{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Карантин: вручну видалено оригіналів: $1 (звільнено $2 ГБ)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

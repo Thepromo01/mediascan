@@ -704,9 +704,26 @@
   "Library & subtitles": "Maktabadda & qoraal-hoosaad",
   "Connections": "Xiriirro",
   "Storage": "Kaydin",
-  "Account": "Akoon"
+  "Account": "Akoon",
+  "Delete all": "Dhammaan tirtir",
+  "Delete permanently": "Si joogto ah u tirtir"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Ma si joogto ah loo tirtiraa $1 fayl oo asal ah? Tan dib looma celin karo. Noocyada cusub sidooda ayay ahaanayaan."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 fayl oo asal ah waa la tirtiray · $2 waa la xoreeyay{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Karantiil: $1 fayl oo asal ah gacanta ayaa lagu tirtiray ($2 GB waa la xoreeyay)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

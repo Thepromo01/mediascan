@@ -704,9 +704,26 @@
   "Library & subtitles": "Bibliothèque & sous-titres",
   "Connections": "Connexions",
   "Storage": "Stockage",
-  "Account": "Compte"
+  "Account": "Compte",
+  "Delete all": "Tout supprimer",
+  "Delete permanently": "Supprimer définitivement"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Supprimer définitivement $1 original/originaux ? Cette action est irréversible. Les nouvelles versions restent telles quelles."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 original/originaux supprimé(s) · $2 libérés{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Quarantaine : $1 original/originaux supprimé(s) manuellement ($2 Go libérés)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

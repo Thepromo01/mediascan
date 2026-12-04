@@ -704,9 +704,26 @@
   "Library & subtitles": "Library & subtitles",
   "Connections": "Connections",
   "Storage": "Storage",
-  "Account": "Account"
+  "Account": "Account",
+  "Delete all": "Delete all",
+  "Delete permanently": "Delete permanently"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Delete $1 original(s) permanently? This cannot be undone. The new versions stay as they are."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 original(s) deleted · $2 freed{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Quarantine: $1 original(s) deleted by hand ($2 GB freed)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

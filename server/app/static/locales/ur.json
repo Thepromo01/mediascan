@@ -704,9 +704,26 @@
   "Library & subtitles": "لائبریری اور سب ٹائٹلز",
   "Connections": "کنکشنز",
   "Storage": "اسٹوریج",
-  "Account": "اکاؤنٹ"
+  "Account": "اکاؤنٹ",
+  "Delete all": "سب حذف کریں",
+  "Delete permanently": "مستقل طور پر حذف کریں"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "$1 اصل فائلیں مستقل طور پر حذف کریں؟ یہ واپس نہیں ہو سکتا۔ نئے ورژن ویسے ہی رہیں گے۔"
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 اصل فائلیں حذف ہو گئیں · $2 خالی ہوا{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "قرنطینہ: $1 اصل فائلیں دستی طور پر حذف کی گئیں ($2 GB خالی ہوا)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

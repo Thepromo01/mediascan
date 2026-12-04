@@ -704,9 +704,26 @@
   "Library & subtitles": "Könyvtár és feliratok",
   "Connections": "Kapcsolatok",
   "Storage": "Tárhely",
-  "Account": "Fiók"
+  "Account": "Fiók",
+  "Delete all": "Összes törlése",
+  "Delete permanently": "Végleges törlés"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Véglegesen törlöd a(z) $1 eredetit? Ez nem vonható vissza. Az új verziók változatlanok maradnak."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 eredeti törölve · $2 felszabadítva{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Karantén: $1 eredeti kézzel törölve ($2 GB felszabadítva)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

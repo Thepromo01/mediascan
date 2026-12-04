@@ -704,9 +704,26 @@
   "Library & subtitles": "ライブラリと字幕",
   "Connections": "接続",
   "Storage": "ストレージ",
-  "Account": "アカウント"
+  "Account": "アカウント",
+  "Delete all": "すべて削除",
+  "Delete permanently": "完全に削除"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "$1 件のオリジナルを完全に削除しますか？元に戻せません。新しいバージョンはそのまま残ります。"
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 件のオリジナルを削除 · $2 を解放{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "隔離: $1 件のオリジナルを手動で削除 ($2 GB を解放)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

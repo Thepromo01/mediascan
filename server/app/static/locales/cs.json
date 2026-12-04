@@ -704,9 +704,26 @@
   "Library & subtitles": "Knihovna a titulky",
   "Connections": "Připojení",
   "Storage": "Úložiště",
-  "Account": "Účet"
+  "Account": "Účet",
+  "Delete all": "Smazat vše",
+  "Delete permanently": "Smazat trvale"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Trvale smazat originály ($1)? Tuto akci nelze vrátit. Nové verze zůstanou beze změny."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "Smazáno originálů: $1 · uvolněno $2{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Karanténa: ručně smazáno originálů: $1 (uvolněno $2 GB)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

@@ -333,18 +333,20 @@ function bulkBar(){
 }
 async function doBulk(action){
   const n = selAll ? bulk.total : sel.size;
-  const q = {only:`Process only these ${n}? They get priority, processing resumes and pauses again automatically afterwards.`, cmpmake:`Make ${n} comparison(s)? About 1–2 MB each.`, skip:`Skip ${n} job(s)?`, restore:`Restore ${n} original(s)? The new versions will be deleted.`, redo:`Re-encode ${n} film(s) with the current rules? The originals are restored and the films get priority in the queue.`, cmpdel:`Delete ${n} comparison(s)? The films themselves stay as they are.`}[action];
-  if (q && !await ask(q, {skip:'Skip', restore:'Restore', redo:'Re-encode', cmpdel:'Delete', cmpmake:'Make'}[action]||'OK', ['restore','cmpdel'].includes(action))) return;
+  const q = {only:`Process only these ${n}? They get priority, processing resumes and pauses again automatically afterwards.`, cmpmake:`Make ${n} comparison(s)? About 1–2 MB each.`, skip:`Skip ${n} job(s)?`, restore:`Restore ${n} original(s)? The new versions will be deleted.`, redo:`Re-encode ${n} film(s) with the current rules? The originals are restored and the films get priority in the queue.`, cmpdel:`Delete ${n} comparison(s)? The films themselves stay as they are.`, qdel:`Delete ${n} original(s) permanently? This cannot be undone. The new versions stay as they are.`}[action];
+  if (q && !await ask(q, {skip:'Skip', restore:'Restore', redo:'Re-encode', cmpdel:'Delete', qdel:'Delete', cmpmake:'Make'}[action]||'OK', ['restore','cmpdel','qdel'].includes(action))) return;
   let r;
   if (bulk.type === 'jobs') r = await post('/api/jobs/bulk', selAll ? {action, all:true, kind:bulk.kind, status:bulk.status, q:filter, ...flt} : {action, ids:[...sel]});
   else if (bulk.type === 'files') r = await post('/api/files/queue', {ids:[...sel], kinds:{enc:['encode'],subs:['subs'],both:['encode','subs']}[action]});
   else if (bulk.type === 'cmp') r = await post('/api/compare/bulk-delete', {ids:[...sel]});
   else if (bulk.type === 'cmpmake') r = await post('/api/compare/bulk-make', selAll ? {all:true, q:filter} : {ids:[...sel]});
   else if (bulk.type === 'disc') r = await post('/api/discs/action', {action, ids:[...sel]});
+  else if (action === 'qdel') r = await post('/api/quarantine/delete', selAll ? {all:true, q:filter} : {ids:[...sel]});
   else r = await post('/api/quarantine/restore', {ids:[...sel], redo: action==='redo'});
   resetSel(); await refresh(); lastHtml=''; render();
   if (action==='only' && r.n) toast(`${nf(r.n)} added to the selection · the worker starts within a few seconds`, {href:'#running', label:'View'});
   else if (bulk.type==='disc') toast(action==='convert' ? `${nf(r.n)} folder(s) will be converted · the worker starts within half a minute` : `${nf(r.n)} updated`);
+  else if (action==='qdel') quarToast(r);
   else if (action==='cmpdel') toast(`${nf(r.n)} comparison(s) deleted`, null, 'ok');
   else if (action==='cmpmake') toast(`${nf(r.n)} comparison(s) requested · ready within a few minutes`, null, 'ok');
   else if (action==='redo') toast(`${nf(r.queued||0)} film(s) back in the queue` + (r.errors?.length ? ` · ${r.errors.length} error(s)` : ''));
@@ -594,10 +596,10 @@ R.quarantine = async (v,s,seq) => {
   const [d, st] = await Promise.all([api(`/api/quarantine?q=${encodeURIComponent(filter)}&offset=${page*pageSize}&limit=${pageSize}${sortQS()}`), api('/api/settings')]);
   if (stale(seq)) return;
   const rows = d.rows;
-  bulk = {type:'quar', total:d.total, allowAll:false, actions:[['Re-encode from original','redo','primary'],['Restore originals','restore']]};
+  bulk = {type:'quar', total:d.total, allowAll:false, actions:[['Re-encode from original','redo','primary'],['Restore originals','restore'],['Delete permanently','qdel','danger']]};
   pageIds = rows.map(r=>r.id);
   const body = rows.length ? `<thead><tr>${ckHead()}${th('Original','name')}${th('Size','size','num')}${th('Replaced · expires','created','num')}</tr></thead><tbody>` + rows.map(r=>`<tr class="${sel.has(r.id)?'sel':''}" data-click=\'["rowCheck"]\'>${ck(r.id)}${nameCell(r.orig_rel)}<td class="num">${GB(r.size)} GB</td><td class="num sub">${when(r.created)}${qExp(r, st)}</td></tr>`).join('') + '</tbody>' : '';
-  setView(v, pageHead() + `<div class="banner" style="color:var(--muted);border-color:var(--line2);background:var(--panel)">Originals are kept for at most ${st.quarantine_days.replace('.0','')} days and together never more than ${size(st.quarantine_max_gb*1e9)}. The oldest go first. Restoring deletes the new version.</div>` + listCard({body, total:d.total, cols:4, empty:{text:'Nothing in quarantine. Replaced originals are kept here until the keep time is over.'}}));
+  setView(v, pageHead(d.total ? `<button class="danger" ${on('click','quarDeleteAll',d.total)}>Delete all</button>` : '') + `<div class="banner" style="color:var(--muted);border-color:var(--line2);background:var(--panel)">Originals are kept for at most ${st.quarantine_days.replace('.0','')} days and together never more than ${size(st.quarantine_max_gb*1e9)}. The oldest go first. Restoring deletes the new version.</div>` + listCard({body, total:d.total, cols:4, empty:{text:'Nothing in quarantine. Replaced originals are kept here until the keep time is over.'}}));
 };
 
 /* ============================== compare ============================== */
@@ -887,6 +889,12 @@ async function openFile(id){
 async function subsRedo(fid, lang){ if (!await ask(`Remove the ${lang.toUpperCase()} subtitle MediaScan made and search for or make it again?`, 'Redo')) return; await post(`/api/files/${fid}/subs-redo`, {lang}); toast('Queued with priority'); openFile(fid); refresh(); }
 async function checkFile(id){ toast('Checking the file, this takes a moment'); const r = await post(`/api/files/${id}/check`); toast(r.ok?'File is fine':'Damaged: '+r.error, null, r.ok?'':'bad'); openFile(id); refresh(); }
 async function queueOne(id, kind){ const r = await post('/api/files/queue', {ids:[id], kinds:[kind]}); toast(r.n?'Added to the queue':'Not applicable'); closeDrawer(); lastHtml=''; render(); refresh(); }
+function quarToast(r){ toast(`${nf(r.n)} original(s) deleted · ${size(r.freed)} freed` + (r.errors?.length ? ` · ${r.errors.length} error(s)` : ''), null, r.errors?.length ? undefined : 'ok'); }
+async function quarDeleteAll(n){
+  if (!await ask(`Delete ${n} original(s) permanently? This cannot be undone. The new versions stay as they are.`, 'Delete', true)) return;
+  const r = await post('/api/quarantine/delete', {all:true, q:filter});
+  resetSel(); await refresh(); lastHtml=''; render(); quarToast(r);
+}
 async function redoOne(qid){ if (!await ask('Re-encode with the current rules? The original is restored and the film gets priority.', 'Re-encode')) return; const r = await post('/api/quarantine/restore', {ids:[qid], redo:true}); toast(r.queued?'Back in the queue':'Failed'); closeDrawer(); lastHtml=''; render(); refresh(); }
 async function restoreOne(qid){ if (!await ask('Restore the original? The new version will be deleted.', 'Restore', true)) return; await post('/api/quarantine/restore', {ids:[qid]}); toast('Restored'); closeDrawer(); lastHtml=''; render(); refresh(); }
 

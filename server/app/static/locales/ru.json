@@ -704,9 +704,26 @@
   "Library & subtitles": "Библиотека и субтитры",
   "Connections": "Подключения",
   "Storage": "Хранение",
-  "Account": "Аккаунт"
+  "Account": "Аккаунт",
+  "Delete all": "Удалить все",
+  "Delete permanently": "Удалить навсегда"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Удалить оригиналы ($1) навсегда? Это нельзя отменить. Новые версии останутся как есть."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "Удалено оригиналов: $1 · освобождено $2{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Карантин: вручную удалено оригиналов: $1 (освобождено $2 ГБ)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

@@ -704,9 +704,26 @@
   "Library & subtitles": "المكتبة والترجمات",
   "Connections": "الاتصالات",
   "Storage": "التخزين",
-  "Account": "الحساب"
+  "Account": "الحساب",
+  "Delete all": "حذف الكل",
+  "Delete permanently": "حذف نهائي"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "حذف $1 من الملفات الأصلية نهائيًا؟ لا يمكن التراجع عن هذا. تبقى النسخ الجديدة كما هي."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "تم حذف $1 من الملفات الأصلية · تم تحرير $2{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "الحجر: تم حذف $1 من الملفات الأصلية يدويًا (تم تحرير $2 غيغابايت)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

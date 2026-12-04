@@ -704,9 +704,26 @@
   "Library & subtitles": "Bibliotheek & ondertitels",
   "Connections": "Koppelingen",
   "Storage": "Opslag",
-  "Account": "Account"
+  "Account": "Account",
+  "Delete all": "Alles verwijderen",
+  "Delete permanently": "Definitief verwijderen"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "$1 originele bestand(en) definitief verwijderen? Dit kan niet ongedaan worden gemaakt. De nieuwe versies blijven zoals ze zijn."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 originele bestand(en) verwijderd · $2 vrijgemaakt{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Quarantaine: $1 originele bestand(en) handmatig verwijderd ($2 GB vrijgemaakt)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

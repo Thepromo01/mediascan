@@ -704,9 +704,26 @@
   "Library & subtitles": "Bibliotek og undertekster",
   "Connections": "Tilkoblinger",
   "Storage": "Lagring",
-  "Account": "Konto"
+  "Account": "Konto",
+  "Delete all": "Slett alle",
+  "Delete permanently": "Slett permanent"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Slette $1 original(er) permanent? Dette kan ikke angres. De nye versjonene blir som de er."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 original(er) slettet · $2 frigjort{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Karantene: $1 original(er) slettet manuelt ($2 GB frigjort)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

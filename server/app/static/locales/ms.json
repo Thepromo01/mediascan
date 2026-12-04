@@ -704,9 +704,26 @@
   "Library & subtitles": "Pustaka & sari kata",
   "Connections": "Sambungan",
   "Storage": "Storan",
-  "Account": "Akaun"
+  "Account": "Akaun",
+  "Delete all": "Padam semua",
+  "Delete permanently": "Padam secara kekal"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Padam $1 fail asal secara kekal? Ini tidak boleh dibuat asal. Versi baharu kekal seperti sedia ada."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 fail asal dipadam · $2 dibebaskan{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Kuarantin: $1 fail asal dipadam secara manual ($2 GB dibebaskan)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

@@ -1,5 +1,13 @@
 # Changelog
 
+## After 1.0.2 (no new version number: workers and the `edge` image pick these up by themselves)
+
+- Quarantine: **Delete all** and **Delete permanently** (for a selection) free disk space at once
+  instead of waiting for the keep time. The new versions stay; this cannot be undone.
+- Subtitles: a styled English track (typesetting, karaoke, one line per frame) is cleaned before it is
+  translated, or skipped in favour of the speech; a too-long prompt no longer switches model thinking
+  back on; repeat-limit and context errors retry at once instead of waiting for minutes.
+
 ## 1.0.2
 
 **Jellyfin and Emby**

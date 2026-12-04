@@ -704,9 +704,26 @@
   "Library & subtitles": "Kitaplık ve altyazılar",
   "Connections": "Bağlantılar",
   "Storage": "Depolama",
-  "Account": "Hesap"
+  "Account": "Hesap",
+  "Delete all": "Tümünü sil",
+  "Delete permanently": "Kalıcı olarak sil"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "$1 orijinal kalıcı olarak silinsin mi? Bu geri alınamaz. Yeni sürümler olduğu gibi kalır."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 orijinal silindi · $2 boşaltıldı{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Karantina: $1 orijinal elle silindi ($2 GB boşaltıldı)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

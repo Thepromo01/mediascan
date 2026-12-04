@@ -704,9 +704,26 @@
   "Library & subtitles": "Biblioteka i titlovi",
   "Connections": "Veze",
   "Storage": "Skladište",
-  "Account": "Račun"
+  "Account": "Račun",
+  "Delete all": "Izbriši sve",
+  "Delete permanently": "Izbriši trajno"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Trajno izbrisati originale ($1)? Ovo se ne može poništiti. Nove verzije ostaju kakve jesu."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "Izbrisano originala: $1 · oslobođeno $2{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Karantin: ručno izbrisano originala: $1 (oslobođeno $2 GB)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

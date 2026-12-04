@@ -704,9 +704,26 @@
   "Library & subtitles": "Βιβλιοθήκη & υπότιτλοι",
   "Connections": "Συνδέσεις",
   "Storage": "Αποθήκευση",
-  "Account": "Λογαριασμός"
+  "Account": "Λογαριασμός",
+  "Delete all": "Διαγραφή όλων",
+  "Delete permanently": "Οριστική διαγραφή"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Οριστική διαγραφή $1 πρωτοτύπων; Δεν μπορεί να αναιρεθεί. Οι νέες εκδόσεις μένουν ως έχουν."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 πρωτότυπα διαγράφηκαν · ελευθερώθηκαν $2{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Καραντίνα: $1 πρωτότυπα διαγράφηκαν χειροκίνητα (ελευθερώθηκαν $2 GB)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

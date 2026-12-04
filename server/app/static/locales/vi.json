@@ -704,9 +704,26 @@
   "Library & subtitles": "Thư viện & phụ đề",
   "Connections": "Kết nối",
   "Storage": "Lưu trữ",
-  "Account": "Tài khoản"
+  "Account": "Tài khoản",
+  "Delete all": "Xóa tất cả",
+  "Delete permanently": "Xóa vĩnh viễn"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Xóa vĩnh viễn $1 bản gốc? Không thể hoàn tác. Các phiên bản mới vẫn giữ nguyên."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "Đã xóa $1 bản gốc · giải phóng $2{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Cách ly: đã xóa thủ công $1 bản gốc (giải phóng $2 GB)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

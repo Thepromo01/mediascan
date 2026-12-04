@@ -704,9 +704,26 @@
   "Library & subtitles": "کتابخانه و زیرنویس‌ها",
   "Connections": "اتصال‌ها",
   "Storage": "ذخیره‌سازی",
-  "Account": "حساب"
+  "Account": "حساب",
+  "Delete all": "حذف همه",
+  "Delete permanently": "حذف دائمی"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "$1 فایل اصلی برای همیشه حذف شود؟ این کار قابل بازگشت نیست. نسخه‌های جدید همان‌طور می‌مانند."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 فایل اصلی حذف شد · $2 آزاد شد{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "قرنطینه: $1 فایل اصلی دستی حذف شد ($2 گیگابایت آزاد شد)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

@@ -704,9 +704,26 @@
   "Library & subtitles": "Pirtûkxane & binnivîs",
   "Connections": "Girêdan",
   "Storage": "Hilanîn",
-  "Account": "Hesab"
+  "Account": "Hesab",
+  "Delete all": "Hemûyan jê bibe",
+  "Delete permanently": "Bi temamî jê bibe"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "$1 pelên orîjînal bi temamî werin jêbirin? Ev nayê vegerandin. Guhertoyên nû wek xwe dimînin."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 pelên orîjînal hatin jêbirin · $2 hat valakirin{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Karantîn: $1 pelên orîjînal bi destan hatin jêbirin ($2 GB hat valakirin)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

@@ -704,9 +704,26 @@
   "Library & subtitles": "Biblioteka i napisy",
   "Connections": "Połączenia",
   "Storage": "Przechowywanie",
-  "Account": "Konto"
+  "Account": "Konto",
+  "Delete all": "Usuń wszystko",
+  "Delete permanently": "Usuń trwale"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Usunąć trwale oryginały ($1)? Tego nie można cofnąć. Nowe wersje pozostają bez zmian."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "Usunięto oryginały: $1 · zwolniono $2{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Kwarantanna: ręcznie usunięto oryginały: $1 (zwolniono $2 GB)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

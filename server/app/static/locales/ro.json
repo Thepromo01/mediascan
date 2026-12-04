@@ -704,9 +704,26 @@
   "Library & subtitles": "Bibliotecă și subtitrări",
   "Connections": "Conexiuni",
   "Storage": "Stocare",
-  "Account": "Cont"
+  "Account": "Cont",
+  "Delete all": "Șterge tot",
+  "Delete permanently": "Șterge definitiv"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Ștergi definitiv $1 original(e)? Acțiunea nu poate fi anulată. Versiunile noi rămân așa cum sunt."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 original(e) șters(e) · $2 eliberați{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Carantină: $1 original(e) șters(e) manual ($2 GB eliberați)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

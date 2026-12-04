@@ -704,9 +704,26 @@
   "Library & subtitles": "ቤተ-መጻሕፍቲ & ንኡስ ጽሑፋት",
   "Connections": "ርክባት",
   "Storage": "ዕቃበ",
-  "Account": "ሕሳብ"
+  "Account": "ሕሳብ",
+  "Delete all": "ኩሉ ሰርዝ",
+  "Delete permanently": "ንሓዋሩ ሰርዝ"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "$1 መበቆላዊ ፋይላት ንሓዋሩ ይሰረዙ? እዚ ክምለስ ኣይክእልን። ሓደስቲ ስሪታት ከምዘለዉዎ ይተርፉ።"
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 መበቆላዊ ፋይላት ተሰሪዞም · $2 ነጻ ኮይኑ{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "ኳራንቲን: $1 መበቆላዊ ፋይላት ብኢድ ተሰሪዞም ($2 GB ነጻ ኮይኑ)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

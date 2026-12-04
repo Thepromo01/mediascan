@@ -704,9 +704,26 @@
   "Library & subtitles": "Pustaka & subtitle",
   "Connections": "Koneksi",
   "Storage": "Penyimpanan",
-  "Account": "Akun"
+  "Account": "Akun",
+  "Delete all": "Hapus semua",
+  "Delete permanently": "Hapus permanen"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Hapus $1 file asli secara permanen? Ini tidak dapat dibatalkan. Versi baru tetap seperti adanya."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 file asli dihapus · $2 dibebaskan{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Karantina: $1 file asli dihapus manual ($2 GB dibebaskan)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

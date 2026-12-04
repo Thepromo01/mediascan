@@ -704,9 +704,26 @@
   "Library & subtitles": "Библиотека и субтитри",
   "Connections": "Връзки",
   "Storage": "Съхранение",
-  "Account": "Акаунт"
+  "Account": "Акаунт",
+  "Delete all": "Изтрий всички",
+  "Delete permanently": "Изтрий окончателно"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Да се изтрият ли окончателно $1 оригинал(а)? Това не може да се отмени. Новите версии остават както са."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 оригинал(а) изтрити · $2 освободени{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Карантина: $1 оригинал(а) изтрити ръчно ($2 GB освободени)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

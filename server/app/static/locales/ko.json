@@ -704,9 +704,26 @@
   "Library & subtitles": "라이브러리 및 자막",
   "Connections": "연결",
   "Storage": "저장 공간",
-  "Account": "계정"
+  "Account": "계정",
+  "Delete all": "모두 삭제",
+  "Delete permanently": "영구 삭제"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "원본 $1개를 영구 삭제할까요? 되돌릴 수 없습니다. 새 버전은 그대로 유지됩니다."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "원본 $1개 삭제됨 · $2 확보{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "격리: 원본 $1개를 수동으로 삭제함 ($2 GB 확보)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

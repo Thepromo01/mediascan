@@ -704,9 +704,26 @@
   "Library & subtitles": "लाइब्रेरी और उपशीर्षक",
   "Connections": "कनेक्शन",
   "Storage": "स्टोरेज",
-  "Account": "खाता"
+  "Account": "खाता",
+  "Delete all": "सभी हटाएँ",
+  "Delete permanently": "स्थायी रूप से हटाएँ"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "$1 मूल फ़ाइलें स्थायी रूप से हटाएँ? इसे वापस नहीं किया जा सकता। नए संस्करण जैसे हैं वैसे रहेंगे।"
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 मूल फ़ाइलें हटाई गईं · $2 खाली हुआ{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "क्वारंटीन: $1 मूल फ़ाइलें हाथ से हटाई गईं ($2 GB खाली हुआ)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

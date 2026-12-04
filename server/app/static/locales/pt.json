@@ -704,9 +704,26 @@
   "Library & subtitles": "Biblioteca e legendas",
   "Connections": "Ligações",
   "Storage": "Armazenamento",
-  "Account": "Conta"
+  "Account": "Conta",
+  "Delete all": "Eliminar tudo",
+  "Delete permanently": "Eliminar definitivamente"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Eliminar definitivamente $1 original(is)? Isto não pode ser desfeito. As novas versões ficam como estão."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 original(is) eliminado(s) · $2 libertados{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Quarentena: $1 original(is) eliminado(s) à mão ($2 GB libertados)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

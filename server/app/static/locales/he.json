@@ -704,9 +704,26 @@
   "Library & subtitles": "ספרייה וכתוביות",
   "Connections": "חיבורים",
   "Storage": "אחסון",
-  "Account": "חשבון"
+  "Account": "חשבון",
+  "Delete all": "מחק הכול",
+  "Delete permanently": "מחק לצמיתות"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "למחוק $1 קובצי מקור לצמיתות? לא ניתן לבטל פעולה זו. הגרסאות החדשות נשארות כפי שהן."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 קובצי מקור נמחקו · $2 התפנו{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "הסגר: $1 קובצי מקור נמחקו ידנית ($2 GB התפנו)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

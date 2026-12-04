@@ -1313,6 +1313,36 @@ def quarantine(q: str = '', limit: int = 100, offset: int = 0, sort: str = '', d
     return {'rows': [dict(r, expires=(r['created'] or 0) + keep) for r in rows], 'total': total}
 
 
+def _quar_remove(r):
+    """Deletes one held original for good. Only ever touches a path inside the quarantine folder."""
+    p = os.path.abspath(r['qpath'])
+    if not any(p.startswith(os.path.abspath(d) + os.sep) for d in (QUAR, QUAR_OLD)):
+        raise OSError(f'{p} is outside the quarantine folder')
+    if os.path.isdir(p): shutil.rmtree(p)          # DVD/Blu-ray folder
+    elif os.path.exists(p): os.remove(p)
+    db.x("UPDATE quarantine SET state='deleted' WHERE id=?", (r['id'],))
+
+
+@app.post('/api/quarantine/delete', dependencies=[Depends(require_user)])
+def quarantine_delete(b: dict = Depends(jbody)):
+    """Delete held originals permanently to free disk space: the given ids, or everything (that matches q) with all."""
+    where, args = ["state='held'"], []
+    if b.get('all') is True:
+        if b.get('q'): w, a = _q_like('orig_rel', str(b['q'])); where.append(w); args += a
+    else:
+        ids = [int(i) for i in (b.get('ids') or [])][:1000]
+        if not ids: return {'n': 0, 'freed': 0, 'errors': []}
+        where.append(f"id IN ({','.join('?' * len(ids))})"); args += ids
+    n = freed = 0; errors = []
+    for r in db.q(f"SELECT id, qpath, size, orig_rel FROM quarantine WHERE {' AND '.join(where)}", args):
+        try: _quar_remove(r); n += 1; freed += r['size'] or 0
+        except OSError as e: errors.append(f"{os.path.basename(r['orig_rel'])}: {e}")
+    if n: db.event(f'Quarantine: {n} original(s) deleted by hand ({freed / 1e9:.1f} GB freed)')
+    if errors: db.event(f'Quarantine: deleting failed for {len(errors)} original(s): {errors[0]}', 'error')
+    ov_dirty()
+    return {'n': n, 'freed': freed, 'errors': errors[:20]}
+
+
 def restore(qid: int):
     r = db.q("SELECT * FROM quarantine WHERE id=? AND state='held'", (qid,), one=True)
     if not r: raise HTTPException(404)
@@ -1936,13 +1966,10 @@ def purge_quarantine():
     total = sum(r['size'] for r in held)
     for r in held:
         if time.time() - r['created'] <= days * 86400 and total <= cap: continue
-        try:
-            if os.path.isdir(r['qpath']): shutil.rmtree(r['qpath'])          # DVD/Blu-ray folder
-            elif os.path.exists(r['qpath']): os.remove(r['qpath'])
+        try: _quar_remove(r)
         except OSError as e:
             db.event(f'Quarantine cleanup failed: {e}', 'error'); continue
         total -= r['size']
-        db.x("UPDATE quarantine SET state='deleted' WHERE id=?", (r['id'],))
 
 
 _cmp_purge = {'t': 0}

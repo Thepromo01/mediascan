@@ -704,9 +704,26 @@
   "Library & subtitles": "Bibliotek & undertexter",
   "Connections": "Anslutningar",
   "Storage": "Lagring",
-  "Account": "Konto"
+  "Account": "Konto",
+  "Delete all": "Radera alla",
+  "Delete permanently": "Radera permanent"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "Radera $1 original permanent? Det går inte att ångra. De nya versionerna är kvar som de är."
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "$1 original raderade · $2 frigjort{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "Karantän: $1 original raderade för hand ($2 GB frigjort)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",

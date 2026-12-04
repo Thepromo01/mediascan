@@ -704,9 +704,26 @@
   "Library & subtitles": "คลังและคำบรรยาย",
   "Connections": "การเชื่อมต่อ",
   "Storage": "พื้นที่จัดเก็บ",
-  "Account": "บัญชี"
+  "Account": "บัญชี",
+  "Delete all": "ลบทั้งหมด",
+  "Delete permanently": "ลบถาวร"
  },
  "rx": [
+  [
+   "^Delete (\\d+) original\\(s\\) permanently\\? This cannot be undone\\. The new versions stay as they are\\.$",
+   "",
+   "ลบไฟล์ต้นฉบับ $1 รายการอย่างถาวรหรือไม่ การดำเนินการนี้ย้อนกลับไม่ได้ เวอร์ชันใหม่จะยังคงอยู่เหมือนเดิม"
+  ],
+  [
+   "^([\\d.,]+) original\\(s\\) deleted · (.+?) freed(.*)$",
+   "",
+   "ลบไฟล์ต้นฉบับ $1 รายการแล้ว · คืนพื้นที่ $2{w:$3}"
+  ],
+  [
+   "^Quarantine: (\\d+) original\\(s\\) deleted by hand \\((\\S+) GB freed\\)$",
+   "",
+   "กักกัน: ลบไฟล์ต้นฉบับ $1 รายการด้วยตนเอง (คืนพื้นที่ $2 GB)"
+  ],
   [
    "^(· )?start( · | )?(\\d+%)?( ·)?$",
    "",
