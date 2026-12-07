@@ -5,7 +5,7 @@ Subtitle pipeline of the MediaScan worker (loaded by worker.py).
 - Fallback: Whisper (English from the audio, or translated from another language) and translation with a local Ollama model
 - Writes <video>.<lang>.srt (UTF-8) next to the video. Never modifies the video itself.
 """
-import os, sys, re, glob, json, time, struct, shutil, subprocess, tempfile, wave, datetime, math
+import os, sys, re, glob, json, time, struct, shutil, hashlib, subprocess, tempfile, wave, datetime, math
 import urllib.request, urllib.error, urllib.parse
 
 IS_WIN = os.name == 'nt'
@@ -727,7 +727,26 @@ def ollama_translate_multi(subs, langs, cfg, batch=25):
 
 
 # ------------------------------------------------------------------ main logic per video
-def process(video, cfg, osub, out_dir, want, report, rel=None):
+def upgradable(video, out_dir, want, upgrade):
+    """Languages of an upgrade check ({lang: sha1} from the server) whose file is still exactly the machine-made subtitle
+    MediaScan wrote. Only those may be overwritten, and only by a human-made subtitle."""
+    stem = os.path.splitext(os.path.basename(video))[0]
+    out = []
+    for lang, digest in (upgrade or {}).items():
+        if lang not in LANG_NAME or lang not in want: continue
+        p = os.path.join(out_dir or os.path.dirname(video), f'{stem}.{lang}.srt')
+        try:
+            with open(p, 'rb') as f: same = hashlib.sha1(f.read()).hexdigest() == digest
+        except OSError:
+            same = False
+        if same: out.append(lang)
+        else: log(f'  {lang.upper()}: the subtitle was changed or removed since MediaScan made it - left alone')
+    return out
+
+
+def process(video, cfg, osub, out_dir, want, report, rel=None, upgrade=None):
+    """Make the missing subtitles of one video. upgrade = {lang: sha1}: also look on OpenSubtitles for a human-made
+    version of these machine-made subtitles (see upgradable); for those languages nothing is made by machine."""
     global _TITLE
     log(f'=== {os.path.basename(video)}')
     rel = rel or os.path.basename(video)
@@ -741,8 +760,10 @@ def process(video, cfg, osub, out_dir, want, report, rel=None):
     info = probe(video)
     have, emb_text, side = existing_langs(video, info)
     missing = [l for l in want if l not in have]
-    log(f'  present: {sorted(have) or "-"}  missing: {missing or "-"}')
-    if not missing: return
+    upg = [l for l in upgradable(video, out_dir, want, upgrade) if l not in missing]
+    log(f'  present: {sorted(have) or "-"}  missing: {missing or "-"}' +
+        (f'  looking for a human-made version of: {upg}' if upg else ''))
+    if not missing and not upg: return
     stem = os.path.splitext(os.path.basename(video))[0]
     target_dir = out_dir or os.path.dirname(video)
     os.makedirs(target_dir, exist_ok=True)
@@ -794,25 +815,26 @@ def process(video, cfg, osub, out_dir, want, report, rel=None):
                 with open(p, 'w', encoding='utf-8') as f: f.write(srt.compose(cues))
             return p
 
-        def write(lang, subs, source, score):
+        def write(lang, subs, source, score, machine=False):
             p = os.path.join(target_dir, f'{stem}.{lang}.srt')
             with open(p, 'w', encoding='utf-8', newline='\n') as f: f.write(srt.compose(subs, reindex=True))
-            log(f'  -> {lang.upper()} saved ({source}, timing score {score:.2f})')
-            report.append({'video': video, 'lang': lang, 'source': source, 'score': round(score, 3), 'cues': len(subs)})
+            log(f'  -> {lang.upper()} saved ({source}, timing score {score:.2f})' + (' - replaces the machine-made one' if lang in upg else ''))
+            report.append({'video': video, 'lang': lang, 'source': source, 'score': round(score, 3), 'cues': len(subs),
+                           'machine': machine, 'upgraded': lang in upg})
 
-        # 1) OpenSubtitles
-        CHECK(); got = {}
+        # 1) OpenSubtitles (missing languages, plus the machine-made ones of an upgrade check)
+        CHECK(); got = {}; look = missing + upg
         if not osub.exhausted and not osub.disabled:
             meta = parse_name(rel); mh = OpenSubs.moviehash(video)
             cands = []
             try:
                 if mh:
-                    cands = osub.search(missing, mhash=mh)
+                    cands = osub.search(look, mhash=mh)
                     cands = [c for c in cands if c['attributes'].get('moviehash_match')]
-                cands += osub.search(missing, query=meta['query'], year=meta['year'], season=meta['season'], episode=meta['episode'])
+                cands += osub.search(look, query=meta['query'], year=meta['year'], season=meta['season'], episode=meta['episode'])
             except Exception as e:
                 log(f'  search failed: {e}')
-            for lang in missing:
+            for lang in look:
                 lc = [c for c in cands if c['attributes'].get('language') == lang
                       and not c['attributes'].get('machine_translated') and not c['attributes'].get('ai_translated')]
                 lc.sort(key=lambda c: (not c['attributes'].get('moviehash_match'), bool(c['attributes'].get('hearing_impaired')),
@@ -853,6 +875,7 @@ def process(video, cfg, osub, out_dir, want, report, rel=None):
                     log('    timing does not match (different film version?) - next candidate')
             if osub.remaining is not None: log(f'  (OpenSubtitles downloads left today: {osub.remaining})')
         for lang, (subs, how, sc) in got.items(): write(lang, subs, how, sc)
+        if upg: log(f"  human-made version found for: {[l for l in upg if l in got] or '-'}")
         if osub.exhausted and any(l not in got for l in missing):
             log('  limit reached: missing languages will be searched again later (no machine translation now)')
             return
@@ -880,13 +903,15 @@ def process(video, cfg, osub, out_dir, want, report, rel=None):
             log('  Whisper running on the GPU...')
             wsubs, spoken = whisper_srt(wav, cfg, (aud.get('tags') or {}).get('language'))
             if 'en' in still:
-                write('en', wsubs, 'Whisper (' + ('transcription' if spoken == 'en' else f'translated from {spoken}') + ')', evaluate(wsubs, get_ref())[0])
+                write('en', wsubs, 'Whisper (' + ('transcription' if spoken == 'en' else f'translated from {spoken}') + ')', evaluate(wsubs, get_ref())[0],
+                      machine=True)
             if not en: en = wsubs
         # 3) translate
         todo = [l for l in still if l != 'en']
         if todo:
             CHECK(); res = ollama_translate_multi(en, todo, cfg)
             for lang in todo:
-                write(lang, res[lang], f'translated from English ({_tr(cfg, 'ollama_model', DEFAULT_MODEL)})', evaluate(res[lang], get_ref())[0])
+                write(lang, res[lang], f'translated from English ({_tr(cfg, 'ollama_model', DEFAULT_MODEL)})', evaluate(res[lang], get_ref())[0],
+                      machine=True)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

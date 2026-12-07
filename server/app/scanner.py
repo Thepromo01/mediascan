@@ -1,5 +1,5 @@
 """Scan the library (read-only) and plan which jobs are needed."""
-import os, re, json, time, subprocess, threading
+import os, re, json, time, hashlib, subprocess, threading
 from . import db
 from .langs import EMB, SIDE
 
@@ -329,7 +329,81 @@ def _plan_jobs():
         if f['plan'] not in ('error', 'disc') and f['id'] not in has_sub and any(l not in json.loads(f['subs_have'] or '[]') for l in langs):
             sub.append((f['id'], 'subs', 'queued', 0, now))
     db.xmany('INSERT INTO jobs(file_id,kind,status,priority,created) VALUES(?,?,?,?,?)', enc + sub)
+    plan_sub_upgrades(now, set(langs))
     return len(enc), len(sub)
+
+
+# ------------------------------------------------------------------ machine-made subtitles: look again for a human-made one
+# A subtitle MediaScan made itself (Whisper, or translated by the language model) counts as present, so nothing else ever
+# replaces it. Every SUBS_UPGRADE_DAYS days (0 = off) its job goes back to the queue as a short check: the worker searches
+# OpenSubtitles for those languages only and, when it finds a human-made subtitle whose timing fits, overwrites
+# MediaScan's own file. Nothing is made by machine in such a check. A file that is no longer exactly what MediaScan wrote
+# (someone replaced, edited or removed it) is left alone for good.
+UPGRADE_DAYS = float(os.environ.get('SUBS_UPGRADE_DAYS', '14') or 0)
+UPGRADE_MAX_CHECKS = 12              # then stop: a subtitle that has not appeared in ~6 months rarely appears later
+UPGRADE_BATCH = 300                  # checks queued per planning run, oldest first (spreads the first big round)
+_MACHINE_SOURCES = ('whisper', 'translated', 'vertaald')   # 'vertaald uit Engels': results from before the English messages
+
+
+def machine_made(m):
+    """Is this entry of a job's 'made' list a machine-made subtitle? Newer workers say so; older results by their source."""
+    if 'machine' in m: return bool(m['machine'])
+    return str(m.get('source') or '').strip().lower().startswith(_MACHINE_SOURCES)
+
+
+def sub_path(rel, lang):
+    """Where MediaScan saves the subtitle of this video in this language (same rule as the worker)."""
+    return os.path.splitext(os.path.join(MEDIA, rel))[0] + f'.{lang}.srt'
+
+
+def file_sha1(path):
+    try:
+        with open(path, 'rb') as f: return hashlib.sha1(f.read()).hexdigest()
+    except OSError:
+        return None
+
+
+def plan_sub_upgrades(now=None, langs=None):
+    """Put done subtitle jobs with machine-made subtitles back in the queue as an upgrade check. Returns how many."""
+    if UPGRADE_DAYS <= 0: return 0
+    now = now or time.time()
+    if langs is None: langs = {l.strip() for l in db.setting('langs').split(',') if l.strip()}
+    rows = db.q("SELECT j.id, j.result, j.finished, f.rel FROM jobs j JOIN files f ON f.id=j.file_id WHERE j.kind='subs' AND "
+                "j.status='done' AND f.gone=0 AND j.finished<? AND j.result LIKE '%\"made\"%' ORDER BY j.finished",
+                (now - UPGRADE_DAYS * 86400,))
+    queued, keep = [], []
+    for r in rows:
+        if len(queued) >= UPGRADE_BATCH: break
+        try: res = json.loads(r['result'] or '{}')
+        except ValueError: continue
+        if int(res.get('checks') or 0) >= UPGRADE_MAX_CHECKS: continue
+        made = [m for m in res.get('made') or [] if isinstance(m, dict)]
+        upgrade, changed = {}, False
+        for m in made:
+            lang = str(m.get('lang') or '')
+            if m.get('left_alone') or not machine_made(m) or lang not in langs: continue
+            digest = file_sha1(sub_path(r['rel'], lang))
+            if not m.get('sha1') and digest:
+                # result from before the checksums: trust the file only if nobody touched it after the job finished
+                try: untouched = os.path.getmtime(sub_path(r['rel'], lang)) <= (r['finished'] or 0) + 600
+                except OSError: untouched = False
+                if untouched: m['sha1'] = digest; changed = True
+            if digest and digest == m.get('sha1'):
+                upgrade[lang] = digest
+            else:
+                m['left_alone'] = True; changed = True          # replaced, edited or removed by someone else
+        if upgrade:
+            res['made'] = made; res['upgrade'] = upgrade
+            queued.append((json.dumps(res), r['id']))
+        elif changed:
+            res['made'] = made
+            keep.append((json.dumps(res), r['id']))
+    with db.tx() as c:
+        c.executemany("UPDATE jobs SET status='queued', priority=0, progress=0, attempts=0, not_before=0, finished=NULL, worker=NULL, "
+                      "stage=NULL, message='checking for a human-made subtitle', result=? WHERE id=? AND status='done'", queued)
+        c.executemany("UPDATE jobs SET result=? WHERE id=? AND status='done'", keep)
+    if queued: db.event(f'{len(queued)} machine-made subtitle(s) queued for a check for a human-made version')
+    return len(queued)
 
 
 DISC_RE = re.compile(r'^(.*?)/(video_ts|bdmv)(/|$)', re.I)

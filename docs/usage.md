@@ -126,6 +126,14 @@ the subtitle again with priority; subtitles it did not make (embedded tracks, yo
 The subtitles are saved next to the video as `Movie (2020).nl.srt`, so Plex picks them up
 automatically. Subtitles embedded in the video count as present.
 
+A subtitle MediaScan made itself (Whisper or a translation) is not the end of it. Human-made subtitles
+often appear on OpenSubtitles weeks after a release, so every 14 days such a subtitle's job goes back
+to the queue as a short check: the worker searches OpenSubtitles for those languages only and, when a
+human-made subtitle with matching timing turns up, replaces MediaScan's own file with it. A check never
+makes anything by machine, and after 12 checks (about six months) MediaScan stops looking. A file that
+was changed, replaced or removed since MediaScan made it is always left alone. Set `SUBS_UPGRADE_DAYS`
+on the container to change the interval, or to `0` to switch the checks off.
+
 OpenSubtitles has a daily download limit. When it's reached, the remaining jobs wait and continue
 the next day.
 

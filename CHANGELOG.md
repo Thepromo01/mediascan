@@ -2,6 +2,11 @@
 
 ## After 1.0.2 (no new version number: workers and the `edge` image pick these up by themselves)
 
+- Subtitles: a machine-made subtitle (Whisper or a translation) is checked again for a human-made
+  version on OpenSubtitles every 14 days, up to 12 times, and replaced when one with matching timing
+  turns up. Only a file that is still exactly what MediaScan wrote is ever replaced (checksum); a file
+  someone changed or removed is left alone. `SUBS_UPGRADE_DAYS` sets the interval (`0` = off).
+
 - Quarantine: **Delete all** and **Delete permanently** (for a selection) free disk space at once
   instead of waiting for the keep time. The new versions stay; this cannot be undone.
 - Subtitles: a styled English track (typesetting, karaoke, one line per frame) is cleaned before it is

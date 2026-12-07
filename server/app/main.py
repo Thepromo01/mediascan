@@ -1760,7 +1760,7 @@ def next_job(b: dict = Depends(wbody)):
         if only:
             if not ids: ids = [-1]
             extra, eargs = ' AND j.id IN (%s)' % ','.join('?' * len(ids)), ids
-        r = db.q("SELECT j.id, j.file_id, j.kind, f.rel, f.size, f.width, f.height, f.hdr, f.category FROM jobs j JOIN files f ON f.id=j.file_id "
+        r = db.q("SELECT j.id, j.file_id, j.kind, j.result, f.rel, f.size, f.width, f.height, f.hdr, f.category FROM jobs j JOIN files f ON f.id=j.file_id "
                  "WHERE j.kind=? AND j.status='queued' AND f.gone=0 AND j.not_before<? AND (?=0 OR COALESCE(f.width,0)<=?) AND COALESCE(j.cpu,0)=?" + extra +
                  " ORDER BY j.priority DESC, f.est_save DESC, j.id LIMIT 1",
                  [kind, time.time(), wlim, wlim, cpu] + eargs, one=True)
@@ -1773,6 +1773,11 @@ def next_job(b: dict = Depends(wbody)):
         if only and not db.q("SELECT 1 FROM jobs WHERE status='queued' AND id IN (%s) LIMIT 1" % ','.join('?' * len(ids)), ids, one=True):
             _only_done(kind)                          # the last one from the selection was handed out: pause afterwards
     d = dict(r)
+    prev_result = d.pop('result')
+    try: upgrade = (json.loads(prev_result or '{}') or {}).get('upgrade') if kind == 'subs' else None
+    except ValueError: upgrade = None
+    if isinstance(upgrade, dict) and upgrade:
+        d['upgrade'] = upgrade             # {lang: sha1}: only replace these machine-made files, and only by a human-made one
     vf = scanner.vfloor(d.pop('width'), d.pop('height'), d.pop('hdr'), d.pop('category'), r['rel'])
     rule = scanner.rule_for(r['rel']) or {}
     num = lambda v, dflt: float(v) if v not in (None, '') else dflt
@@ -1844,17 +1849,33 @@ def done(b: dict = Depends(wbody)):
             db.x("DELETE FROM compares WHERE file_id=? AND status='planned'", (j['file_id'],))   # nothing replaced: nothing to compare
     else:
         made = [m for m in res.get('made', []) if isinstance(m, dict) and re.match(r'^[a-z]{2}$', str(m.get('lang', '')))]
-        f = db.q('SELECT subs_have FROM files WHERE id=?', (j['file_id'],), one=True)
+        f = db.q('SELECT rel, subs_have FROM files WHERE id=?', (j['file_id'],), one=True)
         have = set(json.loads(f['subs_have'] or '[]')) | {m['lang'] for m in made}
         db.x('UPDATE files SET subs_have=? WHERE id=?', (json.dumps(sorted(have)), j['file_id']))
-        try: prev = [m for m in (json.loads(j['result'] or '{}').get('made') or []) if isinstance(m, dict)]     # earlier runs of this job
-        except ValueError: prev = []
+        for m in made:      # checksum of the file as written: an upgrade check only ever replaces exactly this file
+            digest = scanner.file_sha1(scanner.sub_path(f['rel'], m['lang']))
+            if digest: m['sha1'] = digest
+        try: prev_res = json.loads(j['result'] or '{}') or {}       # earlier runs of this job
+        except ValueError: prev_res = {}
+        prev = [m for m in (prev_res.get('made') or []) if isinstance(m, dict)]
         new_langs = {m['lang'] for m in made}
         all_made = [m for m in prev if m.get('lang') not in new_langs] + made
+        out = {'made': all_made}
+        checks = int(prev_res.get('checks') or 0) + (1 if prev_res.get('upgrade') else 0)
+        if checks: out['checks'] = checks
+        up = [m['lang'] for m in made if m['lang'] in (prev_res.get('upgrade') or {})]
+        if up: db.event(f"Human-made subtitle found ({', '.join(l.upper() for l in up)}), replaces the machine-made one: {_base(f['rel'])}")
         db.x('UPDATE jobs SET status=?, finished=?, progress=100, result=?, message=? WHERE id=?',
-             ('done' if all_made else 'not-found', now, json.dumps({'made': all_made}), msg, jid))
+             ('done' if all_made else 'not-found', now, json.dumps(out), msg, jid))
     ov_dirty()
     return {'ok': True}
+
+
+def _upgrade_check(j):
+    """Is this subtitle job a check for a human-made version of MediaScan's own machine-made subtitles?"""
+    if j['kind'] != 'subs': return False
+    try: return bool((json.loads(j['result'] or '{}') or {}).get('upgrade'))
+    except ValueError: return False
 
 
 @app.post('/api/worker/fail', dependencies=[Depends(require_worker)])
@@ -1869,6 +1890,11 @@ def fail(b: dict = Depends(wbody)):
              (time.time() + min(delay, 86400), msg, jid))
     elif j['attempts'] < 3 and not b.get('final'):     # final: the worker knows a retry gives the same result
         db.x("UPDATE jobs SET status='queued', worker=NULL, not_before=?, message=? WHERE id=?", (time.time() + 600, msg, jid))
+    elif _upgrade_check(j):
+        # a failed check for a human-made subtitle: the machine-made subtitles are still there, so the job stays done
+        res = json.loads(j['result']); res.pop('upgrade', None); res['checks'] = int(res.get('checks') or 0) + 1
+        db.x("UPDATE jobs SET status='done', stage=NULL, finished=?, message=?, result=? WHERE id=?",
+             (time.time(), f'check for a human-made subtitle failed: {msg}'[:500], json.dumps(res), jid))
     else:
         db.x("UPDATE jobs SET status='failed', stage=NULL, finished=?, message=? WHERE id=?", (time.time(), msg, jid))
     f = db.q('SELECT rel FROM files WHERE id=?', (j['file_id'],), one=True)

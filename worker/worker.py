@@ -933,8 +933,9 @@ def subs_job(job):
     ctx.report(5, 'subtitles', 'start', force=True)
     want = [l.strip() for l in job['settings']['langs'].split(',') if l.strip()]
     report = []
-    S.process(nas(job['rel']), _subs['cfg'], _subs['osub'], None, want, report, rel=job['rel'])
-    made = [{'lang': r['lang'], 'source': r['source'], 'score': r['score']} for r in report]
+    upgrade = job.get('upgrade') if isinstance(job.get('upgrade'), dict) else None   # check for a human-made version
+    S.process(nas(job['rel']), _subs['cfg'], _subs['osub'], None, want, report, rel=job['rel'], upgrade=upgrade)
+    made = [{'lang': r['lang'], 'source': r['source'], 'score': r['score'], 'machine': bool(r.get('machine'))} for r in report]
     if _subs['osub'].exhausted:
         return 'limit', {'made': made}
     return 'done', {'made': made}

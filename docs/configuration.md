@@ -20,6 +20,7 @@ Set these under `environment:` in `docker-compose.yml`.
 | `EMBY_URL`, `EMBY_KEY` | *(empty)* | Emby connection (address and API key), as an alternative to entering it in Settings. |
 | `SLOW_MS` | `1000` | API requests slower than this many milliseconds are logged as `slow request: ...` (see `docker compose logs`). |
 | `TRUST_PROXY` | `1` | Trust `X-Forwarded-Proto` from a reverse proxy on the host or a Docker network (for Secure cookies and HSTS). Set to `0` to ignore it. |
+| `SUBS_UPGRADE_DAYS` | `14` | How often (in days) a machine-made subtitle is checked again for a human-made version on OpenSubtitles, up to 12 times. `0` switches the checks off. |
 | `MEDIA_ROOT` | `/media` | Media folder inside the container. Normally you don't need to change it. |
 | `DB_PATH` | `/data/mediascan.db` | Database location inside the container. |
 
