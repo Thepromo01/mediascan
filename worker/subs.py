@@ -5,7 +5,7 @@ Subtitle pipeline of the MediaScan worker (loaded by worker.py).
 - Fallback: Whisper (English from the audio, or translated from another language) and translation with a local Ollama model
 - Writes <video>.<lang>.srt (UTF-8) next to the video. Never modifies the video itself.
 """
-import os, sys, re, glob, json, time, struct, shutil, hashlib, subprocess, tempfile, wave, datetime, math
+import os, sys, re, glob, json, time, struct, shutil, hashlib, subprocess, tempfile, wave, datetime, math, calendar
 import urllib.request, urllib.error, urllib.parse
 
 IS_WIN = os.name == 'nt'
@@ -65,6 +65,28 @@ def run(args, **kw):
 
 
 # ------------------------------------------------------------------ OpenSubtitles
+def quota_reset(ans):
+    """When the OpenSubtitles download quota renews (epoch, UTC). Read from the answer (reset_time_utc, or
+    "renewed in HH hours and MM minutes"); without either, the next midnight UTC, when the quota renews anyway."""
+    now = time.time()
+    try:
+        d = ans if isinstance(ans, dict) else json.loads(ans)
+    except Exception:
+        d = {}
+    iso = str(d.get('reset_time_utc') or '')
+    if not iso and isinstance(ans, str):
+        m = re.search(r'"reset_time_utc"\s*:\s*"([^"]+)"', ans); iso = m.group(1) if m else ''
+    if iso:
+        try:
+            t = calendar.timegm(time.strptime(iso[:19], '%Y-%m-%dT%H:%M:%S'))
+            if now - 60 < t < now + 2 * 86400: return t + 60
+        except ValueError:
+            pass
+    m = re.search(r'(\d+)\s*hours?\s*and\s*(\d+)\s*minutes?', str(d.get('reset_time') or ans))
+    if m: return now + int(m.group(1)) * 3600 + int(m.group(2)) * 60 + 60
+    return (now // 86400 + 1) * 86400 + 60
+
+
 class OpenSubs:
     UA = 'MediaScan v4'
 
@@ -76,6 +98,7 @@ class OpenSubs:
         self.token = None
         self.remaining = None
         self.exhausted = False
+        self.reset_at = None           # epoch (UTC) when the daily download quota renews, from OpenSubtitles' own answer
         self.disabled = False          # no credentials / cannot sign in: skip searching, keep Whisper + translation
 
     def _req(self, method, path, params=None, body=None, base=None):
@@ -92,7 +115,7 @@ class OpenSubs:
                 with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h, method=method), timeout=30) as r:
                     return json.loads(r.read().decode('utf-8'))
             except urllib.error.HTTPError as e:
-                txt = e.read().decode('utf-8', 'replace')[:300]
+                full = e.read().decode('utf-8', 'replace'); txt = full[:300]
                 if e.code == 429: time.sleep(3 + attempt * 3); continue
                 if e.code == 401 and path != '/login' and self.user and not getattr(self, '_relogin', False):
                     # the session token expires after a while (or when you log in elsewhere): sign in again once
@@ -105,7 +128,7 @@ class OpenSubs:
                     url = (self.base if base is None else base) + path + (url[url.index('?'):] if '?' in url else '')
                     continue
                 if e.code == 406 and 'download' in path.lower():
-                    self.exhausted = True
+                    self.exhausted = True; self.reset_at = quota_reset(full)
                 raise RuntimeError(f'HTTP {e.code} {path}: {txt}')
             except urllib.error.URLError:
                 time.sleep(3); continue
@@ -141,7 +164,7 @@ class OpenSubs:
     def download(self, file_id):
         r = self._req('POST', '/download', body={'file_id': file_id})
         self.remaining = r.get('remaining')
-        if self.remaining is not None and self.remaining <= 0: self.exhausted = True
+        if self.remaining is not None and self.remaining <= 0: self.exhausted = True; self.reset_at = quota_reset(r)
         with urllib.request.urlopen(urllib.request.Request(r['link'], headers={'User-Agent': self.UA}), timeout=60) as f:
             data = f.read(5 * 1024 * 1024 + 1)
         if len(data) > 5 * 1024 * 1024: raise RuntimeError('subtitle file unexpectedly large')

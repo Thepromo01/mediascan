@@ -8,7 +8,7 @@ import os, re, sys, json, time, glob, shutil, socket, hashlib, threading, subpro
 import urllib.request, urllib.error
 from fractions import Fraction
 
-WORKER_VERSION = '1.0.2'
+WORKER_VERSION = '1.0.3'
 
 IS_MAC = sys.platform == 'darwin'
 OS_NAME = 'Windows' if os.name == 'nt' else ('macOS' if IS_MAC else 'Linux')
@@ -897,6 +897,19 @@ def rm_tree(path):
 
 # ------------------------------------------------------------------ subtitle job
 _subs = {'mod': None, 'osub': None, 'cfg': None}
+_quota = {'logged': 0}
+
+
+def quota_wait():
+    """True (after a short sleep) while the OpenSubtitles download quota is used up: the subtitle slot takes no jobs
+    until it renews, instead of trying every queued film against a closed quota."""
+    o = _subs['osub']
+    left = (o.reset_at or 0) - time.time() if o is not None and o.exhausted else 0
+    if left <= 0: return False
+    if _quota['logged'] != o.reset_at:
+        _quota['logged'] = o.reset_at
+        log(f"OpenSubtitles daily limit reached - subtitles wait until {time.strftime('%H:%M', time.localtime(o.reset_at))} (quota renews)")
+    time.sleep(min(60, left)); return True
 
 
 def subs_job(job):
@@ -920,7 +933,8 @@ def subs_job(job):
         S.log = fwd; S.CHECK = check
         _subs.update(mod=S, cfg=CFG)
     S = _subs['mod']
-    if _subs['osub'] is None or _subs['osub'].exhausted:
+    o = _subs['osub']
+    if o is None or (o.exhausted and time.time() >= (o.reset_at or 0)):     # a used-up quota: keep it until it renews
         o = S.OpenSubs(_subs['cfg'])
         if o.key and o.user and o.pw:
             try: o.login()
@@ -1340,6 +1354,7 @@ def slot_loop(kind, fn):
         if DRAIN['on'] and (kind == 'cpu' or not current['cpu']): time.sleep(15); continue
         if pc_in_use(): time.sleep(30); continue          # idle_only: somebody is at the keyboard
         if not media_ok(): time.sleep(30); continue       # NAS or network down: wait instead of failing the whole queue
+        if kind == 'subs' and quota_wait(): continue      # OpenSubtitles daily limit: wait for the reset
         try:
             job = call('/api/worker/next', {'name': NAME, 'kind': 'encode' if is_enc else kind, 'max_height': MAX_HEIGHT, 'cpu': kind == 'cpu'})
         except Exception as e:
@@ -1364,7 +1379,8 @@ def slot_loop(kind, fn):
                 outcome, res = fn(job)
                 if outcome == 'limit':
                     if res['made']: call('/api/worker/done', {'name': NAME, 'job_id': job['id'], 'result': res, 'message': 'partly; rest after download limit'}, tries=FINAL_TRIES)
-                    else: call('/api/worker/fail', {'name': NAME, 'job_id': job['id'], 'message': 'OpenSubtitles daily limit reached', 'retry_after': 6 * 3600}, tries=FINAL_TRIES)
+                    else: call('/api/worker/fail', {'name': NAME, 'job_id': job['id'], 'message': 'OpenSubtitles daily limit reached',
+                                                    'retry_after': max(300, (_subs['osub'].reset_at or time.time() + 6 * 3600) - time.time() + 120)}, tries=FINAL_TRIES)
                 else:
                     call('/api/worker/done', {'name': NAME, 'job_id': job['id'], 'result': res}, tries=FINAL_TRIES)
                 log(f'subtitles done: {job["rel"]} -> {[m["lang"] for m in res["made"]]}')
