@@ -1483,6 +1483,16 @@
    "^redo ([a-z]{2})$",
    "",
    "ทำใหม่ $1"
+  ],
+  [
+   "^(Plex|Jellyfin|Emby) is not answering - replacing files waits: (.*)",
+   "",
+   "$1 ไม่ตอบสนอง - การแทนที่ไฟล์รออยู่: $2"
+  ],
+  [
+   "^(Plex|Jellyfin|Emby) is answering again$",
+   "",
+   "$1 ตอบสนองอีกครั้ง"
   ]
  ],
  "w": [

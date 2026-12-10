@@ -1483,6 +1483,16 @@
    "^redo ([a-z]{2})$",
    "",
    "znovu $1"
+  ],
+  [
+   "^(Plex|Jellyfin|Emby) is not answering - replacing files waits: (.*)",
+   "",
+   "$1 neodpovídá - nahrazování souborů čeká: $2"
+  ],
+  [
+   "^(Plex|Jellyfin|Emby) is answering again$",
+   "",
+   "$1 opět odpovídá"
   ]
  ],
  "w": [

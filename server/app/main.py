@@ -503,6 +503,18 @@ def plex_get(path, timeout=10, cfg=None):
     return json.loads(raw) if raw else {}
 
 
+_ms_down = {}
+
+
+def _ms_state(name, err=None):
+    """Log once when a media server stops answering (with the reason) and once when it answers again."""
+    msg = f'{type(err).__name__}: {err}'[:200] if err else ''
+    if _ms_down.get(name, '') == msg: return
+    _ms_down[name] = msg
+    if msg: db.event(f'{name} is not answering - replacing files waits: {msg}', 'warn')
+    else: db.event(f'{name} is answering again')
+
+
 def plex_playing():
     """File names currently playing in Plex. Empty = nothing / no Plex configured; None = Plex unreachable."""
     if not all(plex_cfg()): return set()
@@ -512,9 +524,9 @@ def plex_playing():
             for md in m.get('Media', []) or []:
                 for p in md.get('Part', []) or []:
                     if p.get('file'): names.add(os.path.basename(p['file'].replace('\\', '/')).lower())
-        return names
-    except Exception:
-        return None
+        _ms_state('Plex'); return names
+    except Exception as e:
+        _ms_state('Plex', e); return None
 
 
 def plex_refresh():
@@ -546,9 +558,9 @@ def mb_playing(kind):
             item = ses.get('NowPlayingItem') or {}
             for p in [item.get('Path')] + [m.get('Path') for m in item.get('MediaSources') or []]:
                 if p: names.add(os.path.basename(p.replace('\\', '/')).lower())
-        return names
-    except Exception:
-        return None
+        _ms_state(kind); return names
+    except Exception as e:
+        _ms_state(kind, e); return None
 
 
 def mb_refresh(kind):

@@ -1483,6 +1483,16 @@
    "^redo ([a-z]{2})$",
    "",
    "دوبارہ $1"
+  ],
+  [
+   "^(Plex|Jellyfin|Emby) is not answering - replacing files waits: (.*)",
+   "",
+   "$1 جواب نہیں دے رہا - فائلیں بدلنا رکا ہوا ہے: $2"
+  ],
+  [
+   "^(Plex|Jellyfin|Emby) is answering again$",
+   "",
+   "$1 دوبارہ جواب دے رہا ہے"
   ]
  ],
  "w": [

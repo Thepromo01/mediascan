@@ -1483,6 +1483,16 @@
    "^redo ([a-z]{2})$",
    "",
    "refă $1"
+  ],
+  [
+   "^(Plex|Jellyfin|Emby) is not answering - replacing files waits: (.*)",
+   "",
+   "$1 nu răspunde - înlocuirea fișierelor așteaptă: $2"
+  ],
+  [
+   "^(Plex|Jellyfin|Emby) is answering again$",
+   "",
+   "$1 răspunde din nou"
   ]
  ],
  "w": [

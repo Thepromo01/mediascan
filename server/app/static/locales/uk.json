@@ -1483,6 +1483,16 @@
    "^redo ([a-z]{2})$",
    "",
    "переробити $1"
+  ],
+  [
+   "^(Plex|Jellyfin|Emby) is not answering - replacing files waits: (.*)",
+   "",
+   "$1 не відповідає - заміна файлів очікує: $2"
+  ],
+  [
+   "^(Plex|Jellyfin|Emby) is answering again$",
+   "",
+   "$1 знову відповідає"
   ]
  ],
  "w": [

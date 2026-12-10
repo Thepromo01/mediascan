@@ -1483,6 +1483,16 @@
    "^redo ([a-z]{2})$",
    "",
    "ξανά $1"
+  ],
+  [
+   "^(Plex|Jellyfin|Emby) is not answering - replacing files waits: (.*)",
+   "",
+   "Το $1 δεν αποκρίνεται - η αντικατάσταση αρχείων περιμένει: $2"
+  ],
+  [
+   "^(Plex|Jellyfin|Emby) is answering again$",
+   "",
+   "Το $1 αποκρίνεται ξανά"
   ]
  ],
  "w": [

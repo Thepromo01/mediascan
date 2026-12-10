@@ -1483,6 +1483,16 @@
    "^redo ([a-z]{2})$",
    "",
    "dîsa $1"
+  ],
+  [
+   "^(Plex|Jellyfin|Emby) is not answering - replacing files waits: (.*)",
+   "",
+   "$1 bersiv nade - guhertina pelan li bendê ye: $2"
+  ],
+  [
+   "^(Plex|Jellyfin|Emby) is answering again$",
+   "",
+   "$1 dîsa bersiv dide"
   ]
  ],
  "w": [
