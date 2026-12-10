@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "वर्कर तब तक प्रतीक्षा करते हैं जब तक उनका PC उपयोग में न रहे।",
   "outside active hours": "सक्रिय घंटों से बाहर",
   "outside active hours now": "अभी सक्रिय घंटों से बाहर",
-  "waiting: PC in use": "प्रतीक्षा: PC उपयोग में",
   "Active hours": "सक्रिय घंटे",
   "Only take new jobs between these times (server time). Leave empty for always.": "नए जॉब केवल इन समयों के बीच लें (सर्वर समय)। हमेशा के लिए खाली छोड़ें।",
   "Updates": "अपडेट",
@@ -708,7 +707,12 @@
   "Delete all": "सभी हटाएँ",
   "Delete permanently": "स्थायी रूप से हटाएँ",
   "Not responding": "जवाब नहीं दे रहा",
-  "Checking…": "जाँच हो रही है…"
+  "Checking…": "जाँच हो रही है…",
+  "paused: PC in use": "रुका हुआ: पीसी उपयोग में है",
+  "Pause while in use": "उपयोग के दौरान रोकें",
+  "paused now": "अभी रुका हुआ",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "जैसे ही कोई इस पीसी का उपयोग करे, चल रहा काम रोक दें, और इतनी देर बिना कीबोर्ड या माउस के बाद जारी रखें",
+  "This system cannot tell whether someone is using it": "यह सिस्टम नहीं बता सकता कि कोई इसका उपयोग कर रहा है या नहीं"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 फिर से जवाब दे रहा है"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "$1 मिनट बाद जारी"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", पीसी उपयोग में रहने तक रुका (निष्क्रियता के $1 मिनट बाद जारी)"
+  ],
   [
    "new version missing from staging",
    "g",

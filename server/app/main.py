@@ -1624,7 +1624,9 @@ def worker_cfg(name):
     cfg = json.loads(w['cfg']) if w and w['cfg'] else {'encode': caps['encode'], 'subs': caps['subs'], 'max_height': int(info.get('max_height') or 0)}
     return {'encode': bool(cfg.get('encode')) and caps['encode'], 'subs': bool(cfg.get('subs')) and caps['subs'],
             'cpu': bool(cfg.get('cpu')) and caps['cpu'],          # CPU encodes are opt-in: hours per film
-            'max_height': int(cfg.get('max_height') or 0), 'hours': str(cfg.get('hours') or ''), 'caps': caps, 'raw': cfg}
+            'max_height': int(cfg.get('max_height') or 0), 'hours': str(cfg.get('hours') or ''),
+            'idle_min': cfg.get('idle_min'),          # pause while the PC is in use: minutes idle before resuming, 0 = off, None = worker's own setting
+            'caps': caps, 'raw': cfg}
 
 
 def _worker_update(name, info):
@@ -1709,10 +1711,15 @@ def workers_set(name: str, b: dict = Depends(jbody)):
         m = re.fullmatch(r'(\d{2}):(\d{2})-(\d{2}):(\d{2})', h)
         if h and not (m and int(m[1]) < 24 and int(m[2]) < 60 and int(m[3]) < 24 and int(m[4]) < 60): raise HTTPException(400, 'invalid hours')
         cur['hours'] = h
+    if 'idle_min' in b:                               # pause while the PC is in use (0 = off)
+        im = int(b['idle_min'] or 0)
+        if im not in (0, 1, 2, 5, 10, 15, 30, 60): raise HTTPException(400, 'invalid idle time')
+        cur['idle_min'] = im
     db.x('UPDATE workers SET cfg=? WHERE name=?', (json.dumps(cur), name))
     db.event(f"Worker {name}: encoding {'on' if cur.get('encode') else 'off'}, subtitles {'on' if cur.get('subs') else 'off'}, "
              f"CPU encodes {'on' if cur.get('cpu') else 'off'}" + (f", up to {cur['max_height']}p" if cur.get('max_height') else '')
-             + (f", active {cur['hours']}" if cur.get('hours') else ''))
+             + (f", active {cur['hours']}" if cur.get('hours') else '')
+             + (f", paused while the PC is in use (resumes after {cur['idle_min']} min idle)" if cur.get('idle_min') else ''))
     ov_dirty()
     return {'ok': True}
 
@@ -1741,7 +1748,10 @@ def heartbeat(b: dict = Depends(wbody)):
     if len(raw) > 8000: raw = json.dumps({k: info[k] for k in ('gpu', 'encoder', 'enc_key', 'caps', 'roles', 'max_height', 'os', 'version') if k in info})
     db.x('INSERT INTO workers(name,last_seen,info) VALUES(?,?,?) ON CONFLICT(name) DO UPDATE SET last_seen=excluded.last_seen, info=excluded.info',
          (name, time.time(), raw))
-    return {'paused': db.setting('paused', bool), 'subs_paused': db.setting('subs_paused', bool)}
+    out = {'paused': db.setting('paused', bool), 'subs_paused': db.setting('subs_paused', bool)}
+    im = worker_cfg(name)['idle_min']
+    if im is not None: out['idle_min'] = int(im)     # set in the dashboard; otherwise the worker keeps its own (worker.ini)
+    return out
 
 
 @app.post('/api/worker/hello', dependencies=[Depends(require_worker)])

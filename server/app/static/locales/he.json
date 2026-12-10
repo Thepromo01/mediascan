@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "הוורקרים מחכים עד שהמחשב שלהם לא יהיה בשימוש.",
   "outside active hours": "מחוץ לשעות הפעילות",
   "outside active hours now": "כעת מחוץ לשעות הפעילות",
-  "waiting: PC in use": "ממתין: המחשב בשימוש",
   "Active hours": "שעות פעילות",
   "Only take new jobs between these times (server time). Leave empty for always.": "לקחת משימות חדשות רק בין השעות האלה (שעון השרת). להשאיר ריק עבור תמיד.",
   "Updates": "עדכונים",
@@ -708,7 +707,12 @@
   "Delete all": "מחק הכול",
   "Delete permanently": "מחק לצמיתות",
   "Not responding": "לא מגיב",
-  "Checking…": "בודק…"
+  "Checking…": "בודק…",
+  "paused: PC in use": "מושהה: המחשב בשימוש",
+  "Pause while in use": "השהיה בזמן שימוש",
+  "paused now": "מושהה כעת",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "מקפיא את העבודה הפעילה ברגע שמישהו משתמש במחשב, וממשיך אחרי זמן זה ללא מקלדת או עכבר",
+  "This system cannot tell whether someone is using it": "מערכת זו לא יכולה לדעת אם מישהו משתמש בה"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 מגיב שוב"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "המשך אחרי $1 דק'"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", מושהה כשהמחשב בשימוש (ממשיך אחרי $1 דק' ללא פעילות)"
+  ],
   [
    "new version missing from staging",
    "g",

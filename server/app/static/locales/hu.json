@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "A workerek megvárják, amíg a PC-jük nincs többé használatban.",
   "outside active hours": "aktív órákon kívül",
   "outside active hours now": "most aktív órákon kívül",
-  "waiting: PC in use": "vár: a PC használatban",
   "Active hours": "Aktív órák",
   "Only take new jobs between these times (server time). Leave empty for always.": "Új feladatokat csak ezek az időpontok között vegyen fel (szerveridő). Hagyd üresen, ha mindig.",
   "Updates": "Frissítések",
@@ -708,7 +707,12 @@
   "Delete all": "Összes törlése",
   "Delete permanently": "Végleges törlés",
   "Not responding": "Nem válaszol",
-  "Checking…": "Ellenőrzés…"
+  "Checking…": "Ellenőrzés…",
+  "paused: PC in use": "szüneteltetve: a gép használatban",
+  "Pause while in use": "Szünet használat közben",
+  "paused now": "most szünetel",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "Felfüggeszti a futó munkát, amint valaki használja ezt a gépet, és ennyi idő után folytatja billentyűzet vagy egér nélkül",
+  "This system cannot tell whether someone is using it": "Ez a rendszer nem tudja megállapítani, hogy használja-e valaki"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 ismét válaszol"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "folytatás $1 perc után"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", szünetel, amíg a gép használatban van (folytatás $1 perc tétlenség után)"
+  ],
   [
    "new version missing from staging",
    "g",

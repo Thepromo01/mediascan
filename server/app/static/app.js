@@ -412,7 +412,7 @@ function workerRow(w){
   return `<div style="padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer" data-click=\'["go","workers"]\'>
     <div class="row1" style="border:0;padding:0"><span class="t"><span class="dot ${w.online?'ok':'bad'}" style="display:inline-block;margin-right:8px"></span><b>${esc(w.name)}</b></span><span class="w">${w.online?'online':'seen '+ago(w.last_seen)}</span></div>
     <div class="sub" style="margin-left:16px">${esc(i.gpu||'')}${i.encoder?' · '+esc(i.encoder):''}${i.os?' · '+esc(i.os):''}</div>
-    <div class="sub" style="margin-left:16px">${roles}${c.max_height?` · up to ${num(c.max_height)}p`:''}${c.hours?` · <span>active ${esc(c.hours.replace('-',' – '))}</span>`:''}${w.online&&w.active===false?' · <span class="acc">outside active hours</span>':''}${w.online&&w.waiting&&!jobs.length?' · <span class="acc">waiting: PC in use</span>':''}${jobs.length?` · working on ${jobs.map(j=>`<span class="acc">${esc(base(j.rel))}</span>`).join(', ')}`:''}</div></div>`;
+    <div class="sub" style="margin-left:16px">${roles}${c.max_height?` · up to ${num(c.max_height)}p`:''}${c.hours?` · <span>active ${esc(c.hours.replace('-',' – '))}</span>`:''}${w.online&&w.active===false?' · <span class="acc">outside active hours</span>':''}${w.online&&w.waiting?' · <span class="acc">paused: PC in use</span>':''}${jobs.length?` · working on ${jobs.map(j=>`<span class="acc">${esc(base(j.rel))}</span>`).join(', ')}`:''}</div></div>`;
 }
 function scanBanner(){
   const sc = OV.scan || {}; if (!sc.running) return '';
@@ -727,7 +727,7 @@ R.workers = async (v,s,seq) => {
   const [ws, setup] = await Promise.all([api('/api/workers'), api('/api/worker-setup')]); if (stale(seq)) return; WS = setup;
   const sw = (w, k) => { const can = w.caps[k]; const isOn = can && w.cfg[k];
     return can ? `<div class="sw ${isOn?'on':''}" role="switch" aria-checked="${isOn}" aria-label="${esc(k)}" tabindex="0" ${on('click','workerFlag',w.name,k,!isOn)}><span class="t"></span></div>` : `<span class="sub" title="This machine lacks the hardware or software for this">not supported here</span>`; };
-  const body = ws.length ? `<thead><tr><th>Worker</th><th>Hardware</th><th>Encoding</th><th>CPU encoding</th><th>Subtitles</th><th>Resolution</th><th>Active hours</th><th>Working on</th><th></th></tr></thead><tbody>` + ws.map(w=>{ const [h0,h1] = (w.cfg.hours||'').split('-');
+  const body = ws.length ? `<thead><tr><th>Worker</th><th>Hardware</th><th>Encoding</th><th>CPU encoding</th><th>Subtitles</th><th>Resolution</th><th>Active hours</th><th>Pause while in use</th><th>Working on</th><th></th></tr></thead><tbody>` + ws.map(w=>{ const [h0,h1] = (w.cfg.hours||'').split('-');
     const i = w.info||{};
     return `<tr style="cursor:default">
       <td><div class="fn"><span class="dot ${w.online?'ok':'bad'}" style="display:inline-block;margin-right:8px"></span>${esc(w.name)}${w.update==='available'?' <span class="chip running" title="The server hands out newer worker files; the worker installs them after its current job">update pending</span>':''}</div><div class="sub" title="${esc(when(w.last_seen))}">${w.online?'online':'seen '+ago(w.last_seen)}${i.os?' · '+esc(i.os):''}${w.version?' · '+esc(w.version):''}</div></td>
@@ -735,7 +735,8 @@ R.workers = async (v,s,seq) => {
       <td data-l="Encoding">${sw(w,'encode')}</td><td data-l="CPU encoding">${sw(w,'cpu')}</td><td data-l="Subtitles">${sw(w,'subs')}</td>
       <td data-l="Resolution">${w.caps.encode?`<select ${on('change','workerHeight',w.name)}>${RESOPTS.map(([k,l])=>`<option value="${k}" ${+(w.cfg.max_height||0)===k?'selected':''}>${l}</option>`).join('')}</select>`:'<span class="sub">–</span>'}</td>
       <td data-l="Active hours"><div class="hrs" data-w="${esc(w.name)}" title="Only take new jobs between these times (server time). Leave empty for always."><input type="time" value="${esc(h0||'')}" ${on('change','workerHours',w.name)}><span class="sub">–</span><input type="time" value="${esc(h1||'')}" ${on('change','workerHours',w.name)}></div>${w.cfg.hours&&!w.active?'<div class="sub">outside active hours now</div>':''}</td>
-      <td data-l="Working on">${w.jobs.length?w.jobs.map(j=>`<div class="sub"><span class="acc">${j.kind==='subs'?'subtitles':j.cpu?'CPU encoding':'encode'}</span> ${esc(base(j.rel))} · ${Math.round(j.progress||0)}%</div>`).join(''):(w.info||{}).waiting?'<span class="sub">waiting: PC in use</span>':'<span class="sub">nothing</span>'}</td>
+      <td data-l="Pause while in use">${i.idle_detect?`<select title="Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse" ${on('change','workerIdle',w.name)}>${IDLEOPTS.map(([k,l])=>`<option value="${k}" ${+(w.cfg.idle_min||0)===k?'selected':''}>${l}</option>`).join('')}</select>${w.online&&i.waiting?'<div class="sub acc">paused now</div>':''}`:'<span class="sub" title="This system cannot tell whether someone is using it">–</span>'}</td>
+      <td data-l="Working on">${w.jobs.length?w.jobs.map(j=>`<div class="sub"><span class="acc">${j.kind==='subs'?'subtitles':j.cpu?'CPU encoding':'encode'}</span> ${esc(base(j.rel))} · ${Math.round(j.progress||0)}%</div>`).join(''):(w.info||{}).waiting?'<span class="sub">paused: PC in use</span>':'<span class="sub">nothing</span>'}</td>
       <td class="act">${w.online?'':`<button class="sm ghost" ${on('click','forgetWorker',w.name)}>Remove</button>`}</td></tr>`;}).join('') + '</tbody>' : '';
   const add = !ws.length || showAdd;
   setView(v, pageHead(ws.length ? `<button data-click=\'["showAdd"]\'>${showAdd?'Close':'Add worker'}</button>` : '') +
@@ -743,6 +744,7 @@ R.workers = async (v,s,seq) => {
     (ws.length ? `<div class="card flush" style="margin-top:${add?16:0}px"><div class="tscroll"><table>${body}</table></div></div>
     <p class="sub" style="margin-top:12px">Each worker reports what it can do (encoder found, Whisper installed). Here you decide what it may do. Changes apply from the next job; a running job is finished first.</p>` : ''));
 };
+const IDLEOPTS = [[0,'Off'],[1,'resume after 1 min'],[2,'resume after 2 min'],[5,'resume after 5 min'],[10,'resume after 10 min'],[15,'resume after 15 min'],[30,'resume after 30 min'],[60,'resume after 60 min']];
 function workerHours(name){ const b = document.querySelector(`[data-w="${CSS.escape(name)}"]`); const [a, z] = [...b.querySelectorAll('input')].map(i=>i.value); if ((a && !z) || (!a && z)) return; setWorker(name, {hours: a && z ? `${a}-${z}` : ''}); }
 async function setWorker(name, patch){ await post('/api/workers/'+encodeURIComponent(name), patch); toast('Settings saved'); lastHtml=''; render(); refresh(); }
 async function forgetWorker(name){ if (!await ask(`Remove worker ${name} from the list? If it comes back online it reappears automatically.`, 'Remove')) return; await post('/api/workers/'+encodeURIComponent(name)+'/forget'); lastHtml=''; render(); refresh(); }
@@ -1235,6 +1237,7 @@ Object.assign(ACT, {
   cmpDeleteStop: (el, e, id) => cmpDelete(id, true),
   workerFlag: (el, e, name, k, val) => setWorker(name, {[k]: val}),
   workerHeight: (el, e, name) => setWorker(name, {max_height: +el.value}),
+  workerIdle: (el, e, name) => setWorker(name, {idle_min: +el.value}),
   loadMore: el => actLoadMore(el),
   menu: (el, e, on) => menu(on),
 });

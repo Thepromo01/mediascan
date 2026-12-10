@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "Työkoneet odottavat, kunnes niiden PC ei ole enää käytössä.",
   "outside active hours": "aktiivisten tuntien ulkopuolella",
   "outside active hours now": "nyt aktiivisten tuntien ulkopuolella",
-  "waiting: PC in use": "odottaa: PC käytössä",
   "Active hours": "Aktiiviset tunnit",
   "Only take new jobs between these times (server time). Leave empty for always.": "Ota uusia töitä vain näiden aikojen välillä (palvelimen aika). Jätä tyhjäksi, jos aina.",
   "Updates": "Päivitykset",
@@ -708,7 +707,12 @@
   "Delete all": "Poista kaikki",
   "Delete permanently": "Poista pysyvästi",
   "Not responding": "Ei vastaa",
-  "Checking…": "Tarkistetaan…"
+  "Checking…": "Tarkistetaan…",
+  "paused: PC in use": "tauolla: tietokone käytössä",
+  "Pause while in use": "Tauko käytön aikana",
+  "paused now": "tauolla nyt",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "Pysäyttää käynnissä olevan työn heti, kun joku käyttää tätä tietokonetta, ja jatkaa näin pitkän ajan jälkeen ilman näppäimistöä tai hiirtä",
+  "This system cannot tell whether someone is using it": "Tämä järjestelmä ei tunnista, käyttääkö joku sitä"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 vastaa taas"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "jatka $1 min jälkeen"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", tauolla tietokoneen ollessa käytössä (jatkaa $1 min tauon jälkeen)"
+  ],
   [
    "new version missing from staging",
    "g",

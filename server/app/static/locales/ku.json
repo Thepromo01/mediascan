@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "Worker li bendê dimînin heta PC-ya wan êdî neyê bikaranîn.",
   "outside active hours": "li derveyî saetên çalak",
   "outside active hours now": "niha li derveyî saetên çalak",
-  "waiting: PC in use": "li bendê: PC tê bikaranîn",
   "Active hours": "Saetên çalak",
   "Only take new jobs between these times (server time). Leave empty for always.": "Karên nû tenê di navbera van demên de bigire (dema serverê). Ji bo herdem vala bihêle.",
   "Updates": "Nûvekirin",
@@ -708,7 +707,12 @@
   "Delete all": "Hemûyan jê bibe",
   "Delete permanently": "Bi temamî jê bibe",
   "Not responding": "Bersiv nade",
-  "Checking…": "Tê kontrolkirin…"
+  "Checking…": "Tê kontrolkirin…",
+  "paused: PC in use": "rawestandî: PC tê bikaranîn",
+  "Pause while in use": "Di dema bikaranînê de rawestîne",
+  "paused now": "niha rawestandî",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "Gava kesek vê PC bi kar bîne karê dixebite rawestîne, û piştî ewqas dem bê klavye an mişk berdewam bike",
+  "This system cannot tell whether someone is using it": "Ev pergal nikare bizane ka kesek wê bi kar tîne"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 dîsa bersiv dide"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "piştî $1 deq berdewam"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", dema PC tê bikaranîn rawestandî ye (piştî $1 deq bêçalakî berdewam dike)"
+  ],
   [
    "new version missing from staging",
    "g",

@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "Workeri čekaju dok se njihov PC više ne koristi.",
   "outside active hours": "izvan aktivnih sati",
   "outside active hours now": "trenutno izvan aktivnih sati",
-  "waiting: PC in use": "čeka: PC se koristi",
   "Active hours": "Aktivni sati",
   "Only take new jobs between these times (server time). Leave empty for always.": "Uzimaj nove poslove samo između ovih vremena (vrijeme poslužitelja). Ostavi prazno za uvijek.",
   "Updates": "Ažuriranja",
@@ -708,7 +707,12 @@
   "Delete all": "Izbriši sve",
   "Delete permanently": "Izbriši trajno",
   "Not responding": "Ne odgovara",
-  "Checking…": "Provjera…"
+  "Checking…": "Provjera…",
+  "paused: PC in use": "pauzirano: računalo se koristi",
+  "Pause while in use": "Pauziraj tijekom korištenja",
+  "paused now": "sada pauzirano",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "Zaustavi tekući rad čim netko koristi ovo računalo i nastavi nakon ovoliko vremena bez tipkovnice ili miša",
+  "This system cannot tell whether someone is using it": "Ovaj sustav ne može znati koristi li ga netko"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 ponovno odgovara"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "nastavak nakon $1 min"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", pauzirano dok se računalo koristi (nastavak nakon $1 min neaktivnosti)"
+  ],
   [
    "new version missing from staging",
    "g",

@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "Die Worker warten, bis ihr PC nicht mehr benutzt wird.",
   "outside active hours": "außerhalb der aktiven Zeiten",
   "outside active hours now": "jetzt außerhalb der aktiven Zeiten",
-  "waiting: PC in use": "wartet: PC in Benutzung",
   "Active hours": "Aktive Zeiten",
   "Only take new jobs between these times (server time). Leave empty for always.": "Neue Jobs nur zwischen diesen Zeiten annehmen (Serverzeit). Leer lassen für immer.",
   "Updates": "Updates",
@@ -708,7 +707,12 @@
   "Delete all": "Alle löschen",
   "Delete permanently": "Endgültig löschen",
   "Not responding": "Antwortet nicht",
-  "Checking…": "Wird geprüft…"
+  "Checking…": "Wird geprüft…",
+  "paused: PC in use": "pausiert: PC in Benutzung",
+  "Pause while in use": "Pausieren bei Benutzung",
+  "paused now": "jetzt pausiert",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "Hält die laufende Arbeit an, sobald jemand diesen PC benutzt, und macht nach so langer Zeit ohne Tastatur oder Maus weiter",
+  "This system cannot tell whether someone is using it": "Dieses System kann nicht erkennen, ob es benutzt wird"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 antwortet wieder"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "weiter nach $1 Min."
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", pausiert während der PC benutzt wird (weiter nach $1 Min. Leerlauf)"
+  ],
   [
    "new version missing from staging",
    "g",

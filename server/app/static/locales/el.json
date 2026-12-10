@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "Οι workers περιμένουν μέχρι το PC τους να μη χρησιμοποιείται πια.",
   "outside active hours": "εκτός ενεργών ωρών",
   "outside active hours now": "τώρα εκτός ενεργών ωρών",
-  "waiting: PC in use": "αναμονή: το PC χρησιμοποιείται",
   "Active hours": "Ενεργές ώρες",
   "Only take new jobs between these times (server time). Leave empty for always.": "Ανάληψη νέων εργασιών μόνο μεταξύ αυτών των ωρών (ώρα διακομιστή). Αφήστε κενό για πάντα.",
   "Updates": "Ενημερώσεις",
@@ -708,7 +707,12 @@
   "Delete all": "Διαγραφή όλων",
   "Delete permanently": "Οριστική διαγραφή",
   "Not responding": "Δεν αποκρίνεται",
-  "Checking…": "Έλεγχος…"
+  "Checking…": "Έλεγχος…",
+  "paused: PC in use": "σε παύση: ο υπολογιστής χρησιμοποιείται",
+  "Pause while in use": "Παύση κατά τη χρήση",
+  "paused now": "σε παύση τώρα",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "Παγώνει την τρέχουσα εργασία μόλις κάποιος χρησιμοποιήσει αυτόν τον υπολογιστή και συνεχίζει μετά από τόσο χρόνο χωρίς πληκτρολόγιο ή ποντίκι",
+  "This system cannot tell whether someone is using it": "Αυτό το σύστημα δεν μπορεί να καταλάβει αν κάποιος το χρησιμοποιεί"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "Το $1 αποκρίνεται ξανά"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "συνέχεια μετά από $1 λεπ."
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", σε παύση όσο ο υπολογιστής χρησιμοποιείται (συνεχίζει μετά από $1 λεπ. αδράνειας)"
+  ],
   [
    "new version missing from staging",
    "g",

@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "Worker menunggu sampai PC-nya tidak lagi dipakai.",
   "outside active hours": "di luar jam aktif",
   "outside active hours now": "sekarang di luar jam aktif",
-  "waiting: PC in use": "menunggu: PC sedang dipakai",
   "Active hours": "Jam aktif",
   "Only take new jobs between these times (server time). Leave empty for always.": "Ambil tugas baru hanya di antara waktu ini (waktu server). Kosongkan untuk selalu.",
   "Updates": "Pembaruan",
@@ -708,7 +707,12 @@
   "Delete all": "Hapus semua",
   "Delete permanently": "Hapus permanen",
   "Not responding": "Tidak merespons",
-  "Checking…": "Memeriksa…"
+  "Checking…": "Memeriksa…",
+  "paused: PC in use": "dijeda: PC sedang dipakai",
+  "Pause while in use": "Jeda saat dipakai",
+  "paused now": "sedang dijeda",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "Bekukan pekerjaan yang berjalan begitu seseorang memakai PC ini, dan lanjutkan setelah selama ini tanpa keyboard atau mouse",
+  "This system cannot tell whether someone is using it": "Sistem ini tidak bisa tahu apakah seseorang sedang memakainya"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 merespons lagi"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "lanjut setelah $1 mnt"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", dijeda saat PC dipakai (lanjut setelah $1 mnt tidak aktif)"
+  ],
   [
    "new version missing from staging",
    "g",

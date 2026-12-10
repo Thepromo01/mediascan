@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "De workers wachten tot hun PC niet meer in gebruik is.",
   "outside active hours": "buiten actieve uren",
   "outside active hours now": "nu buiten actieve uren",
-  "waiting: PC in use": "wacht: PC in gebruik",
   "Active hours": "Actieve uren",
   "Only take new jobs between these times (server time). Leave empty for always.": "Alleen tussen deze tijden nieuwe jobs oppakken (servertijd). Leeg laten voor altijd.",
   "Updates": "Updates",
@@ -708,7 +707,12 @@
   "Delete all": "Alles verwijderen",
   "Delete permanently": "Definitief verwijderen",
   "Not responding": "Reageert niet",
-  "Checking…": "Controleren…"
+  "Checking…": "Controleren…",
+  "paused: PC in use": "gepauzeerd: pc in gebruik",
+  "Pause while in use": "Pauzeren bij gebruik",
+  "paused now": "nu gepauzeerd",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "Zet het lopende werk stil zodra iemand deze pc gebruikt, en ga verder na zo lang zonder toetsenbord of muis",
+  "This system cannot tell whether someone is using it": "Dit systeem kan niet zien of iemand het gebruikt"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 reageert weer"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "verder na $1 min"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", gepauzeerd als de pc in gebruik is (verder na $1 min inactief)"
+  ],
   [
    "new version missing from staging",
    "g",

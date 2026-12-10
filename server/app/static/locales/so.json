@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "Worker-yadu waxay sugayaan ilaa PC-gooda aan la isticmaalayn.",
   "outside active hours": "ka baxsan saacadaha firfircoon",
   "outside active hours now": "hadda ka baxsan saacadaha firfircoon",
-  "waiting: PC in use": "sugaya: PC-ga waa la isticmaalayaa",
   "Active hours": "Saacadaha firfircoon",
   "Only take new jobs between these times (server time). Leave empty for always.": "Shaqooyin cusub kaliya qaado inta u dhaxaysa waqtiyadan (waqtiga serfarka). Bannaan u daa marwalba.",
   "Updates": "Cusboonaysiinta",
@@ -708,7 +707,12 @@
   "Delete all": "Dhammaan tirtir",
   "Delete permanently": "Si joogto ah u tirtir",
   "Not responding": "Ma jawaabayo",
-  "Checking…": "Waa la hubinayaa…"
+  "Checking…": "Waa la hubinayaa…",
+  "paused: PC in use": "la hakiyay: PC-ga waa la isticmaalayaa",
+  "Pause while in use": "Hakad inta la isticmaalayo",
+  "paused now": "hadda la hakiyay",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "Jooji shaqada socota marka qof isticmaalo PC-gan, oo sii wad kadib intan oo aan kiiboodh ama jiir la taaban",
+  "This system cannot tell whether someone is using it": "Nidaamkani ma ogaan karo in qof isticmaalayo"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 mar kale ayuu jawaabayaa"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "sii wad kadib $1 daqiiqo"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", la hakiyay inta PC-ga la isticmaalayo (wuu sii socdaa kadib $1 daqiiqo oo firaaqo ah)"
+  ],
   [
    "new version missing from staging",
    "g",

@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "worker는 PC가 더 이상 사용되지 않을 때까지 기다립니다.",
   "outside active hours": "활동 시간 외",
   "outside active hours now": "현재 활동 시간 외",
-  "waiting: PC in use": "대기: PC 사용 중",
   "Active hours": "활동 시간",
   "Only take new jobs between these times (server time). Leave empty for always.": "이 시간 사이에만 새 작업을 받습니다(서버 시간). 항상 받으려면 비워 두세요.",
   "Updates": "업데이트",
@@ -708,7 +707,12 @@
   "Delete all": "모두 삭제",
   "Delete permanently": "영구 삭제",
   "Not responding": "응답 없음",
-  "Checking…": "확인 중…"
+  "Checking…": "확인 중…",
+  "paused: PC in use": "일시 중지: PC 사용 중",
+  "Pause while in use": "사용 중 일시 중지",
+  "paused now": "지금 일시 중지됨",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "누군가 이 PC를 사용하면 실행 중인 작업을 즉시 멈추고, 키보드나 마우스 입력이 이 시간 동안 없으면 다시 시작합니다",
+  "This system cannot tell whether someone is using it": "이 시스템은 사용 여부를 알 수 없습니다"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 다시 응답함"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "$1분 후 재개"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", PC 사용 중 일시 중지 ($1분 동안 입력이 없으면 재개)"
+  ],
   [
    "new version missing from staging",
    "g",

@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "worker 会等到其 PC 不再被使用。",
   "outside active hours": "活动时间之外",
   "outside active hours now": "当前在活动时间之外",
-  "waiting: PC in use": "等待：PC 正在使用",
   "Active hours": "活动时间",
   "Only take new jobs between these times (server time). Leave empty for always.": "仅在这段时间内接受新任务（服务器时间）。留空表示始终。",
   "Updates": "更新",
@@ -708,7 +707,12 @@
   "Delete all": "全部删除",
   "Delete permanently": "永久删除",
   "Not responding": "无响应",
-  "Checking…": "正在检查…"
+  "Checking…": "正在检查…",
+  "paused: PC in use": "已暂停：电脑正在使用",
+  "Pause while in use": "使用时暂停",
+  "paused now": "当前已暂停",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "一旦有人使用这台电脑就冻结正在进行的工作，在这么长时间没有键盘或鼠标操作后继续",
+  "This system cannot tell whether someone is using it": "此系统无法判断是否有人在使用"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 已恢复响应"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "$1 分钟后继续"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   "，电脑使用时暂停（空闲 $1 分钟后继续）"
+  ],
   [
    "new version missing from staging",
    "g",

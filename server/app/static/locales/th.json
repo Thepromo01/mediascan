@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "worker จะรอจนกว่า PC ของมันจะไม่ถูกใช้งาน",
   "outside active hours": "นอกช่วงเวลาทำงาน",
   "outside active hours now": "ตอนนี้อยู่นอกช่วงเวลาทำงาน",
-  "waiting: PC in use": "กำลังรอ: PC ถูกใช้งาน",
   "Active hours": "ช่วงเวลาทำงาน",
   "Only take new jobs between these times (server time). Leave empty for always.": "รับงานใหม่เฉพาะในช่วงเวลานี้ (เวลาเซิร์ฟเวอร์) เว้นว่างไว้เพื่อทำงานตลอดเวลา",
   "Updates": "อัปเดต",
@@ -708,7 +707,12 @@
   "Delete all": "ลบทั้งหมด",
   "Delete permanently": "ลบถาวร",
   "Not responding": "ไม่ตอบสนอง",
-  "Checking…": "กำลังตรวจสอบ…"
+  "Checking…": "กำลังตรวจสอบ…",
+  "paused: PC in use": "หยุดชั่วคราว: มีคนใช้พีซี",
+  "Pause while in use": "หยุดชั่วคราวขณะใช้งาน",
+  "paused now": "หยุดชั่วคราวอยู่",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "หยุดงานที่กำลังทำทันทีเมื่อมีคนใช้พีซีเครื่องนี้ และทำต่อเมื่อไม่มีการใช้คีย์บอร์ดหรือเมาส์นานเท่านี้",
+  "This system cannot tell whether someone is using it": "ระบบนี้ไม่สามารถทราบได้ว่ามีคนใช้งานอยู่หรือไม่"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 ตอบสนองอีกครั้ง"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "ทำต่อหลัง $1 นาที"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", หยุดชั่วคราวขณะมีคนใช้พีซี (ทำต่อเมื่อไม่มีการใช้งาน $1 นาที)"
+  ],
   [
    "new version missing from staging",
    "g",

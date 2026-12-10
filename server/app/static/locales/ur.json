@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "ورکرز انتظار کرتے ہیں جب تک ان کا PC استعمال میں نہ رہے۔",
   "outside active hours": "فعال اوقات سے باہر",
   "outside active hours now": "ابھی فعال اوقات سے باہر",
-  "waiting: PC in use": "انتظار: PC استعمال میں",
   "Active hours": "فعال اوقات",
   "Only take new jobs between these times (server time). Leave empty for always.": "نئی جابز صرف ان اوقات کے درمیان لیں (سرور کا وقت)۔ ہمیشہ کے لیے خالی چھوڑیں۔",
   "Updates": "اپ ڈیٹس",
@@ -708,7 +707,12 @@
   "Delete all": "سب حذف کریں",
   "Delete permanently": "مستقل طور پر حذف کریں",
   "Not responding": "جواب نہیں دے رہا",
-  "Checking…": "جانچ ہو رہی ہے…"
+  "Checking…": "جانچ ہو رہی ہے…",
+  "paused: PC in use": "رکا ہوا: پی سی استعمال میں ہے",
+  "Pause while in use": "استعمال کے دوران روکیں",
+  "paused now": "ابھی رکا ہوا",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "جیسے ہی کوئی اس پی سی کو استعمال کرے، جاری کام روک دیں، اور اتنی دیر کی بورڈ یا ماؤس کے بغیر کے بعد جاری رکھیں",
+  "This system cannot tell whether someone is using it": "یہ سسٹم نہیں جان سکتا کہ کوئی اسے استعمال کر رہا ہے یا نہیں"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 دوبارہ جواب دے رہا ہے"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "$1 منٹ بعد جاری"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", پی سی کے استعمال کے دوران رکا ہوا ($1 منٹ غیر فعال رہنے کے بعد جاری)"
+  ],
   [
    "new version missing from staging",
    "g",

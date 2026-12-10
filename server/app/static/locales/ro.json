@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "Workerii așteaptă până când PC-ul lor nu mai este folosit.",
   "outside active hours": "în afara orelor active",
   "outside active hours now": "acum în afara orelor active",
-  "waiting: PC in use": "în așteptare: PC-ul este folosit",
   "Active hours": "Ore active",
   "Only take new jobs between these times (server time). Leave empty for always.": "Preia joburi noi doar între aceste ore (ora serverului). Lasă gol pentru oricând.",
   "Updates": "Actualizări",
@@ -708,7 +707,12 @@
   "Delete all": "Șterge tot",
   "Delete permanently": "Șterge definitiv",
   "Not responding": "Nu răspunde",
-  "Checking…": "Se verifică…"
+  "Checking…": "Se verifică…",
+  "paused: PC in use": "în pauză: PC în uz",
+  "Pause while in use": "Pauză în timpul utilizării",
+  "paused now": "în pauză acum",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "Îngheață lucrul în curs imediat ce cineva folosește acest PC și continuă după atât timp fără tastatură sau mouse",
+  "This system cannot tell whether someone is using it": "Acest sistem nu poate ști dacă îl folosește cineva"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 răspunde din nou"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "continuă după $1 min"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", în pauză cât timp PC-ul este folosit (continuă după $1 min de inactivitate)"
+  ],
   [
    "new version missing from staging",
    "g",

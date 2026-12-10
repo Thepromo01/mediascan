@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "Workers чекають, доки їхній ПК не перестануть використовувати.",
   "outside active hours": "поза активними годинами",
   "outside active hours now": "зараз поза активними годинами",
-  "waiting: PC in use": "очікування: ПК використовується",
   "Active hours": "Активні години",
   "Only take new jobs between these times (server time). Leave empty for always.": "Брати нові завдання лише між цими годинами (час сервера). Залиште порожнім, щоб завжди.",
   "Updates": "Оновлення",
@@ -708,7 +707,12 @@
   "Delete all": "Видалити все",
   "Delete permanently": "Видалити назавжди",
   "Not responding": "Не відповідає",
-  "Checking…": "Перевірка…"
+  "Checking…": "Перевірка…",
+  "paused: PC in use": "пауза: ПК використовується",
+  "Pause while in use": "Пауза під час використання",
+  "paused now": "зараз на паузі",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "Заморожує поточну роботу, щойно хтось починає користуватися цим ПК, і продовжує після такого часу без клавіатури й миші",
+  "This system cannot tell whether someone is using it": "Ця система не може визначити, чи хтось нею користується"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 знову відповідає"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "продовжити через $1 хв"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", пауза, поки ПК використовується (продовжує через $1 хв бездіяльності)"
+  ],
   [
    "new version missing from staging",
    "g",

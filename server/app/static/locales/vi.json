@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "Các worker chờ đến khi PC của chúng không còn được sử dụng.",
   "outside active hours": "ngoài giờ hoạt động",
   "outside active hours now": "hiện đang ngoài giờ hoạt động",
-  "waiting: PC in use": "đang chờ: PC đang được sử dụng",
   "Active hours": "Giờ hoạt động",
   "Only take new jobs between these times (server time). Leave empty for always.": "Chỉ nhận tác vụ mới trong khoảng thời gian này (giờ máy chủ). Để trống nếu luôn luôn.",
   "Updates": "Cập nhật",
@@ -708,7 +707,12 @@
   "Delete all": "Xóa tất cả",
   "Delete permanently": "Xóa vĩnh viễn",
   "Not responding": "Không phản hồi",
-  "Checking…": "Đang kiểm tra…"
+  "Checking…": "Đang kiểm tra…",
+  "paused: PC in use": "tạm dừng: PC đang được dùng",
+  "Pause while in use": "Tạm dừng khi đang dùng",
+  "paused now": "đang tạm dừng",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "Tạm dừng công việc đang chạy ngay khi có người dùng PC này, và tiếp tục sau khoảng thời gian này không có bàn phím hay chuột",
+  "This system cannot tell whether someone is using it": "Hệ thống này không thể biết có ai đang dùng hay không"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 đã phản hồi trở lại"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "tiếp tục sau $1 phút"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", tạm dừng khi PC đang được dùng (tiếp tục sau $1 phút không hoạt động)"
+  ],
   [
    "new version missing from staging",
    "g",

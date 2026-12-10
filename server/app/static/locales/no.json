@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "Workerne venter til PC-en deres ikke lenger er i bruk.",
   "outside active hours": "utenfor aktive timer",
   "outside active hours now": "utenfor aktive timer nå",
-  "waiting: PC in use": "venter: PC i bruk",
   "Active hours": "Aktive timer",
   "Only take new jobs between these times (server time). Leave empty for always.": "Ta bare nye jobber mellom disse tidspunktene (servertid). La stå tomt for alltid.",
   "Updates": "Oppdateringer",
@@ -708,7 +707,12 @@
   "Delete all": "Slett alle",
   "Delete permanently": "Slett permanent",
   "Not responding": "Svarer ikke",
-  "Checking…": "Kontrollerer…"
+  "Checking…": "Kontrollerer…",
+  "paused: PC in use": "satt på pause: PC-en er i bruk",
+  "Pause while in use": "Pause under bruk",
+  "paused now": "på pause nå",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "Fryser arbeidet som pågår så snart noen bruker denne PC-en, og fortsetter etter så lang tid uten tastatur eller mus",
+  "This system cannot tell whether someone is using it": "Dette systemet kan ikke se om noen bruker det"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 svarer igjen"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "fortsett etter $1 min"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", på pause mens PC-en er i bruk (fortsetter etter $1 min uten aktivitet)"
+  ],
   [
    "new version missing from staging",
    "g",

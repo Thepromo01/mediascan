@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "تنتظر أجهزة Worker حتى يتوقف استخدام الـ PC الخاص بها.",
   "outside active hours": "خارج ساعات النشاط",
   "outside active hours now": "خارج ساعات النشاط الآن",
-  "waiting: PC in use": "انتظار: PC قيد الاستخدام",
   "Active hours": "ساعات النشاط",
   "Only take new jobs between these times (server time). Leave empty for always.": "استلام مهام جديدة بين هذين الوقتين فقط (وقت الخادم). اتركه فارغًا للعمل دائمًا.",
   "Updates": "التحديثات",
@@ -708,7 +707,12 @@
   "Delete all": "حذف الكل",
   "Delete permanently": "حذف نهائي",
   "Not responding": "لا يستجيب",
-  "Checking…": "جارٍ التحقق…"
+  "Checking…": "جارٍ التحقق…",
+  "paused: PC in use": "متوقف مؤقتًا: الحاسوب قيد الاستخدام",
+  "Pause while in use": "إيقاف مؤقت أثناء الاستخدام",
+  "paused now": "متوقف الآن",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "أوقف العمل الجاري فور استخدام أحد لهذا الحاسوب، وتابع بعد هذه المدة دون لوحة مفاتيح أو فأرة",
+  "This system cannot tell whether someone is using it": "لا يستطيع هذا النظام معرفة ما إذا كان أحد يستخدمه"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 يستجيب مرة أخرى"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "المتابعة بعد $1 دقيقة"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   "، متوقف مؤقتًا أثناء استخدام الحاسوب (يتابع بعد $1 دقيقة خمول)"
+  ],
   [
    "new version missing from staging",
    "g",

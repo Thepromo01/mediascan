@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "Workers PC-ኦም ክሳብ ዘይስራሕሉ ይጽበዩ።",
   "outside active hours": "ካብ ንጡፍ ሰዓታት ወጻኢ",
   "outside active hours now": "ሕጂ ካብ ንጡፍ ሰዓታት ወጻኢ",
-  "waiting: PC in use": "ይጽበ: PC ኣብ ጥቕሚ",
   "Active hours": "ንጡፍ ሰዓታት",
   "Only take new jobs between these times (server time). Leave empty for always.": "ሓደስቲ ስራሕቲ ኣብ መንጎ እዞም ግዜታት ጥራይ ውሰድ (ግዜ ሰርቨር)። ንኹሉ ግዜ ባዶ ግደፍ።",
   "Updates": "ምሕዳሳት",
@@ -708,7 +707,12 @@
   "Delete all": "ኩሉ ሰርዝ",
   "Delete permanently": "ንሓዋሩ ሰርዝ",
   "Not responding": "ኣይምልስን",
-  "Checking…": "ይፍተሽ ኣሎ…"
+  "Checking…": "ይፍተሽ ኣሎ…",
+  "paused: PC in use": "ተዓጊሱ: ኮምፒተር ኣብ ጥቕሚ እዩ",
+  "Pause while in use": "ኣብ ግዜ ጥቕሚ ኣዕግስ",
+  "paused now": "ሕጂ ተዓጊሱ",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "ሓደ ሰብ ነዚ ኮምፒተር ክጥቀመሉ ከሎ ዝቕጽል ዘሎ ስራሕ ኣቋርጽ፣ ድሕሪ እዚ ግዜ ብዘይ ኪቦርድ ወይ ማውስ ቀጽል",
+  "This system cannot tell whether someone is using it": "እዚ ስርዓት ሓደ ሰብ ይጥቀመሉ ምህላዉ ክፈልጥ ኣይክእልን"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 እንደገና ይምልስ ኣሎ"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "ድሕሪ $1 ደቒቕ ቀጽል"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   "፣ ኮምፒተር ኣብ ጥቕሚ ከሎ ተዓጊሱ (ድሕሪ $1 ደቒቕ ዘይንጥፈት ይቕጽል)"
+  ],
   [
    "new version missing from staging",
    "g",

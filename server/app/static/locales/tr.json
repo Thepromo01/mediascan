@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "Worker'lar PC'leri artık kullanılmayana kadar bekler.",
   "outside active hours": "aktif saatler dışında",
   "outside active hours now": "şu an aktif saatler dışında",
-  "waiting: PC in use": "bekliyor: PC kullanımda",
   "Active hours": "Aktif saatler",
   "Only take new jobs between these times (server time). Leave empty for always.": "Yeni işleri yalnızca bu saatler arasında al (sunucu saati). Her zaman için boş bırakın.",
   "Updates": "Güncellemeler",
@@ -708,7 +707,12 @@
   "Delete all": "Tümünü sil",
   "Delete permanently": "Kalıcı olarak sil",
   "Not responding": "Yanıt vermiyor",
-  "Checking…": "Kontrol ediliyor…"
+  "Checking…": "Kontrol ediliyor…",
+  "paused: PC in use": "duraklatıldı: bilgisayar kullanımda",
+  "Pause while in use": "Kullanımdayken duraklat",
+  "paused now": "şu an duraklatıldı",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "Biri bu bilgisayarı kullanmaya başlar başlamaz çalışan işi dondurur, bu kadar süre klavye veya fare kullanılmazsa devam eder",
+  "This system cannot tell whether someone is using it": "Bu sistem birinin onu kullanıp kullanmadığını anlayamaz"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 yeniden yanıt veriyor"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "$1 dk sonra devam"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   ", bilgisayar kullanımdayken duraklatılır ($1 dk hareketsizlikten sonra devam eder)"
+  ],
   [
    "new version missing from staging",
    "g",

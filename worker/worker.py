@@ -8,7 +8,7 @@ import os, re, sys, json, time, glob, shutil, socket, hashlib, threading, subpro
 import urllib.request, urllib.error
 from fractions import Fraction
 
-WORKER_VERSION = '1.0.3'
+WORKER_VERSION = '1.0.4'
 
 IS_MAC = sys.platform == 'darwin'
 OS_NAME = 'Windows' if os.name == 'nt' else ('macOS' if IS_MAC else 'Linux')
@@ -123,7 +123,9 @@ class JobCtx:
 current = {'encode': None, 'subs': None, 'cpu': None}
 LINK = {'ok': None, 'at': 0}           # last contact with the server (for the local status)
 PHASE = {'v': 'starting'}              # starting | waiting_media | connecting | ready
-WAIT = {'pc': False, 'lock': threading.Lock()}     # idle_only: somebody is using this PC, so no new jobs are taken
+WAIT = {'pc': False, 'lock': threading.Lock(),     # pause while the PC is in use: running work is frozen, no new jobs
+        'min': IDLE_MIN if IDLE_ONLY else 0}        # minutes without keyboard/mouse before work resumes; 0 = off (set in the dashboard)
+PROCS = set()                                       # running ffmpeg processes, frozen while the PC is in use
 _ST_LOCK = threading.Lock()
 
 
@@ -264,7 +266,12 @@ def heartbeat_loop():
                     'os': OS_NAME,
                     'jobs': {k: (v.job['id'] if v else None) for k, v in current.items()}}
             if WAIT['pc']: info['waiting'] = 'pc in use'
-            call('/api/worker/heartbeat', {'name': NAME, 'info': info}, tries=3)
+            info['idle_detect'] = os.name == 'nt' or IS_MAC
+            r = call('/api/worker/heartbeat', {'name': NAME, 'info': info}, tries=3)
+            if isinstance(r, dict) and r.get('idle_min') is not None:
+                m = max(0, min(120, int(r['idle_min'] or 0)))
+                if m != WAIT['min']:
+                    WAIT['min'] = m; log(f'pause while the PC is in use: ' + (f'on (resume after {m} min idle)' if m else 'off'))
             LINK.update(ok=True, at=int(time.time()))
         except Exception as e:
             LINK['ok'] = False
@@ -367,11 +374,14 @@ def _run_ff(args, ctx=None, dur=None, p0=0, p1=0, label=None, cwd=None, nice=Fal
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding='utf-8', errors='replace', cwd=cwd,
                          creationflags=NICE_FLAGS if nice else 0)
     err_lines = []; last = {'t': time.time(), 'pos': None}
+    PROCS.add(p)
+    if WAIT['pc']: _freeze(p, True)
     def drain():
         for l in p.stderr: err_lines.append(l)
     def watchdog():
         while p.poll() is None:
             time.sleep(30)
+            if WAIT['pc']: last['t'] = time.time(); continue       # frozen on purpose while the PC is in use
             if time.time() - last['t'] > STALL_SEC:
                 last['stalled'] = True; p.kill(); return
     threading.Thread(target=drain, daemon=True).start()
@@ -388,7 +398,9 @@ def _run_ff(args, ctx=None, dur=None, p0=0, p1=0, label=None, cwd=None, nice=Fal
                     ctx.report(p0 + (p1 - p0) * f, label, f'{f*100:.0f}% · speed {speed}')
         p.wait()
     except Cancelled:
-        p.kill(); p.wait(timeout=15); raise
+        _freeze(p, False); p.kill(); p.wait(timeout=15); raise
+    finally:
+        PROCS.discard(p)
     if last.get('stalled'):
         raise RuntimeError(f'ffmpeg made no progress for {STALL_SEC // 60} minutes (share unreachable?) - stopped')
     if p.returncode != 0:
@@ -929,6 +941,9 @@ def subs_job(job):
             c = current.get('subs')
             if not c: return
             if getattr(c, 'cancelled', False): raise Cancelled()
+            while WAIT['pc']:                     # PC in use: wait here (between steps) until it is idle again
+                if time.time() - c.last > 30: c.report(c.progress, force=True)
+                time.sleep(5)
             if time.time() - c.last > 30: c.report(c.progress, force=True)     # raises Cancelled when the dashboard cancelled it
         S.log = fwd; S.CHECK = check
         _subs.update(mod=S, cfg=CFG)
@@ -1033,7 +1048,7 @@ def compare_job(c):
 def compare_loop():
     """Light task alongside the regular work: only grab a few frames from both files."""
     while True:
-        if DRAIN['on']: time.sleep(15); continue
+        if DRAIN['on'] or WAIT['pc']: time.sleep(15); continue
         try:
             c = call('/api/worker/compare-next', {'name': NAME}, tries=3)
         except Exception:
@@ -1270,7 +1285,7 @@ def remux_job(c):
 
 def remux_loop():
     while True:
-        if DRAIN['on']: time.sleep(15); continue
+        if DRAIN['on'] or WAIT['pc']: time.sleep(15); continue
         try:
             c = call('/api/worker/remux-next', {'name': NAME}, tries=3)
         except Exception:
@@ -1332,18 +1347,58 @@ def media_ok(fresh=False):
     return ok
 
 
-def pc_in_use():
-    """idle_only: True while somebody used this PC in the last IDLE_MIN minutes; the slots then take no new job
-    (a running job is always finished). Logs the switch once, not every 30 s from every slot."""
-    if not IDLE_ONLY: return False
-    idle = idle_seconds()
-    busy = idle is not None and idle < IDLE_MIN * 60
+def _freeze(p, on):
+    """Suspend or resume one process (Windows: NtSuspendProcess, elsewhere SIGSTOP/SIGCONT)."""
+    try:
+        if p.poll() is not None: return
+        if os.name == 'nt':
+            import ctypes
+            k = ctypes.windll.kernel32; nt = ctypes.windll.ntdll
+            h = k.OpenProcess(0x0800, False, p.pid)            # PROCESS_SUSPEND_RESUME
+            if not h: return
+            try: (nt.NtSuspendProcess if on else nt.NtResumeProcess)(h)
+            finally: k.CloseHandle(h)
+        else:
+            import signal
+            os.kill(p.pid, signal.SIGSTOP if on else signal.SIGCONT)
+    except Exception as e:
+        log(f'could not {"pause" if on else "resume"} ffmpeg ({e})')
+
+
+def set_pause(on, why=''):
     with WAIT['lock']:
-        if busy == WAIT['pc']: return busy
-        WAIT['pc'] = busy
-    log(f'PC is in use - no new jobs until it has been idle for {IDLE_MIN} min' if busy else 'PC is idle - taking jobs again')
+        if on == WAIT['pc']: return
+        WAIT['pc'] = on
+        for p in list(PROCS): _freeze(p, on)
+    for c in list(current.values()):             # show it on the dashboard right away
+        if c:
+            try: c.report(c.progress, None, 'paused: PC in use' if on else '', force=True)
+            except Exception: pass
+    log(f'PC is in use - work paused until it has been idle for {WAIT["min"]} min' if on else f'work resumed{why}')
     local_status()
-    return busy
+
+
+def pause_loop():
+    """Pause while somebody uses this PC: running ffmpeg steps (encode, VMAF) are frozen, the subtitle job waits at its
+    next step and no new job starts. Work resumes after WAIT['min'] minutes without keyboard or mouse."""
+    while True:
+        time.sleep(2)
+        mins = WAIT['min']
+        if not mins:
+            if WAIT['pc']: set_pause(False, ' (pausing switched off)')
+            continue
+        idle = idle_seconds()
+        if idle is None: continue
+        if not WAIT['pc'] and idle < 5: set_pause(True)
+        elif WAIT['pc'] and idle >= mins * 60: set_pause(False, f' - PC idle for {mins} min')
+
+
+def pc_in_use():
+    return WAIT['pc']
+
+
+def wait_while_paused():
+    while WAIT['pc']: time.sleep(5)
 
 
 def slot_loop(kind, fn):
@@ -1511,7 +1566,7 @@ def main():
     log(f"Can do: {', '.join(k for k, v in CAPS.items() if v) or 'nothing'} (choose what it does in the dashboard)")
     if not any(CAPS.values()): raise SystemExit('This machine cannot run encode or subtitle jobs')
     if IDLE_ONLY:
-        if os.name == 'nt' or IS_MAC: log(f'idle_only: new jobs start only after {IDLE_MIN} min without keyboard/mouse')
+        if os.name == 'nt' or IS_MAC: log(f'idle_only: work pauses while the PC is in use and resumes after {IDLE_MIN} min without keyboard/mouse')
         else: log('idle_only is ignored on Linux (no way to tell whether the PC is in use)')
     PHASE['v'] = 'connecting'
     r = call('/api/worker/hello', {'name': NAME, 'version': WORKER_VERSION}, tries=1000)
@@ -1522,6 +1577,7 @@ def main():
     shutil.rmtree(WORK, ignore_errors=True); os.makedirs(WORK, exist_ok=True)     # clean up leftovers from a crash
     clean_leftovers()
     threading.Thread(target=heartbeat_loop, daemon=True).start()
+    threading.Thread(target=pause_loop, daemon=True).start()
     if CAPS['encode']:
         threading.Thread(target=slot_loop, args=('encode', encode_job), daemon=True).start()
     if CAPS['cpu']:

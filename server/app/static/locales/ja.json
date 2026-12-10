@@ -659,7 +659,6 @@
   "The workers wait until their PC is no longer in use.": "Worker は PC が使用されなくなるまで待機します。",
   "outside active hours": "稼働時間外",
   "outside active hours now": "現在は稼働時間外",
-  "waiting: PC in use": "待機：PC 使用中",
   "Active hours": "稼働時間",
   "Only take new jobs between these times (server time). Leave empty for always.": "この時間帯だけ新しいジョブを受け付けます（サーバー時刻）。常時の場合は空のままにします。",
   "Updates": "更新",
@@ -708,7 +707,12 @@
   "Delete all": "すべて削除",
   "Delete permanently": "完全に削除",
   "Not responding": "応答なし",
-  "Checking…": "確認中…"
+  "Checking…": "確認中…",
+  "paused: PC in use": "一時停止中: PC使用中",
+  "Pause while in use": "使用中は一時停止",
+  "paused now": "一時停止中",
+  "Freeze the running work as soon as someone uses this PC, and carry on after this long without keyboard or mouse": "誰かがこのPCを使い始めたら実行中の作業を止め、キーボードやマウスの操作がこの時間なければ再開します",
+  "This system cannot tell whether someone is using it": "このシステムでは使用中かどうかを判別できません"
  },
  "rx": [
   [
@@ -1495,9 +1499,19 @@
    "^(Plex|Jellyfin|Emby) is answering again$",
    "",
    "$1 が再び応答しています"
+  ],
+  [
+   "^resume after (\\d+) min$",
+   "",
+   "$1分後に再開"
   ]
  ],
  "w": [
+  [
+   ", paused while the PC is in use \\(resumes after (\\d+) min idle\\)",
+   "g",
+   "、PC使用中は一時停止（$1分間操作がなければ再開）"
+  ],
   [
    "new version missing from staging",
    "g",
