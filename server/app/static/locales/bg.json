@@ -706,7 +706,9 @@
   "Storage": "Съхранение",
   "Account": "Акаунт",
   "Delete all": "Изтрий всички",
-  "Delete permanently": "Изтрий окончателно"
+  "Delete permanently": "Изтрий окончателно",
+  "Not responding": "Не отговаря",
+  "Checking…": "Проверка…"
  },
  "rx": [
   [

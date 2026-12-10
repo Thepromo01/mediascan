@@ -706,7 +706,9 @@
   "Storage": "Lagring",
   "Account": "Konto",
   "Delete all": "Radera alla",
-  "Delete permanently": "Radera permanent"
+  "Delete permanently": "Radera permanent",
+  "Not responding": "Svarar inte",
+  "Checking…": "Kontrollerar…"
  },
  "rx": [
   [

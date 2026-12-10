@@ -706,7 +706,9 @@
   "Storage": "Pohrana",
   "Account": "Račun",
   "Delete all": "Izbriši sve",
-  "Delete permanently": "Izbriši trajno"
+  "Delete permanently": "Izbriši trajno",
+  "Not responding": "Ne odgovara",
+  "Checking…": "Provjera…"
  },
  "rx": [
   [

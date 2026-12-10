@@ -706,7 +706,9 @@
   "Storage": "Lagring",
   "Account": "Konto",
   "Delete all": "Slet alle",
-  "Delete permanently": "Slet permanent"
+  "Delete permanently": "Slet permanent",
+  "Not responding": "Svarer ikke",
+  "Checking…": "Kontrollerer…"
  },
  "rx": [
   [

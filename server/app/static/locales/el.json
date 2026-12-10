@@ -706,7 +706,9 @@
   "Storage": "Αποθήκευση",
   "Account": "Λογαριασμός",
   "Delete all": "Διαγραφή όλων",
-  "Delete permanently": "Οριστική διαγραφή"
+  "Delete permanently": "Οριστική διαγραφή",
+  "Not responding": "Δεν αποκρίνεται",
+  "Checking…": "Έλεγχος…"
  },
  "rx": [
   [

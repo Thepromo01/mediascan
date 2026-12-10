@@ -706,7 +706,9 @@
   "Storage": "Archiviazione",
   "Account": "Account",
   "Delete all": "Elimina tutto",
-  "Delete permanently": "Elimina definitivamente"
+  "Delete permanently": "Elimina definitivamente",
+  "Not responding": "Non risponde",
+  "Checking…": "Verifica…"
  },
  "rx": [
   [

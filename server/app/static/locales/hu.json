@@ -706,7 +706,9 @@
   "Storage": "Tárhely",
   "Account": "Fiók",
   "Delete all": "Összes törlése",
-  "Delete permanently": "Végleges törlés"
+  "Delete permanently": "Végleges törlés",
+  "Not responding": "Nem válaszol",
+  "Checking…": "Ellenőrzés…"
  },
  "rx": [
   [

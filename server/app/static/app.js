@@ -978,6 +978,7 @@ R.settings = async (v,s,seq) => {
 function presetOf(m,p){ const x = PRESETS.find(([,, a, b]) => +m===a && +p===b); return x ? x[0] : 'custom'; }
 function setS(k, val){ S[k] = String(val); drawSettings($('#view')); }
 function drawSettings(v){
+  msCheck();
   const pr = customQ ? 'custom' : presetOf(S.min_mean, S.min_p5); const langs = S.langs.split(',').filter(Boolean);
   const dirty = Object.keys(S).some(k => S[k] !== S0[k]); settingsDirty = dirty;
   const invalid = Object.keys(LIM).some(k => S[k] != null && (isNaN(+S[k]) || +S[k] < LIM[k][0] || +S[k] > LIM[k][1]));
@@ -1049,16 +1050,16 @@ function drawSettings(v){
       <div class="srow"><div><div class="lbl">Database backups</div><div class="hint">A copy of the database every night in the data folder (backup/); this many are kept, 0 = off. <span>${S.backup_last?`Last backup ${ago(+S.backup_last)}.`:'No backup yet.'}</span></div></div><div class="btns"><div>${num('backup_keep','copies')}</div><button class="sm" data-click=\'["dlBackup"]\'>Download backup</button></div></div>
     </div>
     <div class="card" data-tab="connections"><h3>Media server</h3>
-      <div class="srow"><div><div class="lbl">Plex ${S.plex_token_set?'<span class="chip done">Connected</span>':'<span class="chip">Not connected</span>'}</div><div class="hint">Replacing waits while a film is being watched, and Plex refreshes after every change.
+      <div class="srow"><div><div class="lbl">Plex ${msChip('plex', S.plex_token_set)}</div>${msErr('plex', S.plex_token_set)}<div class="hint">Replacing waits while a film is being watched, and Plex refreshes after every change.
           <a class="acc" href="https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/" target="_blank" rel="noopener">Where do I find the token?</a></div></div>
         <div class="btns"><input id="plex-url" placeholder="http://192.168.1.10:32400" value="${esc(S.plex_url||'')}" style="width:220px" data-input=\'["plexDirty"]\'>
           <input id="plex-tok" type="password" placeholder="${S.plex_token_set?'token (unchanged)':'Plex token'}" style="width:160px" autocomplete="off" data-input=\'["plexDirty"]\'>
           <button class="sm" id="plex-btn" data-click=\'["plexSave"]\'>${S.plex_token_set?'Update':'Connect'}</button>${S.plex_token_set?'<button class="sm ghost" data-click=\'["plexClear"]\'>Disconnect</button>':''}</div></div>
-      <div class="srow"><div><div class="lbl">Jellyfin ${S.jellyfin_key_set?'<span class="chip done">Connected</span>':'<span class="chip">Not connected</span>'}</div><div class="hint">Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change. <span>The API key is made in the Jellyfin dashboard under Advanced › API Keys.</span></div></div>
+      <div class="srow"><div><div class="lbl">Jellyfin ${msChip('jellyfin', S.jellyfin_key_set)}</div>${msErr('jellyfin', S.jellyfin_key_set)}<div class="hint">Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change. <span>The API key is made in the Jellyfin dashboard under Advanced › API Keys.</span></div></div>
         <div class="btns"><input id="jellyfin-url" placeholder="http://192.168.1.10:8096" value="${esc(S.jellyfin_url||'')}" style="width:220px" data-input=\'["mbDirty","jellyfin"]\'>
           <input id="jellyfin-key" type="password" placeholder="${S.jellyfin_key_set?'API key (unchanged)':'Jellyfin API key'}" style="width:160px" autocomplete="off" data-input=\'["mbDirty","jellyfin"]\'>
           <button class="sm" id="jellyfin-btn" data-click=\'["mbSave","jellyfin"]\'>${S.jellyfin_key_set?'Update':'Connect'}</button>${S.jellyfin_key_set?'<button class="sm ghost" data-click=\'["mbClear","jellyfin"]\'>Disconnect</button>':''}</div></div>
-      <div class="srow"><div><div class="lbl">Emby ${S.emby_key_set?'<span class="chip done">Connected</span>':'<span class="chip">Not connected</span>'}</div><div class="hint">Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change. <span>The API key is made in the Emby dashboard under Advanced › API Keys.</span></div></div>
+      <div class="srow"><div><div class="lbl">Emby ${msChip('emby', S.emby_key_set)}</div>${msErr('emby', S.emby_key_set)}<div class="hint">Works the same way as Plex: no replacing while someone is watching, and a library refresh after every change. <span>The API key is made in the Emby dashboard under Advanced › API Keys.</span></div></div>
         <div class="btns"><input id="emby-url" placeholder="http://192.168.1.10:8096" value="${esc(S.emby_url||'')}" style="width:220px" data-input=\'["mbDirty","emby"]\'>
           <input id="emby-key" type="password" placeholder="${S.emby_key_set?'API key (unchanged)':'Emby API key'}" style="width:160px" autocomplete="off" data-input=\'["mbDirty","emby"]\'>
           <button class="sm" id="emby-btn" data-click=\'["mbSave","emby"]\'>${S.emby_key_set?'Update':'Connect'}</button>${S.emby_key_set?'<button class="sm ghost" data-click=\'["mbClear","emby"]\'>Disconnect</button>':''}</div></div>
@@ -1104,12 +1105,32 @@ async function saveSettings(){
   const body={}; keys.forEach(k=>{ if (S[k]!==S0[k]) body[k]=S[k]; });
   await post('/api/settings', body); toast('Settings saved'); await refresh(); lastHtml=''; render();
 }
+let MS = {}, msT = 0;
+/* Media server status in Settings: "Connected" only when the server really answered the last check. */
+function msChipIn(k, set){
+  if (!set) return '<span class="chip">Not connected</span>';
+  const st = (MS[k]||{}).state;
+  if (st === 'ok') return '<span class="chip done">Connected</span>';
+  if (st === 'down') return '<span class="chip failed">Not responding</span>';
+  return '<span class="chip muted">Checking…</span>';
+}
+function msErrIn(k, set){ const m = MS[k]||{}; return set && m.state === 'down' && m.err ? `<div class="sub bad">${esc(m.err)}</div>` : ''; }
+function msChip(k, set){ return `<span id="ms-${k}" data-set="${set?1:''}">${msChipIn(k, set)}</span>`; }
+function msErr(k, set){ return `<div id="ms-${k}-err">${msErrIn(k, set)}</div>`; }
+async function msCheck(){
+  if (Date.now() - msT < 30000) return; msT = Date.now();
+  try { MS = await api('/api/mediaservers?check=1', {silent:true}) || {}; } catch { return; }
+  for (const k of ['plex','jellyfin','emby']) {          // update in place: never redraw the form while someone types
+    const c = document.getElementById('ms-'+k), e = document.getElementById(`ms-${k}-err`); if (!c) continue;
+    const set = !!c.dataset.set; c.innerHTML = msChipIn(k, set); if (e) e.innerHTML = msErrIn(k, set);
+  }
+}
 function plexDirty(){ const b = $('#plex-btn'); if (b && b.classList.contains('linked')) { b.classList.remove('linked'); b.classList.add('primary'); b.textContent = 'Connect'; } }
-async function plexSave(){ const r = await post('/api/plex', {url:$('#plex-url').value, token:$('#plex-tok').value}); toast(r.version?`Plex connected (version ${r.version})`:'Plex connected'); lastHtml=''; render(); }
+async function plexSave(){ const r = await post('/api/plex', {url:$('#plex-url').value, token:$('#plex-tok').value}); toast(r.version?`Plex connected (version ${r.version})`:'Plex connected'); msT=0; lastHtml=''; render(); }
 async function plexClear(){ if (!await ask('Disconnect Plex?', 'Disconnect', true)) return; await post('/api/plex', {clear:true}); toast('Plex disconnected'); lastHtml=''; render(); }
 const MB_NAME = {jellyfin:'Jellyfin', emby:'Emby'};
 function mbDirty(k){ const b = $(`#${k}-btn`); if (b && b.classList.contains('linked')) { b.classList.remove('linked'); b.classList.add('primary'); b.textContent = 'Connect'; } }
-async function mbSave(k){ const r = await post(`/api/${k}`, {url:$(`#${k}-url`).value, key:$(`#${k}-key`).value}); toast(r.version?`${MB_NAME[k]} connected (version ${r.version})`:`${MB_NAME[k]} connected`); lastHtml=''; render(); }
+async function mbSave(k){ const r = await post(`/api/${k}`, {url:$(`#${k}-url`).value, key:$(`#${k}-key`).value}); toast(r.version?`${MB_NAME[k]} connected (version ${r.version})`:`${MB_NAME[k]} connected`); msT=0; lastHtml=''; render(); }
 async function mbClear(k){ if (!await ask(`Disconnect ${MB_NAME[k]}?`, 'Disconnect', true)) return; await post(`/api/${k}`, {clear:true}); toast(`${MB_NAME[k]} disconnected`); lastHtml=''; render(); }
 async function logoutOthers(){ const r = await post('/api/account/logout-others'); toast(`${r.n} other session(s) signed out`); lastHtml=''; render(); }
 function secModal(kind){

@@ -706,7 +706,9 @@
   "Storage": "Stocare",
   "Account": "Cont",
   "Delete all": "Șterge tot",
-  "Delete permanently": "Șterge definitiv"
+  "Delete permanently": "Șterge definitiv",
+  "Not responding": "Nu răspunde",
+  "Checking…": "Se verifică…"
  },
  "rx": [
   [

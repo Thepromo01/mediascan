@@ -706,7 +706,9 @@
   "Storage": "存储",
   "Account": "账户",
   "Delete all": "全部删除",
-  "Delete permanently": "永久删除"
+  "Delete permanently": "永久删除",
+  "Not responding": "无响应",
+  "Checking…": "正在检查…"
  },
  "rx": [
   [

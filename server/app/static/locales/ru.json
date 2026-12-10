@@ -706,7 +706,9 @@
   "Storage": "Хранение",
   "Account": "Аккаунт",
   "Delete all": "Удалить все",
-  "Delete permanently": "Удалить навсегда"
+  "Delete permanently": "Удалить навсегда",
+  "Not responding": "Не отвечает",
+  "Checking…": "Проверка…"
  },
  "rx": [
   [

@@ -706,7 +706,9 @@
   "Storage": "ストレージ",
   "Account": "アカウント",
   "Delete all": "すべて削除",
-  "Delete permanently": "完全に削除"
+  "Delete permanently": "完全に削除",
+  "Not responding": "応答なし",
+  "Checking…": "確認中…"
  },
  "rx": [
   [

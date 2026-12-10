@@ -706,7 +706,9 @@
   "Storage": "स्टोरेज",
   "Account": "खाता",
   "Delete all": "सभी हटाएँ",
-  "Delete permanently": "स्थायी रूप से हटाएँ"
+  "Delete permanently": "स्थायी रूप से हटाएँ",
+  "Not responding": "जवाब नहीं दे रहा",
+  "Checking…": "जाँच हो रही है…"
  },
  "rx": [
   [

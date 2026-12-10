@@ -504,15 +504,19 @@ def plex_get(path, timeout=10, cfg=None):
 
 
 _ms_down = {}
+_ms_status = {}          # {name: {'ok': bool, 'err': str, 't': time of the last check}}: shown in Settings
 
 
 def _ms_state(name, err=None):
-    """Log once when a media server stops answering (with the reason) and once when it answers again."""
+    """Remember the last check of a media server; log once when it stops answering (with the reason) and once when
+    it answers again."""
     msg = f'{type(err).__name__}: {err}'[:200] if err else ''
+    _ms_status[name] = {'ok': not msg, 'err': msg, 't': time.time()}
     if _ms_down.get(name, '') == msg: return
+    was = name in _ms_down
     _ms_down[name] = msg
     if msg: db.event(f'{name} is not answering - replacing files waits: {msg}', 'warn')
-    else: db.event(f'{name} is answering again')
+    elif was: db.event(f'{name} is answering again')
 
 
 def plex_playing():
@@ -577,12 +581,27 @@ MEDIA_SERVERS = (('Plex', plex_playing), ('Jellyfin', lambda: mb_playing('Jellyf
 def media_playing():
     """What is being watched on the connected media servers: ({file name: server}, '') or (None, server) when one of
     them does not answer. A replace is postponed in both cases."""
-    names = {}
-    for name, fn in MEDIA_SERVERS:
+    names, down = {}, ''
+    for name, fn in MEDIA_SERVERS:            # ask every server, so each one's status stays current
         r = fn()
-        if r is None: return None, name
+        if r is None: down = down or name; continue
         for n in r: names.setdefault(n, name)
-    return names, ''
+    return (None, down) if down else (names, '')
+
+
+def media_status(check=False):
+    """Status per configured media server for Settings: connected and answering, or the reason it does not answer."""
+    if check: media_playing()
+    conf = {'Plex': all(plex_cfg()), 'Jellyfin': all(mb_cfg('Jellyfin')), 'Emby': all(mb_cfg('Emby'))}
+    out = {}
+    for name, on in conf.items():
+        if not on: _ms_status.pop(name, None); _ms_down.pop(name, None); out[name.lower()] = {'state': 'off'}; continue
+        st = _ms_status.get(name)
+        out[name.lower()] = {'state': 'unknown'} if not st else {'state': 'ok' if st['ok'] else 'down', 'err': st['err'], 't': st['t']}
+    return out
+
+
+_ms_check = {'t': 0}
 
 
 def media_refresh():
@@ -1406,6 +1425,12 @@ def get_settings():
     return s
 
 
+@app.get('/api/mediaservers', dependencies=[Depends(require_user)])
+async def mediaservers(check: int = 0):
+    """Live status of the connected media servers; check=1 asks them right now (a few seconds at most)."""
+    return await run_in_threadpool(media_status, bool(check))
+
+
 @app.post('/api/plex', dependencies=[Depends(require_user)])
 async def plex_set(request: Request):
     """Connect Plex: {url, token} (leave token empty = keep the current one) or {clear: true}. Tests the connection right away."""
@@ -1428,7 +1453,7 @@ def _plex_set(b):
     except Exception as e:
         raise HTTPException(400, f'Plex is not responding properly: {str(e)[:120]}')
     db.set_setting('plex_url', url); db.auth_set('plex_token', tok)
-    db.event('Plex connected'); return {'ok': True, 'version': mc.get('version')}
+    db.event('Plex connected'); _ms_state('Plex'); return {'ok': True, 'version': mc.get('version')}
 
 
 @app.post('/api/jellyfin', dependencies=[Depends(require_user)])
@@ -1461,7 +1486,7 @@ def _mb_set(kind, b):
     except Exception as e:
         raise HTTPException(400, f'{kind} is not responding properly: {str(e)[:120]}')
     db.set_setting(f'{k}_url', url); db.auth_set(f'{k}_key', key)
-    db.event(f'{kind} connected'); return {'ok': True, 'version': info.get('Version'), 'name': info.get('ServerName')}
+    db.event(f'{kind} connected'); _ms_state(kind); return {'ok': True, 'version': info.get('Version'), 'name': info.get('ServerName')}
 
 
 # allowed values per setting: (type, min, max) or regex
@@ -2227,7 +2252,9 @@ def background_loop():
         try:
             todo = db.q("SELECT j.id, j.file_id, j.result, j.src_size, f.rel FROM jobs j JOIN files f ON f.id=j.file_id "
                         "WHERE j.kind='encode' AND j.status='replacing'")
-            playing = media_playing() if todo else ({}, '')
+            if todo or time.time() - _ms_check['t'] > 300:
+                _ms_check['t'] = time.time(); playing = media_playing()
+            else: playing = ({}, '')
             for j in todo:
                 try: do_replace(j, playing)
                 except Exception as e:

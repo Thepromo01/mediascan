@@ -706,7 +706,9 @@
   "Storage": "التخزين",
   "Account": "الحساب",
   "Delete all": "حذف الكل",
-  "Delete permanently": "حذف نهائي"
+  "Delete permanently": "حذف نهائي",
+  "Not responding": "لا يستجيب",
+  "Checking…": "جارٍ التحقق…"
  },
  "rx": [
   [

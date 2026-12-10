@@ -706,7 +706,9 @@
   "Storage": "Hilanîn",
   "Account": "Hesab",
   "Delete all": "Hemûyan jê bibe",
-  "Delete permanently": "Bi temamî jê bibe"
+  "Delete permanently": "Bi temamî jê bibe",
+  "Not responding": "Bersiv nade",
+  "Checking…": "Tê kontrolkirin…"
  },
  "rx": [
   [

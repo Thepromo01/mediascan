@@ -706,7 +706,9 @@
   "Storage": "اسٹوریج",
   "Account": "اکاؤنٹ",
   "Delete all": "سب حذف کریں",
-  "Delete permanently": "مستقل طور پر حذف کریں"
+  "Delete permanently": "مستقل طور پر حذف کریں",
+  "Not responding": "جواب نہیں دے رہا",
+  "Checking…": "جانچ ہو رہی ہے…"
  },
  "rx": [
   [

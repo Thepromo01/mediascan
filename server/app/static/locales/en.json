@@ -706,7 +706,9 @@
   "Storage": "Storage",
   "Account": "Account",
   "Delete all": "Delete all",
-  "Delete permanently": "Delete permanently"
+  "Delete permanently": "Delete permanently",
+  "Not responding": "Not responding",
+  "Checking…": "Checking…"
  },
  "rx": [
   [

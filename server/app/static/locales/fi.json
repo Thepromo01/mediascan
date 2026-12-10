@@ -706,7 +706,9 @@
   "Storage": "Tallennus",
   "Account": "Tili",
   "Delete all": "Poista kaikki",
-  "Delete permanently": "Poista pysyvästi"
+  "Delete permanently": "Poista pysyvästi",
+  "Not responding": "Ei vastaa",
+  "Checking…": "Tarkistetaan…"
  },
  "rx": [
   [

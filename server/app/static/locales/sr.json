@@ -706,7 +706,9 @@
   "Storage": "Skladište",
   "Account": "Nalog",
   "Delete all": "Obriši sve",
-  "Delete permanently": "Obriši trajno"
+  "Delete permanently": "Obriši trajno",
+  "Not responding": "Ne odgovara",
+  "Checking…": "Provera…"
  },
  "rx": [
   [

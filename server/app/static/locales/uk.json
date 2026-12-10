@@ -706,7 +706,9 @@
   "Storage": "Сховище",
   "Account": "Обліковий запис",
   "Delete all": "Видалити все",
-  "Delete permanently": "Видалити назавжди"
+  "Delete permanently": "Видалити назавжди",
+  "Not responding": "Не відповідає",
+  "Checking…": "Перевірка…"
  },
  "rx": [
   [

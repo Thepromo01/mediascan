@@ -706,7 +706,9 @@
   "Storage": "Lưu trữ",
   "Account": "Tài khoản",
   "Delete all": "Xóa tất cả",
-  "Delete permanently": "Xóa vĩnh viễn"
+  "Delete permanently": "Xóa vĩnh viễn",
+  "Not responding": "Không phản hồi",
+  "Checking…": "Đang kiểm tra…"
  },
  "rx": [
   [

@@ -706,7 +706,9 @@
   "Storage": "ذخیره‌سازی",
   "Account": "حساب",
   "Delete all": "حذف همه",
-  "Delete permanently": "حذف دائمی"
+  "Delete permanently": "حذف دائمی",
+  "Not responding": "پاسخ نمی‌دهد",
+  "Checking…": "در حال بررسی…"
  },
  "rx": [
   [

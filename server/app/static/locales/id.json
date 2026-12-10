@@ -706,7 +706,9 @@
   "Storage": "Penyimpanan",
   "Account": "Akun",
   "Delete all": "Hapus semua",
-  "Delete permanently": "Hapus permanen"
+  "Delete permanently": "Hapus permanen",
+  "Not responding": "Tidak merespons",
+  "Checking…": "Memeriksa…"
  },
  "rx": [
   [

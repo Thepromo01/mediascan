@@ -706,7 +706,9 @@
   "Storage": "Almacenamiento",
   "Account": "Cuenta",
   "Delete all": "Eliminar todo",
-  "Delete permanently": "Eliminar definitivamente"
+  "Delete permanently": "Eliminar definitivamente",
+  "Not responding": "No responde",
+  "Checking…": "Comprobando…"
  },
  "rx": [
   [

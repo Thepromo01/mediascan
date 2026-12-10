@@ -706,7 +706,9 @@
   "Storage": "Úložiště",
   "Account": "Účet",
   "Delete all": "Smazat vše",
-  "Delete permanently": "Smazat trvale"
+  "Delete permanently": "Smazat trvale",
+  "Not responding": "Neodpovídá",
+  "Checking…": "Kontrola…"
  },
  "rx": [
   [

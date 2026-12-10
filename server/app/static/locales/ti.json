@@ -706,7 +706,9 @@
   "Storage": "ዕቃበ",
   "Account": "ሕሳብ",
   "Delete all": "ኩሉ ሰርዝ",
-  "Delete permanently": "ንሓዋሩ ሰርዝ"
+  "Delete permanently": "ንሓዋሩ ሰርዝ",
+  "Not responding": "ኣይምልስን",
+  "Checking…": "ይፍተሽ ኣሎ…"
  },
  "rx": [
   [

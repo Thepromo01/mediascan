@@ -706,7 +706,9 @@
   "Storage": "Storan",
   "Account": "Akaun",
   "Delete all": "Padam semua",
-  "Delete permanently": "Padam secara kekal"
+  "Delete permanently": "Padam secara kekal",
+  "Not responding": "Tidak menjawab",
+  "Checking…": "Menyemak…"
  },
  "rx": [
   [

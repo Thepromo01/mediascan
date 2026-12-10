@@ -706,7 +706,9 @@
   "Storage": "Depolama",
   "Account": "Hesap",
   "Delete all": "Tümünü sil",
-  "Delete permanently": "Kalıcı olarak sil"
+  "Delete permanently": "Kalıcı olarak sil",
+  "Not responding": "Yanıt vermiyor",
+  "Checking…": "Kontrol ediliyor…"
  },
  "rx": [
   [

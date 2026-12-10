@@ -706,7 +706,9 @@
   "Storage": "אחסון",
   "Account": "חשבון",
   "Delete all": "מחק הכול",
-  "Delete permanently": "מחק לצמיתות"
+  "Delete permanently": "מחק לצמיתות",
+  "Not responding": "לא מגיב",
+  "Checking…": "בודק…"
  },
  "rx": [
   [

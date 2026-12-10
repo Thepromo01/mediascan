@@ -706,7 +706,9 @@
   "Storage": "Opslag",
   "Account": "Account",
   "Delete all": "Alles verwijderen",
-  "Delete permanently": "Definitief verwijderen"
+  "Delete permanently": "Definitief verwijderen",
+  "Not responding": "Reageert niet",
+  "Checking…": "Controleren…"
  },
  "rx": [
   [

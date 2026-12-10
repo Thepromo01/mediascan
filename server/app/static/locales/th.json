@@ -706,7 +706,9 @@
   "Storage": "พื้นที่จัดเก็บ",
   "Account": "บัญชี",
   "Delete all": "ลบทั้งหมด",
-  "Delete permanently": "ลบถาวร"
+  "Delete permanently": "ลบถาวร",
+  "Not responding": "ไม่ตอบสนอง",
+  "Checking…": "กำลังตรวจสอบ…"
  },
  "rx": [
   [
